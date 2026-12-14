@@ -422,7 +422,7 @@ function createStadium(){
     goal.add(net);
 
     const backNet = new THREE.Mesh(new THREE.PlaneGeometry(7.32, 2.44), netMat);
-    backNet.position.set(0, 1.22, z > 0 ? -1.8 : 1.8);
+    backNet.position.set(0, 1.22, z > 0 ? 1.8 : -1.8);
     goal.add(backNet);
   }
 
@@ -864,4 +864,4 @@ function resetScores(){
 }
 </script>
 </body>
- </html>
+</html>
