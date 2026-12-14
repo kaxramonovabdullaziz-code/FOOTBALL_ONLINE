@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>FOOTBALL ONLINE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#08090b;color:#fff;font-family:Arial;overflow:hidden;touch-action:none}
+header{height:55px;background:#111;padding:12px;text-align:center;border-bottom:2px solid #c9a33b}
+header b{color:#e4bd50;letter-spacing:2px}
+#score{display:flex;justify-content:space-around;padding:10px;background:#151515;font-weight:bold}
+#score span{color:#e7bd4c}
+canvas{display:block;width:100%;height:calc(100dvh - 195px);background:#16743b}
+#controls{height:140px;display:flex;justify-content:space-around;align-items:center;background:#101114}
+button{background:#202126;color:#eac65b;border:2px solid #b58b2c;border-radius:50%;width:62px;height:62px;font-weight:bold;font-size:12px;touch-action:none}
+#stick{width:105px;height:105px;border-radius:50%;border:2px solid #b58b2c;position:relative;background:#252525}
+#knob{position:absolute;width:42px;height:42px;border-radius:50%;background:#d6ad43;left:30px;top:30px}
+.small{font-size:10px;color:#aaa;text-align:center}
+</style>
+</head>
+<body>
+<header><b>FOOTBALL ONLINE</b></header>
+<div id="score">
+<div>REAL <span id="a">0</span></div>
+<div id="clock">00:00</div>
+<div>FO ONLINE <span id="b">0</span></div>
+</div>
+<canvas id="game"></canvas>
+<div id="controls">
+<div>
+<div id="stick"><div id="knob"></div></div>
+<div class="small">HARAKAT</div>
+</div>
+<button id="pass">PAS</button>
+<button id="shoot">ZARBA</button>
+<button id="sprint">TEZLIK</button>
+</div>
+<script>
+const c=document.getElementById("game");
+const ctx=c.getContext("2d");
+let W=0,H=0;
+function resize(){
+ const r=c.getBoundingClientRect();
+ W=c.width=r.width*devicePixelRatio;
+ H=c.height=r.height*devicePixelRatio;
+ ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+ W=r.width;H=r.height;
+}
+window.addEventListener("resize",resize);resize();
+
+let players=[];
+for(let team=0;team<2;team++){
+ for(let i=0;i<11;i++){
+  players.push({
+   team,
+   x:team===0?W*.22+(i%3)*12:W*.72-(i%3)*12,
+   y:H*(.12+Math.floor(i/3)*.19),
+   r:7,
+   speed:2
+  });
+ }
+}
+let selected=players[0];
+let ball={x:W/2,y:H/2,vx:0,vy:0};
+let scoreA=0,scoreB=0,seconds=0;
+let dx=0,dy=0,fast=false;
+let running=true;
+function resetPositions(){
+ players.forEach((p,i)=>{
+  p.x=p.team===0?W*.22+(i%3)*12:W*.72-(i%3)*12;
+  p.y=H*(.12+Math.floor(i/3)*.19);
+ });
+ ball.x=W/2;ball.y=H/2;ball.vx=ball.vy=0;
+}
+function drawField(){
+ ctx.fillStyle="#16743b";ctx.fillRect(0,0,W,H);
+ for(let i=0;i<8;i++){
+  ctx.fillStyle=i%2?"#197b40":"#18743b";
+  ctx.fillRect(i*W/8,0,W/8,H);
+ }
+ ctx.strokeStyle="rgba(255,255,255,.8)";
+ ctx.lineWidth=2;
+ ctx.strokeRect(10,10,W-20,H-20);
+ ctx.beginPath();ctx.moveTo(W/2,10);ctx.lineTo(W/2,H-10);ctx.stroke();
+ ctx.beginPath();ctx.arc(W/2,H/2,Math.min(W,H)*.12,0,Math.PI*2);ctx.stroke();
+ ctx.strokeRect(10,H*.28,45,H*.44);
+ ctx.strokeRect(W-55,H*.28,45,H*.44);
+ ctx.strokeRect(10,H*.39,18,H*.22);
+ ctx.strokeRect(W-28,H*.39,18,H*.22);
+}
+function drawPlayer(p){
+ ctx.beginPath();
+ ctx.arc(p.x,p.y,p.r+2,0,Math.PI*2);
+ ctx.fillStyle=p.team===0?"#f1c94c":"#e9e9e9";
+ ctx.fill();
+ ctx.strokeStyle=p===selected?"#ff3333":"#222";
+ ctx.lineWidth=p===selected?3:1;
+ ctx.stroke();
+}
+function update(){
+ players.forEach(p=>{
+  if(p!==selected){
+   let targetX=p.team===0?W*.28:W*.72;
+   let targetY=p.y;
+   if(p.team===1 && Math.hypot(ball.x-p.x,ball.y-p.y)<90){
+    targetX=ball.x;targetY=ball.y;
+   }
+   p.x+=(targetX-p.x)*.012;
+   p.y+=(targetY-p.y)*.012;
+  }
+ });
+ selected.x=Math.max(15,Math.min(W-15,selected.x+dx*(fast?4:2.5)));
+ selected.y=Math.max(15,Math.min(H-15,selected.y+dy*(fast?4:2.5)));
+ let d=Math.hypot(ball.x-selected.x,ball.y-selected.y);
+ if(d<selected.r+12 && Math.hypot(ball.vx,ball.vy)<1){
+  ball.x=selected.x+12;ball.y=selected.y;
+ }
+ ball.x+=ball.vx;ball.y+=ball.vy;
+ ball.vx*=.985;ball.vy*=.985;
+ if(ball.y<12||ball.y>H-12)ball.vy*=-.8;
+ if(ball.x<12||ball.x>W-12)ball.vx*=-.8;
+ if(ball.x<8&&ball.y>H*.39&&ball.y<H*.61){scoreB++;resetPositions();}
+ if(ball.x>W-8&&ball.y>H*.39&&ball.y<H*.61){scoreA++;resetPositions();}
+ document.getElementById("a").textContent=scoreA;
+ document.getElementById("b").textContent=scoreB;
+}
+function render(){
+ update();drawField();
+ players.forEach(drawPlayer);
+ ctx.beginPath();ctx.arc(ball.x,ball.y,6,0,Math.PI*2);
+ ctx.fillStyle="#fff";ctx.fill();
+ ctx.strokeStyle="#111";ctx.stroke();
+ requestAnimationFrame(render);
+}
+render();
+setInterval(()=>{
+ if(running){
+ seconds++;
+ document.getElementById("clock").textContent=
+ String(Math.floor(seconds/60)).padStart(2,"0")+":"+
+ String(seconds%60).padStart(2,"0");
+ }
+},1000);
+
+const stick=document.getElementById("stick");
+const knob=document.getElementById("knob");
+let active=false;
+function moveStick(e){
+ const r=stick.getBoundingClientRect();
+ let x=e.clientX-(r.left+r.width/2);
+ let y=e.clientY-(r.top+r.height/2);
+ const len=Math.hypot(x,y),max=32;
+ if(len>max){x=x/len*max;y=y/len*max;}
+ knob.style.left=(30+x)+"px";knob.style.top=(30+y)+"px";
+ dx=x/max;dy=y/max;
+}
+stick.addEventListener("pointerdown",e=>{active=true;stick.setPointerCapture(e.pointerId);moveStick(e)});
+stick.addEventListener("pointermove",e=>{if(active)moveStick(e)});
+function stopStick(){active=false;dx=dy=0;knob.style.left="30px";knob.style.top="30px";}
+stick.addEventListener("pointerup",stopStick);
+stick.addEventListener("pointercancel",stopStick);
+document.getElementById("sprint").addEventListener("pointerdown",()=>fast=true);
+document.getElementById("sprint").addEventListener("pointerup",()=>fast=false);
+document.getElementById("pass").addEventListener("pointerdown",()=>{
+ let mate=players.find(p=>p.team===0&&p!==selected);
+ if(mate){ball.x=selected.x;ball.y=selected.y;ball.vx=(mate.x-selected.x)*.09;ball.vy=(mate.y-selected.y)*.09;}
+});
+document.getElementById("shoot").addEventListener("pointerdown",()=>{
+ ball.x=selected.x;ball.y=selected.y;
+ ball.vx=W*.045;ball.vy=(H/2-ball.y)*.025;
+});
+</script>
+</body>
+</html>
