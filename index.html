@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FOOTBALL ONLINE</title>
 <style>
 *{box-sizing:border-box}
@@ -18,6 +18,8 @@ button{
 }
 .screen{display:none;min-height:100vh;padding:12px}
 .screen.active{display:block}
+.panel{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+h2{color:#edc45c}
 #home{padding:10px;background:#080909}
 .topbar{
  display:flex;align-items:center;justify-content:space-between;
@@ -88,10 +90,62 @@ button{
 @media(max-width:420px){
  .main-area{grid-template-columns:1fr 1fr}
  .hero{grid-column:1/-1;grid-row:auto;min-height:240px}
- .hero-art{font-size:75px}
  .tile{min-height:105px}
  .topbar{font-size:11px}
-       }
+}
+
+/* === 1-BOSQICH: O'YIN EKRANI === */
+#playing{
+ padding:0;position:fixed;inset:0;background:#000;z-index:5;
+ touch-action:none;user-select:none;-webkit-user-select:none;
+ -webkit-touch-callout:none;min-height:0;
+}
+#matchView{position:relative;width:100%;height:100%;overflow:hidden}
+#playing #stadium{height:100%;min-height:0;border:0;border-radius:0}
+#hud{
+ position:absolute;top:0;left:0;right:0;z-index:3;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:8px 10px;background:linear-gradient(#000c,#0000);
+ pointer-events:none;
+}
+#hud>*{pointer-events:auto}
+.hud-btn{width:42px;height:42px;padding:0;font-size:18px}
+.scoreboard{
+ display:flex;align-items:center;gap:10px;
+ background:#111d;border:1px solid #b88b32;border-radius:12px;
+ padding:6px 14px;font-size:12px;font-weight:bold;
+}
+.scoreboard b{color:#edc45c;font-size:20px}
+.timer{color:#edc45c;font-size:12px;font-weight:bold;min-width:70px;text-align:right}
+#controls{
+ position:absolute;left:0;right:0;bottom:0;height:200px;
+ z-index:3;pointer-events:none;
+}
+#joyBase{
+ position:absolute;left:22px;bottom:26px;width:130px;height:130px;
+ border-radius:50%;background:#0008;border:2px solid #b88b32;
+ pointer-events:auto;touch-action:none;
+}
+#joyKnob{
+ position:absolute;left:37px;top:37px;width:56px;height:56px;
+ border-radius:50%;background:linear-gradient(135deg,#edc45c,#a77b20);
+ box-shadow:0 0 12px #edc45c88;
+}
+#actionBtns{
+ position:absolute;right:0;bottom:0;width:250px;height:200px;
+ pointer-events:none;
+}
+.act{
+ position:absolute;border-radius:50%;padding:0;font-size:11px;
+ pointer-events:auto;touch-action:none;background:#000a;
+ border:2px solid #b88b32;color:#edc45c;
+}
+.act.down{background:linear-gradient(135deg,#edc45c,#a77b20);color:#000;transform:scale(.92)}
+.a-zarba{width:84px;height:84px;right:20px;bottom:30px;font-size:14px}
+.a-pas{width:64px;height:64px;right:116px;bottom:22px}
+.a-uzatma{width:64px;height:64px;right:104px;bottom:96px}
+.a-fint{width:56px;height:56px;right:22px;bottom:128px}
+.a-yugurish{width:56px;height:56px;right:178px;bottom:104px;font-size:9px}
 </style>
 </head>
 <body>
@@ -187,12 +241,26 @@ button{
 </section>
 
 <section id="playing" class="screen">
-  <h2>FOOTBALL ONLINE</h2>
-  <div id="playInfo" class="panel">O‘YIN BOSHLANDI</div>
-  <div class="panel">
-    <p>Bu hozircha 3D sinov maydoni.</p>
-    <button onclick="show('lineup')">TARKIBLARGA QAYTISH</button>
-    <button class="back" onclick="stop3D();show('home')">ASOSIY MENYU</button>
+  <div id="matchView">
+    <div id="hud">
+      <button class="hud-btn" onclick="leaveMatch('lineup')">☰</button>
+      <div class="scoreboard">
+        <span id="hudHome">REAL MADRID</span>
+        <b>0 : 0</b>
+        <span>AI JAMOA</span>
+      </div>
+      <div class="timer">1-YARIM 00:00</div>
+    </div>
+    <div id="controls">
+      <div id="joyBase"><div id="joyKnob"></div></div>
+      <div id="actionBtns">
+        <button class="act a-zarba" data-act="zarba">ZARBA</button>
+        <button class="act a-pas" data-act="pas">PAS</button>
+        <button class="act a-uzatma" data-act="uzatma">UZATMA</button>
+        <button class="act a-fint" data-act="fint">FINT</button>
+        <button class="act a-yugurish" data-act="yugurish">YUGURISH</button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -256,6 +324,10 @@ function createStadium(){
     return;
   }
 
+  if(animationId){
+    cancelAnimationFrame(animationId);
+    animationId=null;
+  }
   if(renderer){
     renderer.dispose();
     renderer=null;
@@ -266,13 +338,14 @@ function createStadium(){
   scene.fog=new THREE.Fog(0x07111c,80,180);
 
   if(!holder.clientWidth || !holder.clientHeight){
-  holder.innerHTML="STADION O‘LCHAMI ANIQLANMADI";
-  return;
-}
+    holder.innerHTML="STADION O‘LCHAMI ANIQLANMADI";
+    return;
+  }
 
-camera=new THREE.PerspectiveCamera(55,holder.clientWidth/holder.clientHeight,0.1,300);
-camera.position.set(0,48,65);
-camera.lookAt(0,0,0);
+  camera=new THREE.PerspectiveCamera(55,holder.clientWidth/holder.clientHeight,0.1,300);
+  camera.position.set(0,48,65);
+  camera.lookAt(0,0,0);
+
   renderer=new THREE.WebGLRenderer({antialias:true});
   renderer.setSize(holder.clientWidth,holder.clientHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
@@ -306,103 +379,77 @@ camera.lookAt(0,0,0);
   line(-34,0,34,0);
 
   const circle=new THREE.Mesh(
-    new THREE.RingGeometry(9.8,10,.100),
+    new THREE.RingGeometry(9.8,10,64),
     new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide})
   );
   circle.rotation.x=-Math.PI/2;
   circle.position.y=.1;
   scene.add(circle);
 
+  function player(x,z,color){
+    const group=new THREE.Group();
+    group.position.set(x,0,z);
+    scene.add(group);
 
-function player(x,z,color){
-  const group=new THREE.Group();
-  group.position.set(x,0,z);
-  scene.add(group);
+    const kit=new THREE.MeshStandardMaterial({color:color,roughness:.75});
+    const skin=new THREE.MeshStandardMaterial({color:0xc98f68,roughness:.8});
+    const shorts=new THREE.MeshStandardMaterial({color:0x202027});
+    const socks=new THREE.MeshStandardMaterial({color:color});
+    const shoes=new THREE.MeshStandardMaterial({color:0xeeeeee,roughness:.5});
+    const hair=new THREE.MeshStandardMaterial({color:0x21170f});
 
-  const kit=new THREE.MeshStandardMaterial({
-    color:color, roughness:.75
-  });
-  const skin=new THREE.MeshStandardMaterial({
-    color:0xc98f68, roughness:.8
-  });
-  const shorts=new THREE.MeshStandardMaterial({
-    color:0x202027
-  });
-  const socks=new THREE.MeshStandardMaterial({
-    color:color
-  });
-  const shoes=new THREE.MeshStandardMaterial({
-    color:0xeeeeee, roughness:.5
-  });
-  const hair=new THREE.MeshStandardMaterial({
-    color:0x21170f
-  });
+    function part(geometry,material,px,py,pz){
+      const mesh=new THREE.Mesh(geometry,material);
+      mesh.position.set(px,py,pz);
+      group.add(mesh);
+      return mesh;
+    }
 
-  function part(geometry,material,px,py,pz){
-    const mesh=new THREE.Mesh(geometry,material);
-    mesh.position.set(px,py,pz);
-    group.add(mesh);
-    return mesh;
+    // Gavda
+    part(new THREE.CylinderGeometry(.52,.68,1.25,24),kit,0,2.25,0);
+    // Yelka
+    part(new THREE.SphereGeometry(.59,20,16),kit,0,2.72,0);
+    // Bo‘yin
+    part(new THREE.CylinderGeometry(.17,.19,.3,16),skin,0,3.02,0);
+    // Bosh
+    part(new THREE.SphereGeometry(.38,24,20),skin,0,3.43,0);
+    // Soch
+    part(
+      new THREE.SphereGeometry(.39,24,16,0,Math.PI*2,0,Math.PI/2),
+      hair,0,3.53,0
+    );
+    // Quloqlar
+    part(new THREE.SphereGeometry(.09,12,12),skin,-.37,3.42,0);
+    part(new THREE.SphereGeometry(.09,12,12),skin,.37,3.42,0);
+    // Yuz detallari
+    const dark=new THREE.MeshStandardMaterial({color:0x21170f});
+    part(new THREE.SphereGeometry(.045,10,10),dark,-.13,3.47,-.34);
+    part(new THREE.SphereGeometry(.045,10,10),dark,.13,3.47,-.34);
+    // Qo‘llar
+    const armL=part(new THREE.CylinderGeometry(.13,.16,.85,16),kit,-.67,2.35,0);
+    const armR=part(new THREE.CylinderGeometry(.13,.16,.85,16),kit,.67,2.35,0);
+    armL.rotation.z=-.12;
+    armR.rotation.z=.12;
+    // Kaftlar
+    part(new THREE.SphereGeometry(.15,12,12),skin,-.72,1.88,0);
+    part(new THREE.SphereGeometry(.15,12,12),skin,.72,1.88,0);
+    // Shortik
+    part(new THREE.CylinderGeometry(.58,.61,.55,20),shorts,0,1.35,0);
+    // Oyoqlar
+    part(new THREE.CylinderGeometry(.19,.16,.9,16),skin,-.29,.82,0);
+    part(new THREE.CylinderGeometry(.19,.16,.9,16),skin,.29,.82,0);
+    // Futbol paypoqlari
+    part(new THREE.CylinderGeometry(.18,.19,.48,16),socks,-.29,.38,0);
+    part(new THREE.CylinderGeometry(.18,.19,.48,16),socks,.29,.38,0);
+    // Butsa
+    part(new THREE.BoxGeometry(.3,.18,.52),shoes,-.29,.12,-.12);
+    part(new THREE.BoxGeometry(.3,.18,.52),shoes,.29,.12,-.12);
+    // Forma chizig‘i
+    const stripe=new THREE.MeshStandardMaterial({color:0xffffff});
+    part(new THREE.BoxGeometry(.07,.85,.025),stripe,0,2.3,-.51);
+
+    return group;
   }
-
-  // Gavda
-  part(new THREE.CylinderGeometry(.52,.68,1.25,24),kit,0,2.25,0);
-
-  // Yelka
-  part(new THREE.SphereGeometry(.59,20,16),kit,0,2.72,0);
-
-  // Bo‘yin
-  part(new THREE.CylinderGeometry(.17,.19,.3,16),skin,0,3.02,0);
-
-  // Bosh
-  part(new THREE.SphereGeometry(.38,24,20),skin,0,3.43,0);
-
-  // Soch
-  part(
-    new THREE.SphereGeometry(.39,24,16,0,Math.PI*2,0,Math.PI/2),
-    hair,0,3.53,0
-  );
-
-  // Quloqlar
-  part(new THREE.SphereGeometry(.09,12,12),skin,-.37,3.42,0);
-  part(new THREE.SphereGeometry(.09,12,12),skin,.37,3.42,0);
-
-  // Yuz detallari
-  const dark=new THREE.MeshStandardMaterial({color:0x21170f});
-  part(new THREE.SphereGeometry(.045,10,10),dark,-.13,3.47,-.34);
-  part(new THREE.SphereGeometry(.045,10,10),dark,.13,3.47,-.34);
-
-  // Qo‘llar
-  const armL=part(new THREE.CylinderGeometry(.13,.16,.85,16),kit,-.67,2.35,0);
-  const armR=part(new THREE.CylinderGeometry(.13,.16,.85,16),kit,.67,2.35,0);
-  armL.rotation.z=-.12;
-  armR.rotation.z=.12;
-
-  // Kaftlar
-  part(new THREE.SphereGeometry(.15,12,12),skin,-.72,1.88,0);
-  part(new THREE.SphereGeometry(.15,12,12),skin,.72,1.88,0);
-
-  // Shortik
-  part(new THREE.CylinderGeometry(.58,.61,.55,20),shorts,0,1.35,0);
-
-  // Oyoqlar
-  const legL=part(new THREE.CylinderGeometry(.19,.16,.9,16),skin,-.29,.82,0);
-  const legR=part(new THREE.CylinderGeometry(.19,.16,.9,16),skin,.29,.82,0);
-
-  // Futbol paypoqlari
-  part(new THREE.CylinderGeometry(.18,.19,.48,16),socks,-.29,.38,0);
-  part(new THREE.CylinderGeometry(.18,.19,.48,16),socks,.29,.38,0);
-
-  // Butsa
-  part(new THREE.BoxGeometry(.3,.18,.52),shoes,-.29,.12,-.12);
-  part(new THREE.BoxGeometry(.3,.18,.52),shoes,.29,.12,-.12);
-
-  // Forma chizig‘i
-  const stripe=new THREE.MeshStandardMaterial({color:0xffffff});
-  part(new THREE.BoxGeometry(.07,.85,.025),stripe,0,2.3,-.51);
-
-  return group;
-}
 
   const home=[
     [-20,-35],[-10,-38],[0,-40],[10,-38],[20,-35],
@@ -432,11 +479,6 @@ function player(x,z,color){
   animate();
 }
 
-function beginMatch(){
-  show('playing');
-  document.getElementById('playInfo').textContent=selectedTeam+" VS AI JAMOA";
-}
-
 function stop3D(){
   if(animationId)cancelAnimationFrame(animationId);
   animationId=null;
@@ -446,14 +488,85 @@ function stop3D(){
   }
 }
 
-window.addEventListener('resize',()=>{
+function fitStadium(){
   const holder=document.getElementById('stadium');
-  if(renderer && camera && holder.clientWidth){
+  if(renderer && camera && holder.clientWidth && holder.clientHeight){
     camera.aspect=holder.clientWidth/holder.clientHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(holder.clientWidth,holder.clientHeight);
   }
-});
+}
+window.addEventListener('resize',fitStadium);
+
+/* === 1-BOSQICH: O'YIN EKRANI, JOYSTICK VA TUGMALAR === */
+const joy={x:0,y:0};
+const actions={pas:false,uzatma:false,zarba:false,yugurish:false,fint:false};
+
+(function(){
+  const base=document.getElementById('joyBase');
+  const knob=document.getElementById('joyKnob');
+  const MAX=37;
+  let id=null;
+
+  function move(e){
+    const r=base.getBoundingClientRect();
+    let dx=e.clientX-(r.left+r.width/2);
+    let dy=e.clientY-(r.top+r.height/2);
+    const d=Math.hypot(dx,dy);
+    if(d>MAX){dx=dx/d*MAX;dy=dy/d*MAX;}
+    knob.style.transform='translate('+dx+'px,'+dy+'px)';
+    joy.x=dx/MAX;
+    joy.y=dy/MAX;
+  }
+  function reset(){
+    id=null;joy.x=0;joy.y=0;
+    knob.style.transform='translate(0,0)';
+  }
+
+  base.addEventListener('pointerdown',e=>{
+    id=e.pointerId;
+    base.setPointerCapture(id);
+    move(e);
+  });
+  base.addEventListener('pointermove',e=>{if(e.pointerId===id)move(e);});
+  base.addEventListener('pointerup',e=>{if(e.pointerId===id)reset();});
+  base.addEventListener('pointercancel',reset);
+
+  document.querySelectorAll('.act').forEach(b=>{
+    const k=b.dataset.act;
+    b.addEventListener('pointerdown',e=>{
+      e.preventDefault();
+      actions[k]=true;
+      b.classList.add('down');
+    });
+    const up=()=>{actions[k]=false;b.classList.remove('down');};
+    b.addEventListener('pointerup',up);
+    b.addEventListener('pointercancel',up);
+    b.addEventListener('pointerleave',up);
+  });
+
+  document.addEventListener('contextmenu',e=>{
+    if(e.target.closest('#playing'))e.preventDefault();
+  });
+})();
+
+function beginMatch(){
+  const view=document.getElementById('matchView');
+  const st=document.getElementById('stadium');
+  view.insertBefore(st,view.firstChild);
+  document.getElementById('hudHome').textContent=selectedTeam;
+  show('playing');
+  setTimeout(fitStadium,100);
+}
+
+function leaveMatch(target){
+  const lineup=document.getElementById('lineup');
+  const st=document.getElementById('stadium');
+  lineup.insertBefore(st,lineup.querySelector('.panel'));
+  if(target==='home')stop3D();
+  show(target);
+  setTimeout(fitStadium,100);
+}
 </script>
 </body>
 </html>
