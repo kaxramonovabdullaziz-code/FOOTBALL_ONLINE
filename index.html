@@ -179,7 +179,32 @@ button:active{transform:scale(1.09)}
 }
 </style>
 </head>
-<body>
+<div id="modeMenu" style="display:none">
+  <h2>O‘YIN REJIMI TANLANADI</h2>
+  <button onclick="quickMatch()">TEZKOR O‘YIN</button>
+  <button onclick="openTournament()">TURNIR</button>
+  <button onclick="openTraining()">MASHG‘ULOT</button>
+  <button onclick="closeModes()">← ORQAGA</button>
+</div>
+
+<script>
+function openModes(){
+ document.getElementById('modeMenu').style.display='block';
+}
+function closeModes(){
+ document.getElementById('modeMenu').style.display='none';
+}
+function quickMatch(){
+ alert('TEZKOR O‘YIN');
+}
+function openTournament(){
+ alert('TURNIR');
+}
+function openTraining(){
+ alert('MASHG‘ULOT');
+}
+</script>
+ <body>
 <div id="menu">
  <div class="stadium"></div>
  <div class="lights"></div>
