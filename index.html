@@ -2,174 +2,225 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FOOTBALL ONLINE</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#08090b;color:#fff;font-family:Arial;overflow:hidden;touch-action:none}
-header{height:55px;background:#111;padding:12px;text-align:center;border-bottom:2px solid #c9a33b}
-header b{color:#e4bd50;letter-spacing:2px}
-#score{display:flex;justify-content:space-around;padding:10px;background:#151515;font-weight:bold}
-#score span{color:#e7bd4c}
-canvas{display:block;width:100%;height:calc(100dvh - 195px);background:#16743b}
-#controls{height:140px;display:flex;justify-content:space-around;align-items:center;background:#101114}
-button{background:#202126;color:#eac65b;border:2px solid #b58b2c;border-radius:50%;width:62px;height:62px;font-weight:bold;font-size:12px;touch-action:none}
-#stick{width:105px;height:105px;border-radius:50%;border:2px solid #b58b2c;position:relative;background:#252525}
-#knob{position:absolute;width:42px;height:42px;border-radius:50%;background:#d6ad43;left:30px;top:30px}
-.small{font-size:10px;color:#aaa;text-align:center}
+body{
+ margin:0;background:#080909;color:white;
+ font-family:Arial,sans-serif;overflow:hidden;
+}
+#menu{
+ min-height:100vh;position:relative;overflow:hidden;
+ background:
+ radial-gradient(ellipse at 50% 35%,#35433b 0%,#17231e 35%,#080909 78%);
+}
+.stadium{
+ position:absolute;inset:0;
+ background:
+ repeating-linear-gradient(90deg,transparent 0 8%,#d5b45b12 9%,transparent 10%),
+ linear-gradient(180deg,#111b18,#26382d 45%,#07100b);
+ clip-path:polygon(0 0,100% 0,100% 85%,50% 100%,0 85%);
+}
+.stadium:before{
+ content:"";position:absolute;left:5%;right:5%;top:12%;
+ height:52%;border:5px solid #b99a4c66;
+ border-radius:50% 50% 12% 12%;
+ box-shadow:0 0 35px #d7b65a55,inset 0 0 35px #d7b65a33;
+}
+.lights{
+ position:absolute;top:12%;left:0;width:100%;
+ height:5px;background:#ffe6a1;
+ box-shadow:0 0 18px 8px #eac66b88;
+ animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+ from{opacity:.45;filter:brightness(.8)}
+ to{opacity:1;filter:brightness(1.8)}
+}
+.pitch{
+ position:absolute;bottom:-15%;left:10%;width:80%;height:45%;
+ background:repeating-linear-gradient(90deg,#16462d 0 12%,#205b39 12% 24%);
+ transform:perspective(250px) rotateX(35deg);
+ border:2px solid #d7bd75;
+}
+.pitch:after{
+ content:"";position:absolute;inset:12%;
+ border:2px solid #ffffff66;
+}
+.top{
+ position:absolute;top:18px;left:20px;right:20px;
+ display:flex;justify-content:space-between;align-items:center;
+ z-index:5;
+}
+.logo{
+ color:#e6c36b;font-size:20px;font-weight:900;
+ letter-spacing:2px;
+}
+.clubname{
+ position:absolute;top:23px;left:50%;transform:translateX(-50%);
+ color:#f1d58d;font-weight:bold;letter-spacing:3px;
+ font-size:17px;white-space:nowrap;
+}
+.profile{
+ position:absolute;top:75px;left:20px;
+ background:#080909bb;border:1px solid #c6a34d;
+ border-radius:12px;padding:10px 14px;
+ color:#f2d58c;font-size:12px;z-index:5;
+}
+.player{
+ position:absolute;top:24%;left:50%;
+ transform:translateX(-50%);
+ width:145px;height:260px;z-index:2;
+ animation:move 3s infinite ease-in-out;
+}
+.head{
+ width:48px;height:48px;background:#c58c65;
+ border-radius:50%;margin:auto;
+ border:3px solid #e7c36c;
+}
+.body{
+ width:90px;height:112px;margin:auto;
+ background:linear-gradient(90deg,#151515,#b99a4c,#171717);
+ border-radius:22px 22px 10px 10px;
+ border:2px solid #e2c16d;
+}
+.legs{
+ width:75px;height:75px;margin:auto;
+ border-left:18px solid #151515;
+ border-right:18px solid #151515;
+}
+.ball{
+ position:absolute;bottom:8px;right:4px;
+ width:27px;height:27px;border-radius:50%;
+ background:radial-gradient(circle,#fff 0 35%,#111 37% 45%,#eee 48%);
+ border:2px solid white;
+ animation:ball 1.3s infinite alternate;
+}
+@keyframes move{
+ 0%,100%{translate:0 0}
+ 50%{translate:0 -8px}
+}
+@keyframes ball{
+ to{transform:translate(-18px,-7px) rotate(100deg)}
+}
+.playerinfo{
+ position:absolute;top:60%;left:50%;
+ transform:translateX(-50%);
+ text-align:center;z-index:4;
+ background:#080909bb;border:1px solid #c9a64e;
+ border-radius:10px;padding:9px 20px;
+ white-space:nowrap;
+}
+.playerinfo strong{color:#f0d17d;font-size:18px}
+.playerinfo small{display:block;margin-top:5px;color:#ddd}
+.buttons{
+ position:absolute;top:36%;left:20px;z-index:5;
+}
+button{
+ color:#f4d78b;background:linear-gradient(145deg,#29251a,#080909);
+ border:1px solid #c6a34d;border-radius:10px;
+ padding:13px 17px;font-weight:bold;
+ cursor:pointer;transition:.2s;
+}
+button:active{transform:scale(1.09)}
+.play{
+ font-size:22px;padding:18px 35px;
+ background:linear-gradient(145deg,#8d6c26,#211b0d);
+ box-shadow:0 0 22px #d5ae4c55;
+}
+.rightmenu{
+ position:absolute;right:17px;top:32%;
+ display:flex;flex-direction:column;gap:12px;
+ z-index:5;
+}
+.rightmenu button{min-width:125px}
+.bottom{
+ position:absolute;bottom:15px;left:0;width:100%;
+ text-align:center;color:#b9a36d;font-size:10px;
+ letter-spacing:2px;z-index:5;
+}
+#panel{
+ display:none;position:absolute;inset:0;z-index:10;
+ background:#080909f5;padding:75px 20px 20px;
+ text-align:center;
+}
+#panel h2{color:#e6c36b}
+#panel button{margin-top:25px}
+@media(max-width:500px){
+ .logo{font-size:15px}
+ .clubname{top:55px;font-size:13px}
+ .profile{top:90px}
+ .player{top:25%;transform:translateX(-50%) scale(.85)}
+ .playerinfo{top:61%}
+ .buttons{left:12px;top:39%}
+ .play{padding:15px 20px;font-size:18px}
+ .rightmenu{right:10px;top:38%;gap:9px}
+ .rightmenu button{min-width:105px;padding:11px 8px;font-size:11px}
+}
 </style>
 </head>
 <body>
-<header><b>FOOTBALL ONLINE</b></header>
-<div id="score">
-<div>REAL <span id="a">0</span></div>
-<div id="clock">00:00</div>
-<div>FO ONLINE <span id="b">0</span></div>
+<div id="menu">
+ <div class="stadium"></div>
+ <div class="lights"></div>
+ <div class="pitch"></div>
+
+ <div class="top">
+  <div class="logo">FOOTBALL<br>ONLINE</div>
+ </div>
+
+ <div class="clubname">MY CLUB</div>
+
+ <div class="profile">
+  🏆 KLUB PROFILI<br>
+  LEVEL 1 · 0 FAN
+ </div>
+
+ <div class="player">
+  <div class="head"></div>
+  <div class="body"></div>
+  <div class="legs"></div>
+  <div class="ball"></div>
+ </div>
+
+ <div class="playerinfo">
+  <strong>ABDULLAZIZ</strong>
+  <small>OVR 95 · ST</small>
+ </div>
+
+ <div class="buttons">
+  <button class="play" onclick="openPage('O‘YIN')">⚽ O‘YIN</button>
+ </div>
+
+ <div class="rightmenu">
+  <button onclick="openPage('KLUB')">🏆 KLUB</button>
+  <button onclick="openPage('PACK')">🎁 PACK</button>
+  <button onclick="openPage('TRANSFER')">🔄 TRANSFER</button>
+  <button onclick="openPage('TURNIR')">🏅 TURNIR</button>
+  <button onclick="openPage('DO‘KON')">🛒 DO‘KON</button>
+ </div>
+
+ <div class="bottom">THE NEXT GENERATION OF FOOTBALL</div>
+
+ <div id="panel">
+  <h2 id="pageTitle"></h2>
+  <p id="pageText">FOOTBALL ONLINE</p>
+  <button onclick="closePage()">← ORQAGA</button>
+ </div>
 </div>
-<canvas id="game"></canvas>
-<div id="controls">
-<div>
-<div id="stick"><div id="knob"></div></div>
-<div class="small">HARAKAT</div>
-</div>
-<button id="pass">PAS</button>
-<button id="shoot">ZARBA</button>
-<button id="sprint">TEZLIK</button>
-</div>
+
 <script>
-const c=document.getElementById("game");
-const ctx=c.getContext("2d");
-let W=0,H=0;
-function resize(){
- const r=c.getBoundingClientRect();
- W=c.width=r.width*devicePixelRatio;
- H=c.height=r.height*devicePixelRatio;
- ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
- W=r.width;H=r.height;
+function openPage(name){
+ document.getElementById('pageTitle').innerText=name;
+ document.getElementById('pageText').innerText=
+ name==='O‘YIN'?'O‘YIN REJIMI TANLANADI':
+ name+' BO‘LIMI';
+ document.getElementById('panel').style.display='block';
 }
-window.addEventListener("resize",resize);resize();
-
-let players=[];
-for(let team=0;team<2;team++){
- for(let i=0;i<11;i++){
-  players.push({
-   team,
-   x:team===0?W*.22+(i%3)*12:W*.72-(i%3)*12,
-   y:H*(.12+Math.floor(i/3)*.19),
-   r:7,
-   speed:2
-  });
- }
+function closePage(){
+ document.getElementById('panel').style.display='none';
 }
-let selected=players[0];
-let ball={x:W/2,y:H/2,vx:0,vy:0};
-let scoreA=0,scoreB=0,seconds=0;
-let dx=0,dy=0,fast=false;
-let running=true;
-function resetPositions(){
- players.forEach((p,i)=>{
-  p.x=p.team===0?W*.22+(i%3)*12:W*.72-(i%3)*12;
-  p.y=H*(.12+Math.floor(i/3)*.19);
- });
- ball.x=W/2;ball.y=H/2;ball.vx=ball.vy=0;
-}
-function drawField(){
- ctx.fillStyle="#16743b";ctx.fillRect(0,0,W,H);
- for(let i=0;i<8;i++){
-  ctx.fillStyle=i%2?"#197b40":"#18743b";
-  ctx.fillRect(i*W/8,0,W/8,H);
- }
- ctx.strokeStyle="rgba(255,255,255,.8)";
- ctx.lineWidth=2;
- ctx.strokeRect(10,10,W-20,H-20);
- ctx.beginPath();ctx.moveTo(W/2,10);ctx.lineTo(W/2,H-10);ctx.stroke();
- ctx.beginPath();ctx.arc(W/2,H/2,Math.min(W,H)*.12,0,Math.PI*2);ctx.stroke();
- ctx.strokeRect(10,H*.28,45,H*.44);
- ctx.strokeRect(W-55,H*.28,45,H*.44);
- ctx.strokeRect(10,H*.39,18,H*.22);
- ctx.strokeRect(W-28,H*.39,18,H*.22);
-}
-function drawPlayer(p){
- ctx.beginPath();
- ctx.arc(p.x,p.y,p.r+2,0,Math.PI*2);
- ctx.fillStyle=p.team===0?"#f1c94c":"#e9e9e9";
- ctx.fill();
- ctx.strokeStyle=p===selected?"#ff3333":"#222";
- ctx.lineWidth=p===selected?3:1;
- ctx.stroke();
-}
-function update(){
- players.forEach(p=>{
-  if(p!==selected){
-   let targetX=p.team===0?W*.28:W*.72;
-   let targetY=p.y;
-   if(p.team===1 && Math.hypot(ball.x-p.x,ball.y-p.y)<90){
-    targetX=ball.x;targetY=ball.y;
-   }
-   p.x+=(targetX-p.x)*.012;
-   p.y+=(targetY-p.y)*.012;
-  }
- });
- selected.x=Math.max(15,Math.min(W-15,selected.x+dx*(fast?4:2.5)));
- selected.y=Math.max(15,Math.min(H-15,selected.y+dy*(fast?4:2.5)));
- let d=Math.hypot(ball.x-selected.x,ball.y-selected.y);
- if(d<selected.r+12 && Math.hypot(ball.vx,ball.vy)<1){
-  ball.x=selected.x+12;ball.y=selected.y;
- }
- ball.x+=ball.vx;ball.y+=ball.vy;
- ball.vx*=.985;ball.vy*=.985;
- if(ball.y<12||ball.y>H-12)ball.vy*=-.8;
- if(ball.x<12||ball.x>W-12)ball.vx*=-.8;
- if(ball.x<8&&ball.y>H*.39&&ball.y<H*.61){scoreB++;resetPositions();}
- if(ball.x>W-8&&ball.y>H*.39&&ball.y<H*.61){scoreA++;resetPositions();}
- document.getElementById("a").textContent=scoreA;
- document.getElementById("b").textContent=scoreB;
-}
-function render(){
- update();drawField();
- players.forEach(drawPlayer);
- ctx.beginPath();ctx.arc(ball.x,ball.y,6,0,Math.PI*2);
- ctx.fillStyle="#fff";ctx.fill();
- ctx.strokeStyle="#111";ctx.stroke();
- requestAnimationFrame(render);
-}
-render();
-setInterval(()=>{
- if(running){
- seconds++;
- document.getElementById("clock").textContent=
- String(Math.floor(seconds/60)).padStart(2,"0")+":"+
- String(seconds%60).padStart(2,"0");
- }
-},1000);
-
-const stick=document.getElementById("stick");
-const knob=document.getElementById("knob");
-let active=false;
-function moveStick(e){
- const r=stick.getBoundingClientRect();
- let x=e.clientX-(r.left+r.width/2);
- let y=e.clientY-(r.top+r.height/2);
- const len=Math.hypot(x,y),max=32;
- if(len>max){x=x/len*max;y=y/len*max;}
- knob.style.left=(30+x)+"px";knob.style.top=(30+y)+"px";
- dx=x/max;dy=y/max;
-}
-stick.addEventListener("pointerdown",e=>{active=true;stick.setPointerCapture(e.pointerId);moveStick(e)});
-stick.addEventListener("pointermove",e=>{if(active)moveStick(e)});
-function stopStick(){active=false;dx=dy=0;knob.style.left="30px";knob.style.top="30px";}
-stick.addEventListener("pointerup",stopStick);
-stick.addEventListener("pointercancel",stopStick);
-document.getElementById("sprint").addEventListener("pointerdown",()=>fast=true);
-document.getElementById("sprint").addEventListener("pointerup",()=>fast=false);
-document.getElementById("pass").addEventListener("pointerdown",()=>{
- let mate=players.find(p=>p.team===0&&p!==selected);
- if(mate){ball.x=selected.x;ball.y=selected.y;ball.vx=(mate.x-selected.x)*.09;ball.vy=(mate.y-selected.y)*.09;}
-});
-document.getElementById("shoot").addEventListener("pointerdown",()=>{
- ball.x=selected.x;ball.y=selected.y;
- ball.vx=W*.045;ball.vy=(H/2-ball.y)*.025;
-});
 </script>
 </body>
 </html>
