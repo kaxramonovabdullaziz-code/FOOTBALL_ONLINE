@@ -125,55 +125,133 @@ function chooseTeam(team){
  showScreen('opponentScreen');
 }
 
+
 function start3D(){
- if(typeof THREE==='undefined'){
-  alert('3D kutubxonasi yuklanmadi. Internetni tekshiring.');
-  return;
- }
  showScreen('football3d');
+
  const box=document.getElementById('field3d');
  box.innerHTML='';
+
  const scene=new THREE.Scene();
  scene.background=new THREE.Color(0x07150d);
+
  const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,1000);
  camera.position.set(0,42,65);
  camera.lookAt(0,0,0);
+
  renderer=new THREE.WebGLRenderer({antialias:true});
  renderer.setSize(innerWidth,innerHeight);
  box.appendChild(renderer.domElement);
+
  scene.add(new THREE.HemisphereLight(0xffffff,0x225533,2));
+
  const light=new THREE.DirectionalLight(0xffffff,2);
- light.position.set(0,30,10);scene.add(light);
- const grass=new THREE.Mesh(new THREE.PlaneGeometry(68,105),new THREE.MeshStandardMaterial({color:0x176b35}));
- grass.rotation.x=-Math.PI/2;scene.add(grass);
+ light.position.set(0,30,10);
+ scene.add(light);
+
+ const grass=new THREE.Mesh(
+  new THREE.PlaneGeometry(68,105),
+  new THREE.MeshStandardMaterial({color:0x176b35})
+ );
+ grass.rotation.x=-Math.PI/2;
+ scene.add(grass);
+
  const lineMat=new THREE.MeshBasicMaterial({color:0xffffff});
+
  function line(x,z,w,h){
   const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),lineMat);
-  m.rotation.x=-Math.PI/2;m.position.set(x,.04,z);scene.add(m);
+  m.rotation.x=-Math.PI/2;
+  m.position.set(x,.04,z);
+  scene.add(m);
  }
- line(0,0,68,.18);line(0,-52,68,.18);line(0,52,68,.18);
- line(-34,0,.18,105);line(34,0,.18,105);
- const circle=new THREE.Mesh(new THREE.RingGeometry(9.05,9.2,64),lineMat);
- circle.rotation.x=-Math.PI/2;circle.position.y=.05;scene.add(circle);
+
+ line(0,0,68,.18);
+ line(0,-52,68,.18);
+ line(0,52,68,.18);
+ line(-34,0,.18,105);
+ line(34,0,.18,105);
+
+ const circle=new THREE.Mesh(
+  new THREE.RingGeometry(9.05,9.2,64),
+  lineMat
+ );
+ circle.rotation.x=-Math.PI/2;
+ circle.position.y=.05;
+ scene.add(circle);
+
  function player(x,z,color){
-  const p=new THREE.Mesh(new THREE.CylinderGeometry(.65,.65,1.8,16),new THREE.MeshStandardMaterial({color}));
-  p.position.set(x,1,z);scene.add(p);
-  const head=new THREE.Mesh(new THREE.SphereGeometry(.42,16,16),new THREE.MeshStandardMaterial({color:0xd5a078}));
-  head.position.set(x,2.15,z);scene.add(head);
+  const shirt=new THREE.Mesh(
+   new THREE.CylinderGeometry(.65,.65,1.8,16),
+   new THREE.MeshStandardMaterial({color})
+  );
+  shirt.position.set(x,1,z);
+  scene.add(shirt);
+
+  const head=new THREE.Mesh(
+   new THREE.SphereGeometry(.42,16,16),
+   new THREE.MeshStandardMaterial({color:0xd5a078})
+  );
+  head.position.set(x,2.15,z);
+  scene.add(head);
  }
+
+ // Birinchi jamoa
  for(let i=0;i<11;i++){
   player(-25+(i%4)*5,-35+Math.floor(i/4)*9,0xe0b84e);
+ }
+
+ // Ikkinchi jamoa
+ for(let i=0;i<11;i++){
   player(-25+(i%4)*5,35-Math.floor(i/4)*9,0xffffff);
  }
- const ball=new THREE.Mesh(new THREE.SphereGeometry(.65,24,24),new THREE.MeshStandardMaterial({color:0xffffff}));
- ball.position.set(0,.65,0);scene.add(ball);
+
+ // Zaxira futbolchilar
+ for(let i=0;i<7;i++){
+  player(-27+i*9,56,0xd5d5d5);
+ }
+
+ const ball=new THREE.Mesh(
+  new THREE.SphereGeometry(.65,24,24),
+  new THREE.MeshStandardMaterial({color:0xffffff})
+ );
+ ball.position.set(0,.65,0);
+ scene.add(ball);
+
+ // Tarkib ma'lumotlari
+ const info=document.createElement('div');
+ info.style.cssText=
+ 'position:absolute;top:65px;left:10px;right:10px;text-align:center;color:#f4d78b;font-weight:bold;z-index:25;pointer-events:none';
+ info.innerHTML=
+ '<div style="font-size:19px">TARKIBLAR</div>'+
+ '<div style="font-size:13px;margin-top:7px">REAL MADRID  OVR 95  VS  AI JAMOA</div>'+
+ '<div style="font-size:12px;margin-top:7px">11 ASOSIY · 7 ZAXIRA</div>';
+ box.appendChild(info);
+
+ const start=document.createElement('button');
+ start.innerText='O‘YINNI BOSHLASH';
+ start.style.cssText=
+ 'position:absolute;bottom:25px;left:50%;transform:translateX(-50%);z-index:30;background:#8d6c26;color:white;padding:16px 25px';
+ start.onclick=()=>{
+  alert('Uchrashuvga tayyorgarlik!');
+ };
+ box.appendChild(start);
+
  function animate(){
   animationId=requestAnimationFrame(animate);
   renderer.render(scene,camera);
  }
  animate();
 }
+
 function stop3D(){
+ cancelAnimationFrame(animationId);
+ if(renderer){
+  renderer.dispose();
+  renderer=null;
+ }
+ showScreen('opponentScreen');
+}
+
  cancelAnimationFrame(animationId);
  if(renderer){renderer.dispose();renderer=null;}
  showScreen('opponentScreen');
