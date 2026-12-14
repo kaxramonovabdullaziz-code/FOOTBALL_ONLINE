@@ -268,7 +268,10 @@ function createStadium(){
   camera=new THREE.PerspectiveCamera(55,holder.clientWidth/holder.clientHeight,0.1,300);
   camera.position.set(0,48,65);
   camera.lookAt(0,0,0);
-
+if(!holder.clientWidth || !holder.clientHeight){
+  holder.innerHTML="STADION O‘LCHAMI ANIQLANMADI";
+  return;
+ }
   renderer=new THREE.WebGLRenderer({antialias:true});
   renderer.setSize(holder.clientWidth,holder.clientHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
