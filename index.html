@@ -312,18 +312,97 @@ if(!holder.clientWidth || !holder.clientHeight){
   circle.position.y=.1;
   scene.add(circle);
 
- function player(x,z,color){
-  const kit = new THREE.MeshStandardMaterial({color:color});
-  const skin = new THREE.MeshStandardMaterial({color:0xf0c59b});
-  const shorts = new THREE.MeshStandardMaterial({color:0x171717});
-  const shoes = new THREE.MeshStandardMaterial({color:0xeeeeee});
+
+function player(x,z,color){
+  const group=new THREE.Group();
+  group.position.set(x,0,z);
+  scene.add(group);
+
+  const kit=new THREE.MeshStandardMaterial({
+    color:color, roughness:.75
+  });
+  const skin=new THREE.MeshStandardMaterial({
+    color:0xc98f68, roughness:.8
+  });
+  const shorts=new THREE.MeshStandardMaterial({
+    color:0x202027
+  });
+  const socks=new THREE.MeshStandardMaterial({
+    color:color
+  });
+  const shoes=new THREE.MeshStandardMaterial({
+    color:0xeeeeee, roughness:.5
+  });
+  const hair=new THREE.MeshStandardMaterial({
+    color:0x21170f
+  });
 
   function part(geometry,material,px,py,pz){
     const mesh=new THREE.Mesh(geometry,material);
-    mesh.position.set(x+px,py,z+pz);
-    scene.add(mesh);
+    mesh.position.set(px,py,pz);
+    group.add(mesh);
     return mesh;
   }
+
+  // Gavda
+  part(new THREE.CylinderGeometry(.52,.68,1.25,24),kit,0,2.25,0);
+
+  // Yelka
+  part(new THREE.SphereGeometry(.59,20,16),kit,0,2.72,0);
+
+  // Bo‘yin
+  part(new THREE.CylinderGeometry(.17,.19,.3,16),skin,0,3.02,0);
+
+  // Bosh
+  part(new THREE.SphereGeometry(.38,24,20),skin,0,3.43,0);
+
+  // Soch
+  part(
+    new THREE.SphereGeometry(.39,24,16,0,Math.PI*2,0,Math.PI/2),
+    hair,0,3.53,0
+  );
+
+  // Quloqlar
+  part(new THREE.SphereGeometry(.09,12,12),skin,-.37,3.42,0);
+  part(new THREE.SphereGeometry(.09,12,12),skin,.37,3.42,0);
+
+  // Yuz detallari
+  const dark=new THREE.MeshStandardMaterial({color:0x21170f});
+  part(new THREE.SphereGeometry(.045,10,10),dark,-.13,3.47,-.34);
+  part(new THREE.SphereGeometry(.045,10,10),dark,.13,3.47,-.34);
+
+  // Qo‘llar
+  const armL=part(new THREE.CylinderGeometry(.13,.16,.85,16),kit,-.67,2.35,0);
+  const armR=part(new THREE.CylinderGeometry(.13,.16,.85,16),kit,.67,2.35,0);
+  armL.rotation.z=-.12;
+  armR.rotation.z=.12;
+
+  // Kaftlar
+  part(new THREE.SphereGeometry(.15,12,12),skin,-.72,1.88,0);
+  part(new THREE.SphereGeometry(.15,12,12),skin,.72,1.88,0);
+
+  // Shortik
+  part(new THREE.CylinderGeometry(.58,.61,.55,20),shorts,0,1.35,0);
+
+  // Oyoqlar
+  const legL=part(new THREE.CylinderGeometry(.19,.16,.9,16),skin,-.29,.82,0);
+  const legR=part(new THREE.CylinderGeometry(.19,.16,.9,16),skin,.29,.82,0);
+
+  // Futbol paypoqlari
+  part(new THREE.CylinderGeometry(.18,.19,.48,16),socks,-.29,.38,0);
+  part(new THREE.CylinderGeometry(.18,.19,.48,16),socks,.29,.38,0);
+
+  // Butsa
+  part(new THREE.BoxGeometry(.3,.18,.52),shoes,-.29,.12,-.12);
+  part(new THREE.BoxGeometry(.3,.18,.52),shoes,.29,.12,-.12);
+
+  // Forma chizig‘i
+  const stripe=new THREE.MeshStandardMaterial({color:0xffffff});
+  part(new THREE.BoxGeometry(.07,.85,.025),stripe,0,2.3,-.51);
+
+  return group;
+}
+
 
   // Tana va futbolka
   part(new THREE.CylinderGeometry(.65,.8,1.5,16),kit,0,2.1,0);
