@@ -141,6 +141,8 @@ h2{color:#edc45c}
  border:2px solid #b88b32;color:#edc45c;
 }
 .act.down{background:linear-gradient(135deg,#edc45c,#a77b20);color:#000;transform:scale(.92)}
+#powerBar{position:absolute;right:20px;bottom:120px;width:84px;height:6px;background:#0008;border:1px solid #b88b32;border-radius:4px;overflow:hidden}
+#powerFill{display:block;height:100%;width:0;background:linear-gradient(90deg,#a77b20,#edc45c)}
 .a-zarba{width:84px;height:84px;right:20px;bottom:30px;font-size:14px}
 .a-pas{width:64px;height:64px;right:116px;bottom:22px}
 .a-uzatma{width:64px;height:64px;right:104px;bottom:96px}
@@ -236,7 +238,7 @@ h2{color:#edc45c}
   <div class="panel">
     <p>11 ASOSIY FUTBOLCHI VS 11 RAQIB</p>
     <button onclick="beginMatch()">O‘YINNI BOSHLASH</button>
-    <button class="back" onclick="stop3D();show('opponents')">ORTGA</button>
+    <button class="back" onclick="matchActive=false;stop3D();show('opponents')">ORTGA</button>
   </div>
 </section>
 
@@ -254,6 +256,7 @@ h2{color:#edc45c}
     <div id="controls">
       <div id="joyBase"><div id="joyKnob"></div></div>
       <div id="actionBtns">
+        <div id="powerBar"><i id="powerFill"></i></div>
         <button class="act a-zarba" data-act="zarba">ZARBA</button>
         <button class="act a-pas" data-act="pas">PAS</button>
         <button class="act a-uzatma" data-act="uzatma">UZATMA</button>
@@ -298,6 +301,8 @@ h2{color:#edc45c}
 <script>
 let selectedTeam = "REAL MADRID";
 let scene, camera, renderer, animationId;
+let bv={x:0,y:0,z:0}, kickLock=0, charge=0, prevAct={}, dashT=0, dashDir=1, mark=null, shadow=null;
+let ball, controlled=null, homePlayers=[], matchActive=false, lastTime=0, camLook=null;
 
 function show(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
@@ -343,7 +348,7 @@ function createStadium(){
   }
 
   camera=new THREE.PerspectiveCamera(55,holder.clientWidth/holder.clientHeight,0.1,300);
-  camera.position.set(0,48,65);
+  camera.position.set(0,48,-65);
   camera.lookAt(0,0,0);
 
   renderer=new THREE.WebGLRenderer({antialias:true});
@@ -462,21 +467,241 @@ function createStadium(){
     [-8,5],[8,5]
   ];
 
-  home.forEach(p=>player(p[0],p[1],0xc9a13a));
+  homePlayers=[];
+  home.forEach(p=>{
+    const g=player(p[0],p[1],0xc9a13a);
+    g.rotation.y=Math.PI;
+    homePlayers.push(g);
+  });
   away.forEach(p=>player(p[0],p[1],0xf1f1f1));
 
-  const ball=new THREE.Mesh(
+  // Boshqariladigan futbolchi (markazga eng yaqin hujumchi) va oltin halqa
+  controlled=homePlayers[9];
+  mark=new THREE.Mesh(
+    new THREE.RingGeometry(1.1,1.4,32),
+    new THREE.MeshBasicMaterial({color:0xedc45c,side:THREE.DoubleSide})
+  );
+  mark.rotation.x=-Math.PI/2;
+  mark.position.y=.12;
+  controlled.add(mark);
+
+  ball=new THREE.Mesh(
     new THREE.SphereGeometry(.7,16,16),
     new THREE.MeshStandardMaterial({color:0xffffff})
   );
   ball.position.set(0,.8,0);
   scene.add(ball);
+  bv={x:0,y:0,z:0};
+  kickLock=0;charge=0;dashT=0;
+  shadow=new THREE.Mesh(
+    new THREE.CircleGeometry(.6,16),
+    new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.35})
+  );
+  shadow.rotation.x=-Math.PI/2;
+  shadow.position.set(0,.06,0);
+  scene.add(shadow);
 
   function animate(){
     animationId=requestAnimationFrame(animate);
+    const now=performance.now();
+    const dt=Math.min(.05,(now-(lastTime||now))/1000);
+    lastTime=now;
+    updateGame(dt);
     renderer.render(scene,camera);
   }
   animate();
+}
+
+/* === 2-BOSQICH: HARAKAT VA KAMERA === */
+function updateGame(dt){
+  if(!matchActive||!controlled)return;
+
+  const m=Math.hypot(joy.x,joy.y);
+  const moving=m>0.12;
+
+  if(moving){
+    // Kamera -Z tomondan qaraydi: ekran o'ngi = -X, ekran tepasi = +Z
+    const dx=-joy.x/m, dz=-joy.y/m;
+    const speed=(actions.yugurish?15:9)*Math.min(1,m);
+    controlled.position.x=Math.max(-32,Math.min(32,controlled.position.x+dx*speed*dt));
+    controlled.position.z=Math.max(-50,Math.min(50,controlled.position.z+dz*speed*dt));
+
+    const target=Math.atan2(-dx,-dz);
+    let diff=target-controlled.rotation.y;
+    diff=Math.atan2(Math.sin(diff),Math.cos(diff));
+    controlled.rotation.y+=diff*Math.min(1,dt*12);
+
+    controlled.position.y=Math.abs(Math.sin(performance.now()/(actions.yugurish?80:110)))*.22;
+  }else{
+    controlled.position.y=0;
+  }
+
+  handleActions(dt,moving);
+  updateBall(dt,moving);
+
+  // Kamera futbolchini orqadan kuzatadi
+  const px=controlled.position.x*.6, pz=controlled.position.z;
+  if(!camLook)camLook=new THREE.Vector3(px,0,pz+8);
+  const k=1-Math.exp(-dt*4);
+  camera.position.x+=(px-camera.position.x)*k;
+  camera.position.y+=(40-camera.position.y)*k;
+  camera.position.z+=(pz-44-camera.position.z)*k;
+  camLook.x+=(px-camLook.x)*k;
+  camLook.z+=(pz+8-camLook.z)*k;
+  camera.lookAt(camLook);
+}
+
+/* === 3-BOSQICH: TO'P FIZIKASI, PAS, UZATMA, ZARBA, FINT === */
+const FRICTION=1.1;
+
+function facingVec(){
+  return {x:-Math.sin(controlled.rotation.y),z:-Math.cos(controlled.rotation.y)};
+}
+
+function ballDist(){
+  return Math.hypot(ball.position.x-controlled.position.x,ball.position.z-controlled.position.z);
+}
+
+function kickBall(dx,dz,speed,lift){
+  const l=Math.hypot(dx,dz)||1;
+  bv.x=dx/l*speed;
+  bv.z=dz/l*speed;
+  bv.y=lift;
+  kickLock=.35;
+}
+
+function switchTo(g){
+  if(!g||g===controlled)return;
+  controlled=g;
+  g.add(mark);
+}
+
+function bestMate(dx0,dz0,maxAng){
+  let best=null,bs=1e9;
+  homePlayers.forEach(g=>{
+    if(g===controlled)return;
+    const dx=g.position.x-controlled.position.x;
+    const dz=g.position.z-controlled.position.z;
+    const d=Math.hypot(dx,dz);
+    if(d<4)return;
+    const c=(dx*dx0+dz*dz0)/d;
+    if(c<Math.cos(maxAng))return;
+    const score=d*(2-c);
+    if(score<bs){bs=score;best=g;}
+  });
+  return best;
+}
+
+function handleActions(dt,moving){
+  const A=actions,P=prevAct;
+  kickLock=Math.max(0,kickLock-dt);
+  const can=kickLock===0 && ballDist()<2.6 && ball.position.y<2.2;
+
+  const f=facingVec();
+  const m=Math.hypot(joy.x,joy.y);
+  const dir=m>.2?{x:-joy.x/m,z:-joy.y/m}:f;
+
+  // ZARBA: bosib tursang kuch yig'iladi, qo'yib yuborsang uriladi
+  if(A.zarba)charge=Math.min(.8,charge+dt);
+  if(P.zarba && !A.zarba){
+    if(can){
+      const pw=charge/.8;
+      kickBall(dir.x,dir.z,21+pw*23,1.5+pw*6);
+    }
+    charge=0;
+  }
+
+  // PAS: oldindagi eng yaqin sherikka yerdan pas
+  if(A.pas && !P.pas && can){
+    const mate=bestMate(dir.x,dir.z,1.1);
+    if(mate){
+      const dx=mate.position.x-controlled.position.x;
+      const dz=mate.position.z-controlled.position.z;
+      const d=Math.hypot(dx,dz);
+      kickBall(dx,dz,Math.min(34,Math.max(11,d*FRICTION*1.3)),0);
+      switchTo(mate);
+    }else{
+      kickBall(dir.x,dir.z,16,0);
+    }
+  }
+
+  // UZATMA: sherikning oldiga, raqib darvozasi tomonga
+  if(A.uzatma && !P.uzatma && can){
+    const mate=bestMate(dir.x,dir.z,1.3);
+    if(mate){
+      const tx=mate.position.x;
+      const tz=Math.min(48,mate.position.z+9);
+      const dx=tx-controlled.position.x;
+      const dz=tz-controlled.position.z;
+      const d=Math.hypot(dx,dz);
+      kickBall(dx,dz,Math.min(36,Math.max(12,d*FRICTION*1.3)),0);
+      switchTo(mate);
+    }else{
+      kickBall(dir.x,dir.z,20,0);
+    }
+  }
+
+  // FINT: tez yon tomonga siljish (har safar teskari tomonga)
+  if(A.fint && !P.fint && dashT<=0){
+    dashT=.22;
+    dashDir*=-1;
+  }
+  if(dashT>0){
+    dashT-=dt;
+    const px=-f.z*dashDir, pz=f.x*dashDir;
+    controlled.position.x=Math.max(-32,Math.min(32,controlled.position.x+px*17*dt));
+    controlled.position.z=Math.max(-50,Math.min(50,controlled.position.z+pz*17*dt));
+  }
+
+  document.getElementById('powerFill').style.width=(charge/.8*100)+'%';
+  prevAct={...actions};
+}
+
+function updateBall(dt,moving){
+  // Oldiga surib yurish (dribling)
+  if(kickLock===0 && ball.position.y<1.2 && ballDist()<2 && (moving||dashT>0)){
+    const f=facingVec();
+    const tx=controlled.position.x+f.x*1.5;
+    const tz=controlled.position.z+f.z*1.5;
+    bv.x=(tx-ball.position.x)*10;
+    bv.z=(tz-ball.position.z)*10;
+  }
+
+  ball.position.x+=bv.x*dt;
+  ball.position.z+=bv.z*dt;
+  bv.y-=26*dt;
+  ball.position.y+=bv.y*dt;
+
+  if(ball.position.y<=.7){
+    ball.position.y=.7;
+    bv.y=bv.y<-3?-bv.y*.5:0;
+  }
+  if(ball.position.y<=.72){
+    const k=Math.exp(-FRICTION*dt);
+    bv.x*=k;
+    bv.z*=k;
+    if(Math.hypot(bv.x,bv.z)<.05){bv.x=0;bv.z=0;}
+  }
+
+  // Maydon chegarasi (darvoza 4-bosqichda)
+  if(Math.abs(ball.position.x)>33.5){
+    ball.position.x=Math.sign(ball.position.x)*33.5;
+    bv.x*=-.4;
+  }
+  if(Math.abs(ball.position.z)>52){
+    ball.position.z=Math.sign(ball.position.z)*52;
+    bv.z*=-.4;
+  }
+
+  ball.rotation.x+=bv.z*dt/.7;
+  ball.rotation.z-=bv.x*dt/.7;
+
+  if(shadow){
+    shadow.position.x=ball.position.x;
+    shadow.position.z=ball.position.z;
+    const sc=Math.max(.4,1-ball.position.y*.08);
+    shadow.scale.set(sc,sc,sc);
+  }
 }
 
 function stop3D(){
@@ -555,6 +780,9 @@ function beginMatch(){
   const st=document.getElementById('stadium');
   view.insertBefore(st,view.firstChild);
   document.getElementById('hudHome').textContent=selectedTeam;
+  camLook=null;
+  lastTime=0;
+  matchActive=true;
   show('playing');
   setTimeout(fitStadium,100);
 }
@@ -563,6 +791,8 @@ function leaveMatch(target){
   const lineup=document.getElementById('lineup');
   const st=document.getElementById('stadium');
   lineup.insertBefore(st,lineup.querySelector('.panel'));
+  matchActive=false;
+  if(camera){camera.position.set(0,48,-65);camera.lookAt(0,0,0);}
   if(target==='home')stop3D();
   show(target);
   setTimeout(fitStadium,100);
