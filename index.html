@@ -231,6 +231,14 @@ button:active{transform:scale(1.09)}
 
 <script>
 function openPage(name){
+ if(name==='O‘YIN'){
+  openFootball3D();
+  return;
+ }
+ document.getElementById('pageTitle').innerText=name;
+ document.getElementById('pageText').innerText=name+' BO‘LIMI';
+ document.getElementById('panel').style.display='block';
+}
  document.getElementById('pageTitle').innerText=name;
  document.getElementById('pageText').innerText=
  name==='O‘YIN'?'O‘YIN REJIMI TANLANADI':
