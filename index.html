@@ -1,461 +1,182 @@
-
 <!DOCTYPE html>
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FOOTBALL ONLINE</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#080909;color:white;
- font-family:Arial,sans-serif;overflow:hidden;
-}
-#menu{
- min-height:100vh;position:relative;overflow:hidden;
- background:
- radial-gradient(ellipse at 50% 35%,#35433b 0%,#17231e 35%,#080909 78%);
-}
-.stadium{
- position:absolute;inset:0;
- background:
- repeating-linear-gradient(90deg,transparent 0 8%,#d5b45b12 9%,transparent 10%),
- linear-gradient(180deg,#111b18,#26382d 45%,#07100b);
- clip-path:polygon(0 0,100% 0,100% 85%,50% 100%,0 85%);
-}
-.stadium:before{
- content:"";position:absolute;left:5%;right:5%;top:12%;
- height:52%;border:5px solid #b99a4c66;
- border-radius:50% 50% 12% 12%;
- box-shadow:0 0 35px #d7b65a55,inset 0 0 35px #d7b65a33;
-}
-.lights{
- position:absolute;top:12%;left:0;width:100%;
- height:5px;background:#ffe6a1;
- box-shadow:0 0 18px 8px #eac66b88;
- animation:glow 2s infinite alternate;
-}
-@keyframes glow{
- from{opacity:.45;filter:brightness(.8)}
- to{opacity:1;filter:brightness(1.8)}
-}
-.pitch{
- position:absolute;bottom:-15%;left:10%;width:80%;height:45%;
- background:repeating-linear-gradient(90deg,#16462d 0 12%,#205b39 12% 24%);
- transform:perspective(250px) rotateX(35deg);
- border:2px solid #d7bd75;
-}
-.pitch:after{
- content:"";position:absolute;inset:12%;
- border:2px solid #ffffff66;
-}
-.top{
- position:absolute;top:18px;left:20px;right:20px;
- display:flex;justify-content:space-between;align-items:center;
- z-index:5;
-}
-.logo{
- color:#e6c36b;font-size:20px;font-weight:900;
- letter-spacing:2px;
-}
-.clubname{
- position:absolute;top:23px;left:50%;transform:translateX(-50%);
- color:#f1d58d;font-weight:bold;letter-spacing:3px;
- font-size:17px;white-space:nowrap;
-}
-.profile{
- position:absolute;top:75px;left:20px;
- background:#080909bb;border:1px solid #c6a34d;
- border-radius:12px;padding:10px 14px;
- color:#f2d58c;font-size:12px;z-index:5;
-}
-.player{
- position:absolute;top:24%;left:50%;
- transform:translateX(-50%);
- width:145px;height:260px;z-index:2;
- animation:move 3s infinite ease-in-out;
-}
-.head{
- width:48px;height:48px;background:#c58c65;
- border-radius:50%;margin:auto;
- border:3px solid #e7c36c;
-}
-.body{
- width:90px;height:112px;margin:auto;
- background:linear-gradient(90deg,#151515,#b99a4c,#171717);
- border-radius:22px 22px 10px 10px;
- border:2px solid #e2c16d;
-}
-.legs{
- width:75px;height:75px;margin:auto;
- border-left:18px solid #151515;
- border-right:18px solid #151515;
-}
-.ball{
- position:absolute;bottom:8px;right:4px;
- width:27px;height:27px;border-radius:50%;
- background:radial-gradient(circle,#fff 0 35%,#111 37% 45%,#eee 48%);
- border:2px solid white;
- animation:ball 1.3s infinite alternate;
-}
-@keyframes move{
- 0%,100%{translate:0 0}
- 50%{translate:0 -8px}
-}
-@keyframes ball{
- to{transform:translate(-18px,-7px) rotate(100deg)}
-}
-.playerinfo{
- position:absolute;
- top:75%;
- left:20px;
- transform:none;
- text-align:center;
- z-index:4;
- background:#080909bb;
- border:1px solid #c9a64e;
- border-radius:10px;
- padding:9px 12px;
- white-space:nowrap;
-}
- position:absolute;top:60%;left:50%;
- transform:translateX(-50%);
- text-align:center;z-index:4;
- background:#080909bb;border:1px solid #c9a64e;
- border-radius:10px;padding:9px 20px;
- white-space:nowrap;
-}
+body{margin:0;background:#080909;color:white;font-family:Arial;overflow:hidden}
+button{color:#f4d78b;background:linear-gradient(145deg,#29251a,#080909);border:1px solid #c6a34d;border-radius:10px;padding:13px;font-weight:bold;cursor:pointer;margin:5px}
+button:active{transform:scale(.96)}
+#menu{height:100vh;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#35433b,#080909 78%)}
+.stadium{position:absolute;inset:0;background:linear-gradient(180deg,#111b18,#26382d 45%,#07100b);clip-path:polygon(0 0,100% 0,100% 85%,50% 100%,0 85%)}
+.stadium:before{content:"";position:absolute;left:5%;right:5%;top:12%;height:52%;border:5px solid #b99a4c66;border-radius:50%;box-shadow:0 0 35px #d7b65a55}
+.lights{position:absolute;top:12%;width:100%;height:5px;background:#ffe6a1;box-shadow:0 0 18px 8px #eac66b88}
+.pitch{position:absolute;bottom:-15%;left:10%;width:80%;height:45%;background:repeating-linear-gradient(90deg,#16462d 0 12%,#205b39 12% 24%);transform:perspective(250px) rotateX(35deg);border:2px solid #d7bd75}
+.top{position:absolute;top:18px;left:20px;z-index:5}
+.logo{color:#e6c36b;font-size:20px;font-weight:900;letter-spacing:2px}
+.clubname{position:absolute;top:23px;left:50%;transform:translateX(-50%);color:#f1d58d;font-weight:bold;letter-spacing:3px}
+.profile{position:absolute;top:75px;left:20px;background:#080909bb;border:1px solid #c6a34d;border-radius:12px;padding:10px;color:#f2d58c;font-size:12px;z-index:5}
+.player{position:absolute;top:24%;left:50%;transform:translateX(-50%);width:145px;height:260px;z-index:2}
+.head{width:48px;height:48px;background:#c58c65;border-radius:50%;margin:auto;border:3px solid #e7c36c}
+.body{width:90px;height:112px;margin:auto;background:linear-gradient(90deg,#151515,#b99a4c,#171717);border-radius:22px 22px 10px 10px;border:2px solid #e2c16d}
+.legs{width:75px;height:75px;margin:auto;border-left:18px solid #151515;border-right:18px solid #151515}
+.ball{position:absolute;bottom:8px;right:4px;width:27px;height:27px;border-radius:50%;background:white;animation:ball 1.3s infinite alternate}
+@keyframes ball{to{transform:translate(-18px,-7px) rotate(100deg)}}
+.playerinfo{position:absolute;top:75%;left:20px;background:#080909bb;border:1px solid #c9a64e;border-radius:10px;padding:9px 12px;z-index:4}
 .playerinfo strong{color:#f0d17d;font-size:18px}
-.playerinfo small{display:block;margin-top:5px;color:#ddd}
-.buttons{
- position:absolute;top:36%;left:20px;z-index:5;
-}
-button{
- color:#f4d78b;background:linear-gradient(145deg,#29251a,#080909);
- border:1px solid #c6a34d;border-radius:10px;
- padding:13px 17px;font-weight:bold;
- cursor:pointer;transition:.2s;
-}
-button:active{transform:scale(1.09)}
-.play{
- font-size:22px;padding:18px 35px;
- background:linear-gradient(145deg,#8d6c26,#211b0d);
- box-shadow:0 0 22px #d5ae4c55;
-}
-.rightmenu{
- position:absolute;right:17px;top:32%;
- display:flex;flex-direction:column;gap:12px;
- z-index:5;
-}
-.rightmenu button{min-width:125px}
-.bottom{
- position:absolute;bottom:15px;left:0;width:100%;
- text-align:center;color:#b9a36d;font-size:10px;
- letter-spacing:2px;z-index:5;
-}
-#panel{
- display:none;position:absolute;inset:0;z-index:10;
- background:#080909f5;padding:75px 20px 20px;
- text-align:center;
-}
-#panel h2{color:#e6c36b}
-#panel button{margin-top:25px}
+.playerinfo small{display:block;margin-top:5px}
+.buttons{position:absolute;top:36%;left:20px;z-index:5}
+.play{font-size:22px;padding:18px 35px;background:linear-gradient(145deg,#8d6c26,#211b0d)}
+.rightmenu{position:absolute;right:17px;top:32%;display:flex;flex-direction:column;z-index:5}
+.rightmenu button{min-width:115px}
+.bottom{position:absolute;bottom:15px;width:100%;text-align:center;color:#b9a36d;font-size:10px;z-index:5}
+.screen{display:none;position:fixed;inset:0;z-index:10;background:#080909f5;padding:75px 15px 20px;text-align:center;overflow:auto}
+.screen h2{color:#e6c36b}
+.screen button{display:block;width:90%;max-width:300px;margin:14px auto}
+#football3d{z-index:20;background:#07150d;padding:0}
+#field3d{width:100%;height:100%;touch-action:none}
+#field3d canvas{display:block}
+.back{position:absolute;top:15px;left:12px;z-index:30}
 @media(max-width:500px){
- .logo{font-size:15px}
- .clubname{top:55px;font-size:13px}
- .profile{top:90px}
- .player{top:25%;transform:translateX(-50%) scale(.85)}
- .playerinfo{
- left:20px;
- top:75%;
- transform:none;
- max-width:210px;
- padding:8px 12px;
- }
- .buttons{left:12px;top:39%}
- .play{padding:15px 20px;font-size:18px}
- .rightmenu{right:10px;top:38%;gap:9px}
- .rightmenu button{min-width:105px;padding:11px 8px;font-size:11px}
+.logo{font-size:15px}.clubname{top:55px;font-size:13px}
+.profile{top:90px}.player{top:25%;transform:translateX(-50%) scale(.85)}
+.buttons{left:12px;top:39%}.play{padding:15px 20px;font-size:18px}
+.rightmenu{right:10px;top:38%;gap:5px}
+.rightmenu button{min-width:105px;padding:11px 8px;font-size:11px}
 }
 </style>
 </head>
-<div id="modeMenu" style="display:none">
-  <h2>O‘YIN REJIMI TANLANADI</h2>
-  <button onclick="quickMatch()">TEZKOR O‘YIN</button>
-  <button onclick="openTournament()">TURNIR</button>
-  <button onclick="openTraining()">MASHG‘ULOT</button>
-  <button onclick="closeModes()">← ORQAGA</button>
-</div>
+<body>
 
-<script>
-function openModes(){
- document.getElementById('modeMenu').style.display='block';
-}
-function closeModes(){
- document.getElementById('modeMenu').style.display='none';
-}
-function quickMatch(){
- alert('TEZKOR O‘YIN');
-}
-function openTournament(){
- alert('TURNIR');
-}
-function openTraining(){
- alert('MASHG‘ULOT');
-}
-</script>
- <body>
 <div id="menu">
- <div class="stadium"></div>
- <div class="lights"></div>
- <div class="pitch"></div>
-
- <div class="top">
-  <div class="logo">FOOTBALL<br>ONLINE</div>
- </div>
-
+ <div class="stadium"></div><div class="lights"></div><div class="pitch"></div>
+ <div class="top"><div class="logo">FOOTBALL<br>ONLINE</div></div>
  <div class="clubname">MY CLUB</div>
-
- <div class="profile">
-  🏆 KLUB PROFILI<br>
-  LEVEL 1 · 0 FAN
- </div>
-
- <div class="player">
-  <div class="head"></div>
-  <div class="body"></div>
-  <div class="legs"></div>
-  <div class="ball"></div>
- </div>
-
- <div class="playerinfo">
-  <strong>ABDULLAZIZ</strong>
-  <small>OVR 95 · ST</small>
- </div>
-
- <div class="buttons">
-  <button class="play" onclick="openPage('O‘YIN')">⚽ O‘YIN</button>
- </div>
-
+ <div class="profile">🏆 KLUB PROFILI<br>LEVEL 1 · 0 FAN</div>
+ <div class="player"><div class="head"></div><div class="body"></div><div class="legs"></div><div class="ball"></div></div>
+ <div class="playerinfo"><strong>ABDULLAZIZ</strong><small>OVR 95 · ST</small></div>
+ <div class="buttons"><button class="play" onclick="showScreen('modeScreen')">⚽ O‘YIN</button></div>
  <div class="rightmenu">
-  <button onclick="openPage('KLUB')">🏆 KLUB</button>
-  <button onclick="openPage('PACK')">🎁 PACK</button>
-  <button onclick="openPage('TRANSFER')">🔄 TRANSFER</button>
-  <button onclick="openPage('TURNIR')">🏅 TURNIR</button>
-  <button onclick="openPage('DO‘KON')">🛒 DO‘KON</button>
+  <button onclick="showScreen('clubScreen')">🏆 KLUB</button>
+  <button onclick="showScreen('packScreen')">🎁 PACK</button>
+  <button onclick="showScreen('transferScreen')">🔄 TRANSFER</button>
+  <button onclick="showScreen('tournamentScreen')">🏅 TURNIR</button>
+  <button onclick="showScreen('shopScreen')">🛒 DO‘KON</button>
  </div>
-
  <div class="bottom">THE NEXT GENERATION OF FOOTBALL</div>
-
- <div id="panel">
-  <h2 id="pageTitle"></h2>
-  <p id="pageText">FOOTBALL ONLINE</p>
-  <button onclick="closePage()">← ORQAGA</button>
- </div>
 </div>
 
-<script>
+<div class="screen" id="modeScreen">
+ <h2>O‘YIN REJIMI TANLANADI</h2>
+ <button onclick="startMatch()">⚽ TEZKOR O‘YIN</button>
+ <button onclick="showScreen('tournamentScreen')">🏆 TURNIR</button>
+ <button onclick="showScreen('trainingScreen')">🎯 MASHG‘ULOT</button>
+ <button onclick="showScreen('')">← ORQAGA</button>
+</div>
 
-<div id="football3d" style="display:none;width:100%;height:100vh;background:#07150d;position:fixed;inset:0;z-index:20">
-  <button onclick="document.getElementById('football3d').style.display='none'" style="position:absolute;top:20px;left:20px;z-index:5">← ORQAGA</button>
-  <div id="field3d" style="width:100%;height:100%"></div>
+<div class="screen" id="teamScreen">
+ <h2>JAMOA TANLASH</h2>
+ <button onclick="chooseTeam('Real Madrid')">REAL MADRID</button>
+ <button onclick="chooseTeam('Barcelona')">BARCELONA</button>
+ <button onclick="chooseTeam('Manchester City')">MANCHESTER CITY</button>
+ <button onclick="chooseTeam('Liverpool')">LIVERPOOL</button>
+ <button onclick="showScreen('modeScreen')">← ORQAGA</button>
+</div>
+
+<div class="screen" id="opponentScreen">
+ <h2>RAQIB TANLASH</h2>
+ <button onclick="start3D()">RAQIB: AI JAMOA</button>
+ <button onclick="showScreen('teamScreen')">← ORQAGA</button>
+</div>
+
+<div class="screen" id="tournamentScreen">
+ <h2>TURNIR</h2><p>Turnir rejimi</p>
+ <button onclick="showScreen('modeScreen')">← ORQAGA</button>
+</div>
+<div class="screen" id="trainingScreen">
+ <h2>MASHG‘ULOT</h2><p>Mashg‘ulot rejimi</p>
+ <button onclick="showScreen('modeScreen')">← ORQAGA</button>
+</div>
+<div class="screen" id="clubScreen"><h2>KLUB</h2><button onclick="showScreen('')">← ORQAGA</button></div>
+<div class="screen" id="packScreen"><h2>PACK</h2><button onclick="showScreen('')">← ORQAGA</button></div>
+<div class="screen" id="transferScreen"><h2>TRANSFER</h2><button onclick="showScreen('')">← ORQAGA</button></div>
+<div class="screen" id="shopScreen"><h2>DO‘KON</h2><button onclick="showScreen('')">← ORQAGA</button></div>
+
+<div class="screen" id="football3d">
+ <button class="back" onclick="stop3D()">← ORQAGA</button>
+ <div id="field3d"></div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
+let selectedTeam='';
+let renderer,animationId;
+
+function showScreen(id){
+ document.querySelectorAll('.screen').forEach(s=>s.style.display='none');
+ if(id) document.getElementById(id).style.display='block';
+}
+function startMatch(){showScreen('teamScreen')}
+function chooseTeam(team){
+ selectedTeam=team;
+ showScreen('opponentScreen');
+}
+
 function start3D(){
- const box=document.getElementById('field3d');
- box.innerHTML='';
- const scene=new THREE.Scene();
- scene.background=new THREE.Color(0x07150d);
- const camera=new THREE.PerspectiveCamera(55,box.clientWidth/box.clientHeight,0.1,1000);
- camera.position.set(0,28,35);
- camera.lookAt(0,0,0);
-
- const renderer=new THREE.WebGLRenderer({antialias:true});
- renderer.setSize(box.clientWidth,box.clientHeight);
- box.appendChild(renderer.domElement);
-
- scene.add(new THREE.HemisphereLight(0xffffff,0x225533,2));
- const light=new THREE.DirectionalLight(0xffffff,2);
- light.position.set(0,30,10);
- scene.add(light);
-
- const grass=new THREE.Mesh(
-  new THREE.PlaneGeometry(68,105),
-  new THREE.MeshStandardMaterial({color:0x176b35})
- );
- grass.rotation.x=-Math.PI/2;
- scene.add(grass);
-
- const lineMat=new THREE.MeshBasicMaterial({color:0xffffff});
- function line(x,z,w,h){
-  const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),lineMat);
-  m.rotation.x=-Math.PI/2;
-  m.position.set(x,0.03,z);
-  scene.add(m);
- }
- line(0,0,68,0.18);
- line(0,-52,68,0.18);
- line(0,52,68,0.18);
- line(-34,0,0.18,105);
- line(34,0,0.18,105);
-
- const circle=new THREE.Mesh(
-  new THREE.RingGeometry(9.05,9.2,64),
-  lineMat
- );
- circle.rotation.x=-Math.PI/2;
- circle.position.y=.04;
- scene.add(circle);
-
- function player(x,z,color){
-  const p=new THREE.Mesh(
-   new THREE.CylinderGeometry(.65,.65,1.8,16),
-   new THREE.MeshStandardMaterial({color})
-  );
-  p.position.set(x,1,z);
-  scene.add(p);
-  const head=new THREE.Mesh(
-   new THREE.SphereGeometry(.42,16,16),
-   new THREE.MeshStandardMaterial({color:0xd5a078})
-  );
-  head.position.set(x,2.15,z);
-  scene.add(head);
- }
- for(let i=0;i<11;i++){
-  player(-25+(i%4)*5,-35+Math.floor(i/4)*9,0xe0b84e);
-  player(-25+(i%4)*5,35-Math.floor(i/4)*9,0xffffff);
- }
-
- const ball=new THREE.Mesh(
-  new THREE.SphereGeometry(.65,24,24),
-  new THREE.MeshStandardMaterial({color:0xffffff})
- );
- ball.position.set(0,.65,0);
- scene.add(ball);
-
- function animate(){
-  requestAnimationFrame(animate);
-  renderer.render(scene,camera);
- }
- animate();
-}
-function openFootball3D(){
- document.getElementById('football3d').style.display='block';
- start3D();
-}
-</script>
-
- if(name==='O‘YIN'){
-  openFootball3D();
+ if(typeof THREE==='undefined'){
+  alert('3D kutubxonasi yuklanmadi. Internetni tekshiring.');
   return;
  }
- document.getElementById('pageTitle').innerText=name;
- document.getElementById('pageText').innerText=name+' BO‘LIMI';
- document.getElementById('panel').style.display='block';
-}
- document.getElementById('pageTitle').innerText=name;
- document.getElementById('pageText').innerText=
- name==='O‘YIN'?'O‘YIN REJIMI TANLANADI':
- name+' BO‘LIMI';
- document.getElementById('panel').style.display='block';
-}
-function closePage(){
- document.getElementById('panel').style.display='none';
-}
-</script>
-
-<div id="football3d" style="display:none;width:100%;height:100vh;background:#07150d;position:fixed;inset:0;z-index:20">
-  <button onclick="document.getElementById('football3d').style.display='none'" style="position:absolute;top:20px;left:20px;z-index:5">← ORQAGA</button>
-  <div id="field3d" style="width:100%;height:100%"></div>
-</div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
-function start3D(){
+ showScreen('football3d');
  const box=document.getElementById('field3d');
  box.innerHTML='';
  const scene=new THREE.Scene();
  scene.background=new THREE.Color(0x07150d);
- const camera=new THREE.PerspectiveCamera(55,box.clientWidth/box.clientHeight,0.1,1000);
- camera.position.set(0,28,35);
+ const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,1000);
+ camera.position.set(0,42,65);
  camera.lookAt(0,0,0);
-
- const renderer=new THREE.WebGLRenderer({antialias:true});
- renderer.setSize(box.clientWidth,box.clientHeight);
+ renderer=new THREE.WebGLRenderer({antialias:true});
+ renderer.setSize(innerWidth,innerHeight);
  box.appendChild(renderer.domElement);
-
  scene.add(new THREE.HemisphereLight(0xffffff,0x225533,2));
  const light=new THREE.DirectionalLight(0xffffff,2);
- light.position.set(0,30,10);
- scene.add(light);
-
- const grass=new THREE.Mesh(
-  new THREE.PlaneGeometry(68,105),
-  new THREE.MeshStandardMaterial({color:0x176b35})
- );
- grass.rotation.x=-Math.PI/2;
- scene.add(grass);
-
+ light.position.set(0,30,10);scene.add(light);
+ const grass=new THREE.Mesh(new THREE.PlaneGeometry(68,105),new THREE.MeshStandardMaterial({color:0x176b35}));
+ grass.rotation.x=-Math.PI/2;scene.add(grass);
  const lineMat=new THREE.MeshBasicMaterial({color:0xffffff});
  function line(x,z,w,h){
   const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),lineMat);
-  m.rotation.x=-Math.PI/2;
-  m.position.set(x,0.03,z);
-  scene.add(m);
+  m.rotation.x=-Math.PI/2;m.position.set(x,.04,z);scene.add(m);
  }
- line(0,0,68,0.18);
- line(0,-52,68,0.18);
- line(0,52,68,0.18);
- line(-34,0,0.18,105);
- line(34,0,0.18,105);
-
- const circle=new THREE.Mesh(
-  new THREE.RingGeometry(9.05,9.2,64),
-  lineMat
- );
- circle.rotation.x=-Math.PI/2;
- circle.position.y=.04;
- scene.add(circle);
-
+ line(0,0,68,.18);line(0,-52,68,.18);line(0,52,68,.18);
+ line(-34,0,.18,105);line(34,0,.18,105);
+ const circle=new THREE.Mesh(new THREE.RingGeometry(9.05,9.2,64),lineMat);
+ circle.rotation.x=-Math.PI/2;circle.position.y=.05;scene.add(circle);
  function player(x,z,color){
-  const p=new THREE.Mesh(
-   new THREE.CylinderGeometry(.65,.65,1.8,16),
-   new THREE.MeshStandardMaterial({color})
-  );
-  p.position.set(x,1,z);
-  scene.add(p);
-  const head=new THREE.Mesh(
-   new THREE.SphereGeometry(.42,16,16),
-   new THREE.MeshStandardMaterial({color:0xd5a078})
-  );
-  head.position.set(x,2.15,z);
-  scene.add(head);
+  const p=new THREE.Mesh(new THREE.CylinderGeometry(.65,.65,1.8,16),new THREE.MeshStandardMaterial({color}));
+  p.position.set(x,1,z);scene.add(p);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.42,16,16),new THREE.MeshStandardMaterial({color:0xd5a078}));
+  head.position.set(x,2.15,z);scene.add(head);
  }
  for(let i=0;i<11;i++){
   player(-25+(i%4)*5,-35+Math.floor(i/4)*9,0xe0b84e);
   player(-25+(i%4)*5,35-Math.floor(i/4)*9,0xffffff);
  }
-
- const ball=new THREE.Mesh(
-  new THREE.SphereGeometry(.65,24,24),
-  new THREE.MeshStandardMaterial({color:0xffffff})
- );
- ball.position.set(0,.65,0);
- scene.add(ball);
-
+ const ball=new THREE.Mesh(new THREE.SphereGeometry(.65,24,24),new THREE.MeshStandardMaterial({color:0xffffff}));
+ ball.position.set(0,.65,0);scene.add(ball);
  function animate(){
-  requestAnimationFrame(animate);
+  animationId=requestAnimationFrame(animate);
   renderer.render(scene,camera);
  }
  animate();
 }
-function openFootball3D(){
- document.getElementById('football3d').style.display='block';
- start3D();
+function stop3D(){
+ cancelAnimationFrame(animationId);
+ if(renderer){renderer.dispose();renderer=null;}
+ showScreen('opponentScreen');
 }
 </script>
-
 </body>
 </html>
