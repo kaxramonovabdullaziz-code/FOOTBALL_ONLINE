@@ -303,6 +303,8 @@ let selectedTeam = "REAL MADRID";
 let scene, camera, renderer, animationId;
 let bv={x:0,y:0,z:0}, kickLock=0, charge=0, prevAct={}, dashT=0, dashDir=1, mark=null, shadow=null;
 let ball, controlled=null, homePlayers=[], matchActive=false, lastTime=0, camLook=null;
+let homeScore = 0;
+let awayScore = 0;
 
 function show(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
@@ -390,7 +392,6 @@ function createStadium(){
   circle.rotation.x=-Math.PI/2;
   circle.position.y=.1;
   scene.add(circle);
-scene.add(circle);
 
   // === DARVOZALAR ===
   function makeGoal(z){
@@ -426,7 +427,6 @@ scene.add(circle);
   makeGoal(-52.5);
   makeGoal(52.5);
 
-  function player(x,z,color){
   function player(x,z,color){
     const group=new THREE.Group();
     group.position.set(x,0,z);
@@ -719,12 +719,20 @@ function updateBall(dt,moving){
     if(Math.hypot(bv.x,bv.z)<.05){bv.x=0;bv.z=0;}
   }
 
-  // Maydon chegarasi (darvoza 4-bosqichda)
+  // Maydon chegarasi va gol
   if(Math.abs(ball.position.x)>33.5){
     ball.position.x=Math.sign(ball.position.x)*33.5;
     bv.x*=-.4;
   }
-  if(Math.abs(ball.position.z)>52){
+
+  const goalHalf = 3.9;
+  const goalH = 2.5;
+
+  if(ball.position.z > 52 && Math.abs(ball.position.x) < goalHalf && ball.position.y < goalH){
+    scoreGoal('home');
+  } else if(ball.position.z < -52 && Math.abs(ball.position.x) < goalHalf && ball.position.y < goalH){
+    scoreGoal('away');
+  } else if(Math.abs(ball.position.z)>52){
     ball.position.z=Math.sign(ball.position.z)*52;
     bv.z*=-.4;
   }
@@ -812,6 +820,7 @@ const actions={pas:false,uzatma:false,zarba:false,yugurish:false,fint:false};
 })();
 
 function beginMatch(){
+  resetScores();
   const view=document.getElementById('matchView');
   const st=document.getElementById('stadium');
   view.insertBefore(st,view.firstChild);
@@ -833,6 +842,24 @@ function leaveMatch(target){
   show(target);
   setTimeout(fitStadium,100);
 }
+
+function scoreGoal(who){
+  if(who==='home') homeScore++;
+  else awayScore++;
+  const board = document.querySelector('.scoreboard b');
+  if(board) board.textContent = homeScore + ' : ' + awayScore;
+  // To‘pni markazga qaytarish
+  ball.position.set(0, .8, 0);
+  bv = {x:0, y:0, z:0};
+  kickLock = 0.5;
+}
+
+function resetScores(){
+  homeScore = 0;
+  awayScore = 0;
+  const board = document.querySelector('.scoreboard b');
+  if(board) board.textContent = '0 : 0';
+}
 </script>
 </body>
-</html>
+ </html>
