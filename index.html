@@ -390,7 +390,43 @@ function createStadium(){
   circle.rotation.x=-Math.PI/2;
   circle.position.y=.1;
   scene.add(circle);
+scene.add(circle);
 
+  // === DARVOZALAR ===
+  function makeGoal(z){
+    const goal = new THREE.Group();
+    goal.position.set(0, 0, z);
+    scene.add(goal);
+
+    const postMat = new THREE.MeshStandardMaterial({color: 0xffffff, roughness: 0.4});
+    const netMat = new THREE.MeshStandardMaterial({color: 0xdddddd, transparent: true, opacity: 0.35, side: THREE.DoubleSide});
+
+    const leftPost = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 2.44, 12), postMat);
+    leftPost.position.set(-3.66, 1.22, 0);
+    goal.add(leftPost);
+
+    const rightPost = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 2.44, 12), postMat);
+    rightPost.position.set(3.66, 1.22, 0);
+    goal.add(rightPost);
+
+    const crossbar = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 7.32, 12), postMat);
+    crossbar.rotation.z = Math.PI / 2;
+    crossbar.position.set(0, 2.44, 0);
+    goal.add(crossbar);
+
+    const net = new THREE.Mesh(new THREE.PlaneGeometry(7.32, 2.44), netMat);
+    net.position.set(0, 1.22, z > 0 ? -0.15 : 0.15);
+    goal.add(net);
+
+    const backNet = new THREE.Mesh(new THREE.PlaneGeometry(7.32, 2.44), netMat);
+    backNet.position.set(0, 1.22, z > 0 ? -1.8 : 1.8);
+    goal.add(backNet);
+  }
+
+  makeGoal(-52.5);
+  makeGoal(52.5);
+
+  function player(x,z,color){
   function player(x,z,color){
     const group=new THREE.Group();
     group.position.set(x,0,z);
