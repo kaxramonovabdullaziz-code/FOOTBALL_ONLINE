@@ -148,6 +148,34 @@ h2{color:#edc45c}
 .a-uzatma{width:64px;height:64px;right:104px;bottom:96px}
 .a-fint{width:56px;height:56px;right:22px;bottom:128px}
 .a-yugurish{width:56px;height:56px;right:178px;bottom:104px;font-size:9px}
+
+/* === 2-YANGILANISH: radar, kuch, e'lon, yakuniy oyna === */
+#radar{
+ position:absolute;left:10px;top:58px;width:56px;height:86px;
+ z-index:3;pointer-events:none;opacity:.92;border-radius:6px;
+}
+#stamBar{
+ position:absolute;left:22px;bottom:164px;width:130px;height:6px;
+ background:#0008;border:1px solid #b88b32;border-radius:4px;overflow:hidden;
+}
+#stamFill{display:block;height:100%;width:100%;background:linear-gradient(90deg,#2a8f3a,#7be08a)}
+#banner{
+ position:absolute;left:0;right:0;top:30%;text-align:center;z-index:4;
+ pointer-events:none;opacity:0;transition:opacity .2s;
+ font-weight:900;font-size:44px;color:#edc45c;letter-spacing:2px;
+ text-shadow:0 0 18px #000,0 0 6px #b88b32;
+}
+#banner.show{opacity:1}
+#banner small{display:block;font-size:16px;color:#fff;margin-top:6px;letter-spacing:1px}
+#endPanel{
+ position:absolute;inset:0;z-index:6;display:none;
+ flex-direction:column;align-items:center;justify-content:center;
+ gap:12px;background:#000c;text-align:center;padding:20px;
+}
+#endPanel.show{display:flex}
+#endPanel h2{font-size:34px;margin:0}
+#endPanel p{margin:0;font-size:18px}
+#endPanel button{min-width:220px}
 </style>
 </head>
 <body>
@@ -194,7 +222,7 @@ h2{color:#edc45c}
   <button onclick="show('packs')">🎯 QUESTS</button>
   <button onclick="show('club')">🏆 LEAGUE</button>
   <button onclick="show('packs')">🛒 MARKET</button>
-  <button onclick="show('packs')">💎 STORE</button>
+  <button onclick="show('settings')">⚙️ SOZLAMA</button>
  </div>
 
 </section>
@@ -253,7 +281,10 @@ h2{color:#edc45c}
       </div>
       <div class="timer">1-YARIM 00:00</div>
     </div>
+    <canvas id="radar" width="56" height="86"></canvas>
+    <div id="banner"></div>
     <div id="controls">
+      <div id="stamBar"><i id="stamFill"></i></div>
       <div id="joyBase"><div id="joyKnob"></div></div>
       <div id="actionBtns">
         <div id="powerBar"><i id="powerFill"></i></div>
@@ -263,6 +294,13 @@ h2{color:#edc45c}
         <button class="act a-fint" data-act="fint">FINT</button>
         <button class="act a-yugurish" data-act="yugurish">YUGURISH</button>
       </div>
+    </div>
+    <div id="endPanel">
+      <h2 id="endTitle">O‘YIN TUGADI</h2>
+      <p id="endScore"></p>
+      <p id="endReward" style="color:#edc45c;font-weight:bold"></p>
+      <button onclick="beginMatch()">QAYTA O‘YNASH</button>
+      <button onclick="leaveMatch('home')">ASOSIY MENYU</button>
     </div>
   </div>
 </section>
@@ -293,6 +331,8 @@ h2{color:#edc45c}
   <div class="panel">
     <p>Til: O‘zbekcha</p>
     <p>Grafika: 3D sinov</p>
+    <button id="btnSound" onclick="toggleSound()">OVOZ: YOQIQ</button>
+    <button id="btnDiff" onclick="cycleDiff()">QIYINLIK: O‘RTA</button>
     <button class="back" onclick="show('home')">ORTGA</button>
   </div>
 </section>
@@ -308,6 +348,26 @@ let awayScore = 0;
 let matchTime = 0;
 let half = 1;
 
+// === 2-YANGILANISH: yangi o'zgaruvchilar ===
+const HALF_REAL = 150;          // 1 yarim = 150 soniya (o'yinda 45 daqiqa)
+let state = 'play';             // play | start | goal | break | end
+let freezeT = 0, stamina = 1;
+let aiLock = 0, aiTackleCD = 0, aiDecideT = 0, noSwitchT = 0, switchT = 0;
+let difficulty = 1, soundOn = true, coins = 10000, actx = null;
+let homeColor = 0xf4f4f4, awayColor = 0x1f2f55;
+const DIFF_NAMES = ['OSON','O‘RTA','QIYIN'];
+const TEAM_COLORS = {
+  'REAL MADRID':0xf4f4f4,'BARCELONA':0xa50044,'MANCHESTER CITY':0x6cabdd,
+  'LIVERPOOL':0xc8102e,'ARSENAL':0xef0107,'BAYERN MUNICH':0xdc052d
+};
+// 4-4-2: [darvozabon, 4 himoya, 4 yarim himoya, 2 hujumchi]
+const FORM = [
+  [0,-48],
+  [-22,-36],[-8,-38],[8,-38],[22,-36],
+  [-22,-20],[-8,-22],[8,-22],[22,-20],
+  [-8,-6],[8,-6]
+];
+
 function show(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
@@ -315,6 +375,8 @@ function show(id){
 
 function pickTeam(team){
   selectedTeam=team;
+  homeColor = TEAM_COLORS[team] || 0xc9a13a;
+  awayColor = (homeColor===0xf4f4f4) ? 0x1f2f55 : 0xf1f1f1;
   document.getElementById('chosenTeam').textContent=team;
   show('opponents');
 }
@@ -323,6 +385,55 @@ function start3D(){
   show('lineup');
   document.getElementById('matchInfo').textContent=selectedTeam+" VS AI JAMOA";
   setTimeout(createStadium,100);
+}
+
+// ---------- OVOZ ----------
+function beep(f,d,type,v){
+  if(!soundOn)return;
+  try{
+    if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==='suspended')actx.resume();
+    const o=actx.createOscillator(), g=actx.createGain();
+    o.type=type||'sine';
+    o.frequency.value=f;
+    o.connect(g); g.connect(actx.destination);
+    const t=actx.currentTime, vol=v||.08;
+    g.gain.setValueAtTime(vol,t);
+    g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o.start(t); o.stop(t+d);
+  }catch(e){}
+}
+function sfx(n){
+  if(n==='kick')beep(180,.12,'square',.07);
+  else if(n==='save')beep(120,.16,'sawtooth',.06);
+  else if(n==='whistle'){beep(2200,.35,'sine',.06);setTimeout(()=>beep(2400,.35,'sine',.06),380);}
+  else if(n==='goal'){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.35,'triangle',.09),i*140));}
+}
+
+// ---------- SOZLAMALAR ----------
+function refreshSettingsUI(){
+  const a=document.getElementById('btnSound'), b=document.getElementById('btnDiff');
+  if(a)a.textContent='OVOZ: '+(soundOn?'YOQIQ':'O‘CHIQ');
+  if(b)b.textContent='QIYINLIK: '+DIFF_NAMES[difficulty];
+}
+function saveSettings(){
+  try{localStorage.setItem('fo_settings',JSON.stringify({soundOn:soundOn,difficulty:difficulty}));}catch(e){}
+}
+function toggleSound(){soundOn=!soundOn;saveSettings();refreshSettingsUI();}
+function cycleDiff(){difficulty=(difficulty+1)%3;saveSettings();refreshSettingsUI();}
+function updateCoins(){
+  const el=document.querySelector('.coins');
+  if(el)el.textContent='🪙 '+String(coins).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+}
+function loadSettings(){
+  try{
+    const s=JSON.parse(localStorage.getItem('fo_settings')||'null');
+    if(s){soundOn=s.soundOn!==false;difficulty=[0,1,2].indexOf(s.difficulty)>=0?s.difficulty:1;}
+    const c=parseInt(localStorage.getItem('fo_coins'));
+    if(!isNaN(c))coins=c;
+  }catch(e){}
+  refreshSettingsUI();
+  updateCoins();
 }
 
 function createStadium(){
@@ -477,26 +588,19 @@ function createStadium(){
     return group;
   }
 
-  const home=[
-    [-20,-35],[-10,-38],[0,-40],[10,-38],[20,-35],
-    [-22,-18],[-8,-20],[8,-20],[22,-18],
-    [-8,-5],[8,-5]
-  ];
-  const away=[
-    [-20,35],[-10,38],[0,40],[10,38],[20,35],
-    [-22,18],[-8,20],[8,20],[22,18],
-    [-8,5],[8,5]
-  ];
+  function roleOf(i){return i===0?'gk':(i<5?'def':(i<9?'mid':'fwd'));}
 
   homePlayers=[];
   awayPlayers=[];
-  home.forEach(p=>{
-    const g=player(p[0],p[1],0xc9a13a);
+  FORM.forEach((p,i)=>{
+    const g=player(p[0],p[1],i===0?0x2fb34a:homeColor);
     g.rotation.y=Math.PI;
+    g.userData={team:'home',idx:i,role:roleOf(i),bx:p[0],bz:p[1],lock:0};
     homePlayers.push(g);
   });
-  away.forEach(p=>{
-    const g=player(p[0],p[1],0xf1f1f1);
+  FORM.forEach((p,i)=>{
+    const g=player(p[0],-p[1],i===0?0xf5a623:awayColor);
+    g.userData={team:'away',idx:i,role:roleOf(i),bx:p[0],bz:-p[1],lock:0};
     awayPlayers.push(g);
   });
 
@@ -536,39 +640,83 @@ function createStadium(){
   animate();
 }
 
-function updateGame(dt){
-  if(!matchActive||!controlled)return;
+// ---------- O'YIN HOLATLARI ----------
+function showBanner(t,sub){
+  const b=document.getElementById('banner');
+  if(!b)return;
+  b.innerHTML='<div>'+t+'</div>'+(sub?'<small>'+sub+'</small>':'');
+  b.classList.add('show');
+}
+function hideBanner(){
+  const b=document.getElementById('banner');
+  if(b)b.classList.remove('show');
+}
 
-  // Taymer
-  matchTime += dt;
-  const mins = Math.floor(matchTime / 60);
-  const secs = Math.floor(matchTime % 60);
-  const timerEl = document.querySelector('.timer');
-  if(timerEl) timerEl.textContent = half + '-YARIM ' + mins.toString().padStart(2,'0') + ':' + secs.toString().padStart(2,'0');
+function resetPositions(){
+  if(!homePlayers.length||!ball)return;
+  homePlayers.forEach(g=>{
+    g.position.set(g.userData.bx,0,g.userData.bz);
+    g.rotation.y=Math.PI;
+  });
+  awayPlayers.forEach(g=>{
+    g.position.set(g.userData.bx,0,g.userData.bz);
+    g.rotation.y=0;
+  });
+  switchTo(homePlayers[9]);
+  ball.position.set(0,.8,0);
+  bv={x:0,y:0,z:0};
+  kickLock=.3;aiLock=.6;charge=0;dashT=0;stamina=1;noSwitchT=0;
+}
 
-  const m=Math.hypot(joy.x,joy.y);
-  const moving=m>0.12;
+function updateTimerText(){
+  const el=document.querySelector('.timer');
+  if(!el)return;
+  const gs=Math.floor(matchTime/HALF_REAL*2700)+(half-1)*2700;
+  const mm=Math.floor(gs/60), ss=gs%60;
+  el.textContent=half+'-YARIM '+String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0');
+}
 
-  if(moving){
-    const dx=-joy.x/m, dz=-joy.y/m;
-    const speed=(actions.yugurish?15:9)*Math.min(1,m);
-    controlled.position.x=Math.max(-32,Math.min(32,controlled.position.x+dx*speed*dt));
-    controlled.position.z=Math.max(-50,Math.min(50,controlled.position.z+dz*speed*dt));
+function startBreak(){
+  state='break';
+  freezeT=3.2;
+  showBanner('1-YARIM TUGADI',homeScore+' : '+awayScore);
+  sfx('whistle');
+}
 
-    const target=Math.atan2(-dx,-dz);
-    let diff=target-controlled.rotation.y;
-    diff=Math.atan2(Math.sin(diff),Math.cos(diff));
-    controlled.rotation.y+=diff*Math.min(1,dt*12);
+function endMatch(){
+  state='end';
+  freezeT=0;
+  hideBanner();
+  let res,reward;
+  if(homeScore>awayScore){res='G‘ALABA!';reward=500;}
+  else if(homeScore<awayScore){res='MAG‘LUBIYAT';reward=100;}
+  else{res='DURANG';reward=200;}
+  coins+=reward;
+  try{localStorage.setItem('fo_coins',String(coins));}catch(e){}
+  updateCoins();
+  document.getElementById('endTitle').textContent=res;
+  document.getElementById('endScore').textContent=selectedTeam+'  '+homeScore+' : '+awayScore+'  AI JAMOA';
+  document.getElementById('endReward').textContent='+'+reward+' 🪙';
+  document.getElementById('endPanel').classList.add('show');
+  sfx('whistle');
+}
 
-    controlled.position.y=Math.abs(Math.sin(performance.now()/(actions.yugurish?80:110)))*.22;
-  }else{
-    controlled.position.y=0;
+function afterFreeze(){
+  if(state==='goal'){
+    resetPositions();
+  }else if(state==='break'){
+    half=2;
+    matchTime=0;
+    resetPositions();
+    sfx('whistle');
+    updateTimerText();
   }
+  hideBanner();
+  state='play';
+}
 
-  handleActions(dt,moving);
-  updateBall(dt,moving);
-  updateAI(dt);
-
+// ---------- ASOSIY SIKL ----------
+function followCamera(dt){
   const px=controlled.position.x*.6, pz=controlled.position.z;
   if(!camLook)camLook=new THREE.Vector3(px,0,pz+8);
   const k=1-Math.exp(-dt*4);
@@ -578,6 +726,103 @@ function updateGame(dt){
   camLook.x+=(px-camLook.x)*k;
   camLook.z+=(pz+8-camLook.z)*k;
   camera.lookAt(camLook);
+}
+
+function drawRadar(){
+  const c=document.getElementById('radar');
+  if(!c||!c.getContext)return;
+  const g=c.getContext('2d');
+  if(!g)return;
+  const W=c.width, H=c.height;
+  g.clearRect(0,0,W,H);
+  g.fillStyle='rgba(8,40,16,.78)';
+  g.fillRect(0,0,W,H);
+  g.strokeStyle='#b88b32';
+  g.lineWidth=1;
+  g.strokeRect(.5,.5,W-1,H-1);
+  g.beginPath();g.moveTo(0,H/2);g.lineTo(W,H/2);g.stroke();
+  function px(o){return (1-(o.position.x+34)/68)*W;}
+  function py(o){return (1-(o.position.z+52.5)/105)*H;}
+  const hc='#'+('000000'+homeColor.toString(16)).slice(-6);
+  const ac='#'+('000000'+awayColor.toString(16)).slice(-6);
+  function dot(o,col,r){
+    g.fillStyle=col;
+    g.beginPath();g.arc(px(o),py(o),r,0,Math.PI*2);g.fill();
+    g.strokeStyle='#000';g.lineWidth=.8;g.stroke();
+  }
+  awayPlayers.forEach(o=>dot(o,ac,2.2));
+  homePlayers.forEach(o=>dot(o,hc,2.2));
+  if(controlled){
+    g.strokeStyle='#edc45c';g.lineWidth=1.6;
+    g.beginPath();g.arc(px(controlled),py(controlled),4,0,Math.PI*2);g.stroke();
+  }
+  if(ball){
+    g.fillStyle='#fff';
+    g.beginPath();g.arc(px(ball),py(ball),2.4,0,Math.PI*2);g.fill();
+    g.strokeStyle='#e33';g.lineWidth=1;g.stroke();
+  }
+}
+
+function updateGame(dt){
+  if(!matchActive||!controlled)return;
+
+  if(state!=='play'){
+    if(state!=='end'){
+      freezeT-=dt;
+      if(freezeT<=0)afterFreeze();
+    }
+    followCamera(dt);
+    drawRadar();
+    return;
+  }
+
+  // Taymer
+  matchTime += dt;
+  if(matchTime>=HALF_REAL){
+    matchTime=HALF_REAL;
+    updateTimerText();
+    if(half===1)startBreak();
+    else endMatch();
+    followCamera(dt);
+    drawRadar();
+    return;
+  }
+  updateTimerText();
+
+  const m=Math.hypot(joy.x,joy.y);
+  const moving=m>0.12;
+  const sprint=actions.yugurish && moving && stamina>.03;
+
+  if(sprint)stamina=Math.max(0,stamina-.22*dt);
+  else stamina=Math.min(1,stamina+.12*dt);
+  const sf=document.getElementById('stamFill');
+  if(sf)sf.style.width=(stamina*100)+'%';
+
+  if(moving){
+    const dx=-joy.x/m, dz=-joy.y/m;
+    const speed=(sprint?15:9)*Math.min(1,m);
+    controlled.position.x=Math.max(-32,Math.min(32,controlled.position.x+dx*speed*dt));
+    controlled.position.z=Math.max(-50,Math.min(50,controlled.position.z+dz*speed*dt));
+
+    const target=Math.atan2(-dx,-dz);
+    let diff=target-controlled.rotation.y;
+    diff=Math.atan2(Math.sin(diff),Math.cos(diff));
+    controlled.rotation.y+=diff*Math.min(1,dt*12);
+
+    controlled.position.y=Math.abs(Math.sin(performance.now()/(sprint?80:110)))*.22;
+  }else{
+    controlled.position.y=0;
+  }
+
+  handleActions(dt,moving);
+  updateBall(dt,moving);
+  if(state==='play'){
+    updateTeams(dt);
+    autoSwitch(dt);
+  }
+
+  followCamera(dt);
+  drawRadar();
 }
 
 const FRICTION=1.1;
@@ -596,6 +841,7 @@ function kickBall(dx,dz,speed,lift){
   bv.z=dz/l*speed;
   bv.y=lift;
   kickLock=.35;
+  sfx('kick');
 }
 
 function switchTo(g){
@@ -608,6 +854,7 @@ function bestMate(dx0,dz0,maxAng){
   let best=null,bs=1e9;
   homePlayers.forEach(g=>{
     if(g===controlled)return;
+    if(g.userData.role==='gk')return;
     const dx=g.position.x-controlled.position.x;
     const dz=g.position.z-controlled.position.z;
     const d=Math.hypot(dx,dz);
@@ -646,6 +893,7 @@ function handleActions(dt,moving){
       const d=Math.hypot(dx,dz);
       kickBall(dx,dz,Math.min(34,Math.max(11,d*FRICTION*1.3)),0);
       switchTo(mate);
+      noSwitchT=1.3;
     }else{
       kickBall(dir.x,dir.z,16,0);
     }
@@ -661,6 +909,7 @@ function handleActions(dt,moving){
       const d=Math.hypot(dx,dz);
       kickBall(dx,dz,Math.min(36,Math.max(12,d*FRICTION*1.3)),0);
       switchTo(mate);
+      noSwitchT=1.3;
     }else{
       kickBall(dir.x,dir.z,20,0);
     }
@@ -734,20 +983,210 @@ function updateBall(dt,moving){
   }
 }
 
-function updateAI(dt){
-  awayPlayers.forEach(p=>{
-    const dx = ball.position.x - p.position.x;
-    const dz = ball.position.z - p.position.z;
-    const dist = Math.hypot(dx, dz);
-    if(dist > 2){
-      const speed = 5.5;
-      p.position.x += (dx / dist) * speed * dt;
-      p.position.z += (dz / dist) * speed * dt;
-      p.position.x = Math.max(-32, Math.min(32, p.position.x));
-      p.position.z = Math.max(-50, Math.min(50, p.position.z));
-      p.rotation.y = Math.atan2(-dx, -dz);
-    }
+// ---------- AI VA JAMOA HARAKATI ----------
+function nearestTo(list,x,z,excl){
+  let b=null,bd=1e9;
+  list.forEach(g=>{
+    if(g===excl||g.userData.role==='gk')return;
+    const d=Math.hypot(g.position.x-x,g.position.z-z);
+    if(d<bd){bd=d;b=g;}
   });
+  return {p:b,d:bd};
+}
+
+function moveTo(p,tx,tz,speed,dt){
+  const dx=tx-p.position.x, dz=tz-p.position.z, d=Math.hypot(dx,dz);
+  let moved=0;
+  if(d>.5){
+    const s=Math.min(speed*dt,d);
+    p.position.x+=dx/d*s;
+    p.position.z+=dz/d*s;
+    moved=1;
+    const target=Math.atan2(-dx,-dz);
+    let diff=target-p.rotation.y;
+    diff=Math.atan2(Math.sin(diff),Math.cos(diff));
+    p.rotation.y+=diff*Math.min(1,dt*10);
+  }
+  p.position.x=Math.max(-32,Math.min(32,p.position.x));
+  p.position.z=Math.max(-50.5,Math.min(50.5,p.position.z));
+  p.position.y=moved?Math.abs(Math.sin(performance.now()/110+p.userData.idx))*.18:0;
+}
+
+function formTarget(p){
+  const u=p.userData, s=u.team==='home'?1:-1;
+  const rng=u.role==='def'?30:(u.role==='mid'?46:72);
+  const prog=Math.max(0,Math.min(1,(ball.position.z*s+52.5)/105));
+  let sh=(prog-.5)*rng;
+  if(sh<0)sh*=.4;
+  const tz=Math.max(-46,Math.min(46,u.bz*s+sh))*s;
+  const tx=Math.max(-30,Math.min(30,u.bx+ball.position.x*.25));
+  return [tx,tz];
+}
+
+function keeper(gk,dt){
+  const u=gk.userData, isHome=u.team==='home';
+  const gz=isHome?-49.5:49.5;
+  const tx=Math.max(-3.2,Math.min(3.2,ball.position.x*.55));
+  moveTo(gk,tx,gz,[5,6.2,7.4][difficulty],dt);
+  gk.rotation.y=Math.atan2(-(ball.position.x-gk.position.x),-(ball.position.z-gk.position.z));
+  u.lock=Math.max(0,(u.lock||0)-dt);
+  const dBall=Math.hypot(ball.position.x-gk.position.x,ball.position.z-gk.position.z);
+  const sp=Math.hypot(bv.x,bv.z);
+  const toward=isHome?bv.z<-3:bv.z>3;
+  if(u.lock<=0 && dBall<2.1 && ball.position.y<3 && (toward||sp<7)){
+    u.lock=.7;
+    const outZ=isHome?1:-1;
+    if(sp>=14){
+      const chance=isHome?.6:[.45,.6,.75][difficulty];
+      if(Math.random()<chance){
+        bv.z=outZ*(7+Math.random()*8);
+        bv.x=(Math.random()*2-1)*9;
+        bv.y=2+Math.random()*3;
+        sfx('save');
+      }
+    }else if(sp<7 && Math.abs(ball.position.z)>40){
+      bv.z=outZ*24;
+      bv.x=(Math.random()*2-1)*8;
+      bv.y=4;
+      sfx('kick');
+    }
+  }
+}
+
+function aiPass(p){
+  let best=null,bs=-1e9;
+  awayPlayers.forEach(m=>{
+    if(m===p||m.userData.role==='gk')return;
+    const dx=m.position.x-p.position.x, dz=m.position.z-p.position.z;
+    const d=Math.hypot(dx,dz);
+    if(d<6||d>32)return;
+    let open=1e9;
+    homePlayers.forEach(h=>{
+      const hd=Math.hypot(h.position.x-m.position.x,h.position.z-m.position.z);
+      if(hd<open)open=hd;
+    });
+    if(open<4)return;
+    const score=-m.position.z+open*1.5-d*.3;
+    if(score>bs){bs=score;best=m;}
+  });
+  if(!best)return false;
+  const dx=best.position.x-p.position.x, dz=best.position.z-p.position.z;
+  const d=Math.hypot(dx,dz);
+  kickBall(dx,dz,Math.min(32,Math.max(11,d*FRICTION*1.3)),0);
+  aiLock=.6;
+  return true;
+}
+
+function aiCarry(p,dt,sp){
+  const dxg=0-p.position.x, dzg=-52.5-p.position.z;
+  const dg=Math.hypot(dxg,dzg)||1;
+  let rx=0,rz=0;
+  homePlayers.forEach(h=>{
+    const ex=p.position.x-h.position.x, ez=p.position.z-h.position.z;
+    const d=Math.hypot(ex,ez);
+    if(d<7&&d>.1){rx+=ex/(d*d);rz+=ez/(d*d);}
+  });
+  let vx=dxg/dg+rx*5, vz=dzg/dg+rz*5;
+  const vl=Math.hypot(vx,vz)||1;
+  vx/=vl;vz/=vl;
+
+  p.position.x=Math.max(-32,Math.min(32,p.position.x+vx*sp*dt));
+  p.position.z=Math.max(-50.5,Math.min(50.5,p.position.z+vz*sp*dt));
+  const target=Math.atan2(-vx,-vz);
+  let diff=target-p.rotation.y;
+  diff=Math.atan2(Math.sin(diff),Math.cos(diff));
+  p.rotation.y+=diff*Math.min(1,dt*10);
+  p.position.y=Math.abs(Math.sin(performance.now()/110+p.userData.idx))*.18;
+
+  const tx=p.position.x+vx*1.5, tz=p.position.z+vz*1.5;
+  bv.x=(tx-ball.position.x)*10;
+  bv.z=(tz-ball.position.z)*10;
+
+  aiDecideT-=dt;
+  if(aiDecideT<=0){
+    aiDecideT=.6+Math.random()*.5;
+    if(dg<27 && Math.random()<[.5,.7,.85][difficulty]){
+      const sx=(Math.random()*2-1)*3;
+      kickBall(sx-p.position.x,-53.5-p.position.z,[26,32,38][difficulty],1.2+Math.random()*2.5);
+      aiLock=.9;
+      return;
+    }
+    let pressed=false;
+    homePlayers.forEach(h=>{
+      if(Math.hypot(h.position.x-p.position.x,h.position.z-p.position.z)<4.5)pressed=true;
+    });
+    if(Math.random()<(pressed?.7:.12))aiPass(p);
+  }
+}
+
+function updateTeams(dt){
+  aiLock=Math.max(0,aiLock-dt);
+  aiTackleCD=Math.max(0,aiTackleCD-dt);
+  noSwitchT=Math.max(0,noSwitchT-dt);
+  const bx=ball.position.x, bz=ball.position.z;
+  const spA=[5.2,6.3,7.4][difficulty];
+
+  // To'p uchun kurash (qisib olish)
+  const nA=nearestTo(awayPlayers,bx,bz,null);
+  if(nA.p && nA.d<2.2 && ballDist()<2.2 && kickLock===0 && aiTackleCD<=0 && ball.position.y<1.6){
+    aiTackleCD=1.2;
+    if(Math.random()<[.3,.45,.6][difficulty]){
+      kickLock=.5;
+      aiLock=0;
+      bv.x=(nA.p.position.x-ball.position.x)*6;
+      bv.z=(nA.p.position.z-ball.position.z)*6;
+      sfx('save');
+    }else{
+      aiLock=.8;
+    }
+  }
+
+  const aiCan = nA.p && nA.d<2.2 && ball.position.y<1.6 && aiLock<=0 && (ballDist()>=2.2 || kickLock>0);
+  const chase1=nA.p;
+  const chase2=nearestTo(awayPlayers,bx,bz,chase1).p;
+
+  awayPlayers.forEach(p=>{
+    if(p.userData.role==='gk'){keeper(p,dt);return;}
+    if(aiCan && p===chase1){aiCarry(p,dt,[5.4,6.6,7.8][difficulty]);return;}
+    if(p===chase1){moveTo(p,bx,bz,spA+.8,dt);return;}
+    if(p===chase2){moveTo(p,bx,Math.min(48,bz+4),spA,dt);return;}
+    const t=formTarget(p);
+    moveTo(p,t[0],t[1],spA*.8,dt);
+  });
+
+  // O'z jamoadoshlar
+  const hc1=(ballDist()>6)?nearestTo(homePlayers,bx,bz,controlled).p:null;
+  homePlayers.forEach(p=>{
+    if(p===controlled)return;
+    if(p.userData.role==='gk'){keeper(p,dt);return;}
+    if(p===hc1){moveTo(p,bx,bz,7.2,dt);return;}
+    const t=formTarget(p);
+    moveTo(p,t[0],t[1],6.2,dt);
+  });
+
+  // Futbolchilar bir-biriga kirib ketmasligi uchun
+  const all=homePlayers.concat(awayPlayers);
+  for(let i=0;i<all.length;i++){
+    for(let j=i+1;j<all.length;j++){
+      const a=all[i], b=all[j];
+      const dx=a.position.x-b.position.x, dz=a.position.z-b.position.z;
+      const d=Math.hypot(dx,dz);
+      if(d<1.4 && d>.001){
+        const push=(1.4-d)/2, nx=dx/d, nz=dz/d;
+        if(a!==controlled){a.position.x+=nx*push;a.position.z+=nz*push;}
+        if(b!==controlled){b.position.x-=nx*push;b.position.z-=nz*push;}
+      }
+    }
+  }
+}
+
+function autoSwitch(dt){
+  switchT-=dt;
+  if(switchT>0)return;
+  switchT=.35;
+  if(noSwitchT>0)return;
+  const n=nearestTo(homePlayers,ball.position.x,ball.position.z,null);
+  if(n.p && n.p!==controlled && n.d<ballDist()-6)switchTo(n.p);
 }
 
 function stop3D(){
@@ -824,15 +1263,22 @@ function beginMatch(){
   resetScores();
   matchTime = 0;
   half = 1;
+  document.getElementById('endPanel').classList.remove('show');
   const view=document.getElementById('matchView');
   const st=document.getElementById('stadium');
   view.insertBefore(st,view.firstChild);
   document.getElementById('hudHome').textContent=selectedTeam;
+  resetPositions();
+  state='start';
+  freezeT=1.4;
+  showBanner('O‘YIN BOSHLANDI',selectedTeam+' VS AI JAMOA');
   camLook=null;
   lastTime=0;
   matchActive=true;
   show('playing');
   setTimeout(fitStadium,100);
+  updateTimerText();
+  sfx('whistle');
 }
 
 function leaveMatch(target){
@@ -840,6 +1286,8 @@ function leaveMatch(target){
   const st=document.getElementById('stadium');
   lineup.insertBefore(st,lineup.querySelector('.panel'));
   matchActive=false;
+  hideBanner();
+  document.getElementById('endPanel').classList.remove('show');
   if(camera){camera.position.set(0,48,-65);camera.lookAt(0,0,0);}
   if(target==='home')stop3D();
   show(target);
@@ -847,13 +1295,15 @@ function leaveMatch(target){
 }
 
 function scoreGoal(who){
+  if(state!=='play')return;
   if(who==='home') homeScore++;
   else awayScore++;
   const board = document.querySelector('.scoreboard b');
   if(board) board.textContent = homeScore + ' : ' + awayScore;
-  ball.position.set(0, .8, 0);
-  bv = {x:0, y:0, z:0};
-  kickLock = 0.5;
+  state='goal';
+  freezeT=2.6;
+  showBanner('GOL!',who==='home'?selectedTeam:'AI JAMOA');
+  sfx('goal');
 }
 
 function resetScores(){
@@ -862,6 +1312,8 @@ function resetScores(){
   const board = document.querySelector('.scoreboard b');
   if(board) board.textContent = '0 : 0';
 }
+
+loadSettings();
 </script>
 </body>
 </html>
