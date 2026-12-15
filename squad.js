@@ -98,3 +98,52 @@ function renderSquad(){
 
   el.innerHTML=h;
 }
+// ===== TOTY KARTALAR DIZAYNI =====
+(function(){
+  const css = document.createElement('style');
+  css.textContent = `
+    .sq-card{
+      width:17%;
+      aspect-ratio:3/4.2;
+      border:2px solid #f5d36b;
+      border-radius:12px;
+      background:
+        radial-gradient(circle at 50% 35%,#2379e8,#10265d 65%,#06152f);
+      box-shadow:0 0 12px #168cff,0 0 5px #ffd76b;
+      padding:5% 2%;
+    }
+
+    .sq-card b{
+      font-size:clamp(15px,4.5vw,23px);
+      color:#ffe58a;
+      text-shadow:0 0 5px #ffd700;
+    }
+
+    .sq-card i{
+      color:white;
+      font-weight:bold;
+    }
+
+    .sq-card img{
+      width:95%;
+      height:52%;
+      object-fit:contain;
+      filter:drop-shadow(0 2px 4px #000);
+    }
+
+    .sq-card em{
+      color:#fff;
+      font-size:clamp(7px,2vw,11px);
+      background:linear-gradient(90deg,#09275b,#174e9a,#09275b);
+      border:1px solid #d8b64e;
+      padding:3px 1px;
+    }
+
+    .sq-bn{
+      border:2px solid #e9c65e;
+      background:linear-gradient(150deg,#2468bd,#071b3d);
+      box-shadow:0 0 8px #167bff;
+    }
+  `;
+  document.head.appendChild(css);
+})();
