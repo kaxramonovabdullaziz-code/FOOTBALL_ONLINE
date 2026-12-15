@@ -151,7 +151,7 @@ h2{color:#edc45c}
 
 /* === 2-YANGILANISH: radar, kuch, e'lon, yakuniy oyna === */
 #radar{
- position:absolute;left:10px;top:58px;width:56px;height:86px;
+ position:absolute;left:10px;top:58px;width:86px;height:56px;
  z-index:3;pointer-events:none;opacity:.92;border-radius:6px;
 }
 #stamBar{
@@ -285,7 +285,7 @@ h2{color:#edc45c}
       </div>
       <div class="timer">1-YARIM 00:00</div>
     </div>
-    <canvas id="radar" width="56" height="86"></canvas>
+    <canvas id="radar" width="86" height="56"></canvas>
     <div id="banner"></div>
     <div id="controls">
       <div id="stamBar"><i id="stamFill"></i></div>
@@ -481,16 +481,15 @@ function createStadium(){
 
   scene=new THREE.Scene();
   scene.background=new THREE.Color(0x07111c);
-  scene.fog=new THREE.Fog(0x07111c,80,180);
+  scene.fog=new THREE.Fog(0x07111c,180,520);
 
   if(!holder.clientWidth || !holder.clientHeight){
     holder.innerHTML="STADION O‘LCHAMI ANIQLANMADI";
     return;
   }
 
-  camera=new THREE.PerspectiveCamera(55,holder.clientWidth/holder.clientHeight,0.1,300);
-  camera.position.set(0,48,-65);
-  camera.lookAt(0,0,0);
+  camera=new THREE.PerspectiveCamera(46,holder.clientWidth/holder.clientHeight,0.1,600);
+  previewCam();
 
   renderer=new THREE.WebGLRenderer({antialias:true});
   renderer.setSize(holder.clientWidth,holder.clientHeight);
@@ -502,35 +501,148 @@ function createStadium(){
   light.position.set(20,50,20);
   scene.add(light);
 
+  // === SANTIAGO BERNABÉU ===
+  function cvs(w,h,fn){
+    const c=document.createElement('canvas');
+    c.width=w;c.height=h;
+    fn(c.getContext('2d'),w,h);
+    const t=new THREE.CanvasTexture(c);
+    t.wrapS=t.wrapT=THREE.RepeatWrapping;
+    return t;
+  }
+  const grassTex=cvs(64,512,(g,w,h)=>{
+    for(let i=0;i<14;i++){g.fillStyle=i%2?'#1b6a30':'#16602a';g.fillRect(0,i*h/14,w,h/14+1);}
+  });
+  grassTex.wrapS=grassTex.wrapT=THREE.ClampToEdgeWrapping;
+  const apron=new THREE.Mesh(new THREE.PlaneGeometry(130,180),new THREE.MeshStandardMaterial({color:0x0d3f19,roughness:1}));
+  apron.rotation.x=-Math.PI/2;
+  apron.position.y=-.03;
+  scene.add(apron);
   const field=new THREE.Mesh(
     new THREE.PlaneGeometry(68,105),
-    new THREE.MeshStandardMaterial({color:0x17652c})
+    new THREE.MeshStandardMaterial({map:grassTex,roughness:1})
   );
   field.rotation.x=-Math.PI/2;
   scene.add(field);
 
+  const lineMat=new THREE.MeshBasicMaterial({color:0xffffff});
   function line(x1,z1,x2,z2){
-    const points=[
-      new THREE.Vector3(x1,.08,z1),
-      new THREE.Vector3(x2,.08,z2)
-    ];
-    const geometry=new THREE.BufferGeometry().setFromPoints(points);
-    scene.add(new THREE.Line(geometry,new THREE.LineBasicMaterial({color:0xffffff})));
+    const horiz=(z1===z2);
+    const len=horiz?Math.abs(x2-x1):Math.abs(z2-z1);
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(horiz?len:.35,horiz?.35:len),lineMat);
+    m.rotation.x=-Math.PI/2;
+    m.position.set((x1+x2)/2,.06,(z1+z2)/2);
+    scene.add(m);
   }
-
+  function disc(x,z,r){
+    const m=new THREE.Mesh(new THREE.CircleGeometry(r,16),lineMat);
+    m.rotation.x=-Math.PI/2;
+    m.position.set(x,.07,z);
+    scene.add(m);
+  }
   line(-34,-52.5,34,-52.5);
   line(-34,52.5,34,52.5);
   line(-34,-52.5,-34,52.5);
   line(34,-52.5,34,52.5);
   line(-34,0,34,0);
-
+  [1,-1].forEach(s=>{
+    line(-20.16,s*52.5,-20.16,s*36);
+    line(20.16,s*52.5,20.16,s*36);
+    line(-20.16,s*36,20.16,s*36);
+    line(-9.16,s*52.5,-9.16,s*47);
+    line(9.16,s*52.5,9.16,s*47);
+    line(-9.16,s*47,9.16,s*47);
+    disc(0,s*41.5,.35);
+    const arc=new THREE.Mesh(new THREE.RingGeometry(9.0,9.3,32,1,(s>0?Math.PI/2:-Math.PI/2)-.93,1.86),lineMat);
+    arc.rotation.x=-Math.PI/2;
+    arc.position.set(0,.07,s*41.5);
+    scene.add(arc);
+  });
   const circle=new THREE.Mesh(
-    new THREE.RingGeometry(9.8,10,64),
-    new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide})
+    new THREE.RingGeometry(9.7,10.05,64),
+    lineMat
   );
   circle.rotation.x=-Math.PI/2;
-  circle.position.y=.1;
+  circle.position.y=.07;
   scene.add(circle);
+  disc(0,0,.4);
+
+  // burchak bayroqlari
+  [[-34,-52.5],[-34,52.5],[34,-52.5],[34,52.5]].forEach(c=>{
+    const pole=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,1.6,6),new THREE.MeshBasicMaterial({color:0xffffff}));
+    pole.position.set(c[0],.8,c[1]);
+    scene.add(pole);
+    const fl=new THREE.Mesh(new THREE.BoxGeometry(.05,.4,.6),new THREE.MeshBasicMaterial({color:0xe02020}));
+    fl.position.set(c[0],1.4,c[1]+.3);
+    scene.add(fl);
+  });
+
+  // reklama taxtalari
+  const boardTex=cvs(512,32,(g,w,h)=>{
+    g.fillStyle='#0b0b0b';g.fillRect(0,0,w,h);
+    g.fillStyle='#edc45c';g.font='bold 20px Arial';g.textBaseline='middle';
+    g.fillText('FOOTBALL ONLINE  \u2022  HALA MADRID  \u2022',8,17);
+  });
+  function board(len,x,z,rot){
+    const t=boardTex.clone();t.needsUpdate=true;t.repeat.set(len/14,1);
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(len,.8),new THREE.MeshBasicMaterial({map:t}));
+    m.position.set(x,.4,z);
+    m.rotation.y=rot;
+    scene.add(m);
+  }
+  board(108,-36.5,0,Math.PI/2);
+  board(108,36.5,0,-Math.PI/2);
+  board(76,0,56,Math.PI);
+  board(76,0,-56,0);
+
+  // tribunalar
+  const crowdTex=cvs(256,128,(g,w,h)=>{
+    g.fillStyle='#16224f';g.fillRect(0,0,w,h);
+    const cols=['#ffffff','#ffffff','#e8ecff','#2f4aa8','#6f86d6','#edc45c','#c9a13a','#101a3c'];
+    for(let y=0;y<h;y+=4)for(let x=0;x<w;x+=4){
+      g.fillStyle=cols[(Math.random()*cols.length)|0];
+      g.fillRect(x,y,3,3);
+    }
+  });
+  const bannerTex=cvs(1024,64,(g,w,h)=>{
+    g.fillStyle='#ffffff';g.fillRect(0,0,w,h);
+    g.fillStyle='#0e2a6b';g.font='bold 40px Arial';g.textAlign='center';g.textBaseline='middle';
+    g.fillText('SANTIAGO BERNAB\u00c9U  \u2022  HALA MADRID  \u2022  SANTIAGO BERNAB\u00c9U',w/2,h/2+2);
+  });
+  const wallMat=new THREE.MeshStandardMaterial({color:0xe9ecf2,roughness:.7});
+  const roofMat=new THREE.MeshStandardMaterial({color:0xdfe3ea,roughness:.5});
+  function slope(par,len,y0,z0,D,H){
+    const L=Math.hypot(D,H);
+    const t=crowdTex.clone();t.needsUpdate=true;t.repeat.set(len/10,L/6);
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(len,L),new THREE.MeshBasicMaterial({map:t}));
+    m.rotation.x=-Math.atan2(D,H);
+    m.position.set(0,y0+H/2,z0-D/2);
+    par.add(m);
+  }
+  function stand(px,pz,len,tall){
+    const g=new THREE.Group();
+    g.position.set(px,0,pz);
+    g.rotation.y=Math.atan2(-px,-pz);
+    scene.add(g);
+    slope(g,len,0,0,tall?14:10,tall?10:6);
+    if(tall){
+      slope(g,len,12,-16,12,13);
+      const t=bannerTex.clone();t.needsUpdate=true;t.repeat.set(len/70,1);
+      const b=new THREE.Mesh(new THREE.PlaneGeometry(len,2.2),new THREE.MeshBasicMaterial({map:t}));
+      b.position.set(0,11,-15);
+      g.add(b);
+      const wall=new THREE.Mesh(new THREE.BoxGeometry(len,28,.8),wallMat);
+      wall.position.set(0,14,-29);
+      g.add(wall);
+      const roof=new THREE.Mesh(new THREE.BoxGeometry(len,1,36),roofMat);
+      roof.position.set(0,28.5,-11);
+      g.add(roof);
+    }
+  }
+  stand(41,0,120,true);
+  stand(0,58,92,true);
+  stand(0,-58,92,true);
+  stand(-41,0,120,false);
 
   // === DARVOZALAR ===
   function makeGoal(z){
@@ -881,16 +993,19 @@ function animatePlayers(dt){
 }
 
 // ---------- ASOSIY SIKL ----------
+function previewCam(){
+  camera.position.set(-95,70,0);
+  camera.lookAt(0,0,0);
+}
+
 function followCamera(dt){
-  const px=controlled.position.x*.6, pz=controlled.position.z;
-  if(!camLook)camLook=new THREE.Vector3(px,0,pz+8);
-  const k=1-Math.exp(-dt*4);
-  camera.position.x+=(px-camera.position.x)*k;
-  camera.position.y+=(40-camera.position.y)*k;
-  camera.position.z+=(pz-44-camera.position.z)*k;
-  camLook.x+=(px-camLook.x)*k;
-  camLook.z+=(pz+8-camLook.z)*k;
-  camera.lookAt(camLook);
+  let tz=(controlled.position.z+ball.position.z)/2+bv.z*.12;
+  tz=Math.max(-28,Math.min(28,tz));
+  if(!camLook)camLook=new THREE.Vector3(-10,0,tz);
+  const k=1-Math.exp(-dt*3.5);
+  camLook.z+=(tz-camLook.z)*k;
+  camera.position.set(-56,33,camLook.z);
+  camera.lookAt(-10,0,camLook.z);
 }
 
 function drawRadar(){
@@ -905,9 +1020,9 @@ function drawRadar(){
   g.strokeStyle='#b88b32';
   g.lineWidth=1;
   g.strokeRect(.5,.5,W-1,H-1);
-  g.beginPath();g.moveTo(0,H/2);g.lineTo(W,H/2);g.stroke();
-  function px(o){return (1-(o.position.x+34)/68)*W;}
-  function py(o){return (1-(o.position.z+52.5)/105)*H;}
+  g.beginPath();g.moveTo(W/2,0);g.lineTo(W/2,H);g.stroke();
+  function px(o){return (o.position.z+52.5)/105*W;}
+  function py(o){return (1-(o.position.x+34)/68)*H;}
   const hc='#'+('000000'+homeColor.toString(16)).slice(-6);
   const ac='#'+('000000'+awayColor.toString(16)).slice(-6);
   function dot(o,col,r){
@@ -966,7 +1081,7 @@ function updateGame(dt){
   if(sf)sf.style.width=(stamina*100)+'%';
 
   if(moving){
-    const dx=-joy.x/m, dz=-joy.y/m;
+    const dx=-joy.y/m, dz=joy.x/m;
     const speed=(sprint?15:9)*Math.min(1,m);
     controlled.position.x=Math.max(-32,Math.min(32,controlled.position.x+dx*speed*dt));
     controlled.position.z=Math.max(-50,Math.min(50,controlled.position.z+dz*speed*dt));
@@ -1043,7 +1158,7 @@ function handleActions(dt,moving){
 
   const f=facingVec();
   const m=Math.hypot(joy.x,joy.y);
-  const dir=m>.2?{x:-joy.x/m,z:-joy.y/m}:f;
+  const dir=m>.2?{x:-joy.y/m,z:joy.x/m}:f;
 
   if(held){
     if(held===controlled && ((A.pas&&!P.pas)||(A.uzatma&&!P.uzatma)||(A.zarba&&!P.zarba))){
@@ -1759,7 +1874,7 @@ function leaveMatch(target){
   matchActive=false;
   hideBanner();
   document.getElementById('endPanel').classList.remove('show');
-  if(camera){camera.position.set(0,48,-65);camera.lookAt(0,0,0);}
+  if(camera)previewCam();
   if(target==='home')stop3D();
   show(target);
   setTimeout(fitStadium,100);
