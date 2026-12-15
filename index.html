@@ -186,6 +186,209 @@ h2{color:#edc45c}
 .pcard span{font-size:12px;color:#aaa}
 .pcard em{font-style:normal;font-weight:bold;font-size:13px}
 .pcard small{font-size:11px;color:#ddd}
+/* ===== 2-BOSQICH: FC MOBILE DIZAYN YAXSHILASH ===== */
+:root{
+  --gold:#FFD700;
+  --gold-2:#E8B923;
+  --gold-dark:#8B6914;
+  --black:#050505;
+  --panel:#111214;
+  --panel-2:#1a1c20;
+}
+
+/* Umumiy fon va shrift */
+body{
+  background:radial-gradient(ellipse at top,#1a1408 0%,#050505 60%);
+  font-family:'Segoe UI',Roboto,Arial,sans-serif;
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* Barcha tugmalar — kattaroq, oltin, bosilganda animatsiya */
+button{
+  min-height:52px;
+  font-size:14px;
+  font-weight:800;
+  letter-spacing:.5px;
+  text-transform:uppercase;
+  background:linear-gradient(180deg,#FFD700 0%,#C9A227 55%,#8B6914 100%);
+  color:#0a0a0a;
+  border:none;
+  border-radius:14px;
+  box-shadow:0 4px 0 #5c4409,0 6px 14px rgba(255,215,0,.22);
+  transition:transform .08s ease,box-shadow .08s ease;
+  padding:12px 16px;
+}
+button:active{
+  transform:translateY(3px);
+  box-shadow:0 1px 0 #5c4409;
+}
+button.back{
+  background:linear-gradient(180deg,#3a3a3a,#1a1a1a);
+  color:#FFD700;
+  box-shadow:0 4px 0 #000;
+}
+
+/* Sarlavhalar */
+h2{
+  color:var(--gold);
+  text-shadow:0 2px 10px rgba(255,215,0,.35);
+  font-weight:900;
+  letter-spacing:1.5px;
+  text-align:center;
+  margin:12px 0;
+}
+
+/* Topbar */
+.topbar{
+  background:linear-gradient(90deg,#0a0a0a,#1a1408,#0a0a0a);
+  border:1px solid var(--gold-dark);
+  border-radius:14px;
+  padding:12px 14px;
+  font-size:13px;
+  box-shadow:0 4px 14px rgba(0,0,0,.7);
+}
+.topbar strong{color:var(--gold);letter-spacing:1px}
+.topbar .coins{color:var(--gold);font-weight:900;font-size:15px}
+
+/* Hero (asosiy rasm) — mobil uchun ixcham */
+.hero{
+  background:
+    radial-gradient(ellipse at 50% 30%,rgba(255,215,0,.18) 0%,transparent 55%),
+    linear-gradient(145deg,#1a1408,#050505 75%);
+  border:1px solid var(--gold-dark);
+  border-radius:16px;
+  padding:14px;
+  min-height:280px;
+}
+.hero-image{height:190px}
+.hero h2{text-align:left;font-size:22px;margin:6px 0}
+.hero span{font-size:11px;color:#c9a13a;letter-spacing:2px}
+
+/* Kartochkalar (tile) */
+.tile{
+  background:linear-gradient(145deg,#1a1408,#0a0a0a);
+  border:1px solid var(--gold-dark);
+  border-radius:14px;
+  padding:14px;
+  box-shadow:0 4px 12px rgba(0,0,0,.6);
+}
+.tile strong{color:var(--gold);font-size:18px}
+.tile span{color:#bbb;font-size:11px}
+
+/* Bottom menyu — kattaroq tugmalar */
+.bottom-menu button{
+  background:linear-gradient(180deg,#1f1f1f,#0a0a0a);
+  color:var(--gold);
+  border:1px solid var(--gold-dark);
+  font-size:11px;
+  padding:12px 4px;
+  min-height:56px;
+}
+
+/* === O'YIN EKRANI: HUD va tugmalar === */
+#hud{padding:8px 8px;padding-top:max(8px,env(safe-area-inset-top))}
+.scoreboard{
+  background:rgba(10,10,10,.85);
+  border:2px solid var(--gold-dark);
+  border-radius:14px;
+  padding:6px 12px;
+  font-size:11px;
+  box-shadow:0 2px 10px rgba(0,0,0,.6);
+}
+.scoreboard b{color:var(--gold);font-size:22px;margin:0 4px}
+.timer{
+  color:var(--gold);
+  font-size:11px;
+  font-weight:800;
+  background:rgba(10,10,10,.85);
+  border:1px solid var(--gold-dark);
+  border-radius:10px;
+  padding:6px 10px;
+}
+
+/* Joystick — kattaroq va aniqroq */
+#joyBase{
+  width:140px;height:140px;
+  left:18px;bottom:max(24px,env(safe-area-inset-bottom));
+  background:radial-gradient(circle,rgba(20,20,20,.85),rgba(0,0,0,.95));
+  border:3px solid var(--gold-dark);
+  box-shadow:0 0 18px rgba(255,215,0,.25),inset 0 0 12px rgba(0,0,0,.8);
+}
+#joyKnob{
+  width:62px;height:62px;
+  left:39px;top:39px;
+  background:radial-gradient(circle at 35% 30%,#FFE97A,#C9A227 60%,#8B6914);
+  box-shadow:0 0 14px rgba(255,215,0,.7),inset 0 -3px 6px rgba(0,0,0,.4);
+}
+
+/* O'ng tugmalar — joylashuvni biroz yaxshilash */
+.act{
+  background:radial-gradient(circle at 35% 30%,rgba(40,40,40,.95),rgba(10,10,10,.95));
+  border:2px solid var(--gold-dark);
+  color:var(--gold);
+  font-weight:900;
+  letter-spacing:.5px;
+  box-shadow:0 0 10px rgba(0,0,0,.7),inset 0 0 6px rgba(255,215,0,.15);
+}
+.act.down{
+  background:radial-gradient(circle at 35% 30%,#FFE97A,#C9A227);
+  color:#0a0a0a;
+  transform:scale(.9);
+  box-shadow:0 0 18px rgba(255,215,0,.8);
+}
+.a-zarba{width:86px;height:86px;font-size:15px}
+.a-pas{width:66px;height:66px;font-size:12px}
+.a-uzatma{width:66px;height:66px;font-size:11px}
+.a-fint{width:58px;height:58px;font-size:10px}
+.a-yugurish{width:58px;height:58px;font-size:9px}
+
+/* Kuch va stamina barlari */
+#powerBar,#stamBar{
+  border:1px solid var(--gold-dark);
+  background:rgba(0,0,0,.8);
+}
+#stamBar{left:18px;bottom:170px;width:140px;height:7px}
+#powerFill{background:linear-gradient(90deg,#C9A227,#FFE97A)}
+
+/* Banner (GOL!) — yanada yorqin */
+#banner{
+  font-size:48px;
+  color:var(--gold);
+  text-shadow:0 0 24px #000,0 0 12px var(--gold),0 0 4px #fff;
+  letter-spacing:4px;
+}
+
+/* End panel */
+#endPanel{background:rgba(0,0,0,.88)}
+#endPanel h2{font-size:36px;color:var(--gold)}
+#endPanel p{font-size:17px;color:#fff}
+#endPanel button{min-width:220px;font-size:15px}
+
+/* Pack kartochkalar */
+.pcard{
+  border-width:3px;
+  box-shadow:0 0 22px var(--c),0 4px 12px rgba(0,0,0,.7);
+  min-height:180px;
+}
+
+/* Mobil ekranlarga moslash (kichik ekran) */
+@media(max-width:420px){
+  .hero-image{height:150px}
+  .hero{min-height:230px}
+  .tile{min-height:100px;padding:10px}
+  .tile strong{font-size:16px}
+  #joyBase{width:120px;height:120px;left:14px}
+  #joyKnob{width:52px;height:52px;left:34px;top:34px}
+  .a-zarba{width:76px;height:76px;font-size:13px}
+  .a-pas{width:58px;height:58px;font-size:11px}
+  .a-uzatma{width:58px;height:58px;font-size:10px}
+  .a-fint{width:52px;height:52px}
+  .a-yugurish{width:52px;height:52px;font-size:8px}
+  #stamBar{width:120px;bottom:158px;left:14px}
+  .scoreboard{font-size:10px;padding:5px 9px}
+  .scoreboard b{font-size:18px}
+  #banner{font-size:34px}
+ }
 </style>
 </head>
 <body>
