@@ -1,10 +1,38 @@
 let players = [];
 
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+async function loadPlayers() {
+  const content = document.getElementById("content");
+  content.innerHTML = "<h2>Yuklanmoqda...</h2>";
+
+  const { data, error } = await supabaseClient
+    .from("players")
+    .select("*")
+    .order("id", { ascending: false });
+
+  if (error) {
+    content.innerHTML = "<h2>Xatolik: " + escapeHTML(error.message) + "</h2>";
+    return;
+  }
+
+  players = data || [];
+  renderPlayers();
+}
+
 function showPage(page) {
   const content = document.getElementById("content");
 
   if (page === "players" || page === "cards") {
-    renderPlayers();
+    loadPlayers();
     return;
   }
 
@@ -40,7 +68,7 @@ function showPage(page) {
   }
 }
 
-function addPlayer() {
+async function addPlayer() {
   const name = document.getElementById("playerName").value.trim();
 
   if (!name) {
@@ -48,21 +76,30 @@ function addPlayer() {
     return;
   }
 
-  players.push({
-    id: Date.now(),
+  const player = {
     name,
-    club: document.getElementById("playerClub").value,
-    country: document.getElementById("playerCountry").value,
-    image: document.getElementById("playerImage").value,
+    club: document.getElementById("playerClub").value.trim(),
+    country: document.getElementById("playerCountry").value.trim(),
+    image: document.getElementById("playerImage").value.trim(),
     rating: Number(document.getElementById("playerRating").value),
     speed: Number(document.getElementById("playerSpeed").value),
     shot: Number(document.getElementById("playerShot").value),
     pass: Number(document.getElementById("playerPass").value),
     defense: Number(document.getElementById("playerDefense").value),
     power: Number(document.getElementById("playerPower").value)
-  });
+  };
 
-  renderPlayers();
+  const { error } = await supabaseClient
+    .from("players")
+    .insert([player]);
+
+  if (error) {
+    alert("Saqlashda xatolik: " + error.message);
+    return;
+  }
+
+  alert("Futbolchi bazaga saqlandi!");
+  loadPlayers();
 }
 
 function renderPlayers() {
@@ -76,12 +113,17 @@ function renderPlayers() {
 
   const list = document.getElementById("playerList");
 
-  players.forEach((p) => {
+  if (players.length === 0) {
+    list.innerHTML = "<p>Hozircha futbolchilar yo‘q.</p>";
+    return;
+  }
+
+  players.forEach(p => {
     list.innerHTML += `
       <div style="padding:12px;margin:12px 0;background:#292929;border-radius:12px">
-        ${p.image ? `<img src="${p.image}" style="width:100px;height:120px;object-fit:cover">` : ""}
-        <h3>${p.name}</h3>
-        <p>${p.club} | ${p.country}</p>
+        ${p.image ? `<img src="${escapeHTML(p.image)}" style="width:100px;height:120px;object-fit:cover">` : ""}
+        <h3>${escapeHTML(p.name)}</h3>
+        <p>${escapeHTML(p.club)} | ${escapeHTML(p.country)}</p>
         <h2>OVR ${p.rating}</h2>
         <p>Tezlik: ${p.speed} | Zarba: ${p.shot}</p>
         <p>Pas: ${p.pass} | Himoya: ${p.defense}</p>
@@ -92,7 +134,21 @@ function renderPlayers() {
   });
 }
 
-function deletePlayer(id) {
-  players = players.filter(p => p.id !== id);
-  renderPlayers();
+async function deletePlayer(id) {
+  if (!confirm("Futbolchini o‘chirmoqchimisiz?")) return;
+
+  const { error } = await supabaseClient
+    .from("players")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    alert("O‘chirishda xatolik: " + error.message);
+    return;
+  }
+
+  alert("Futbolchi o‘chirildi!");
+  loadPlayers();
 }
+
+loadPlayers();
