@@ -88,7 +88,11 @@ function renderSquad(){
   if(!bench.length)h+='<span style="color:#aaa">Zaxira bo‘sh. Pack oching!</span>';
   bench.forEach(id=>{
     const c=POOL[id], col=RAR_COL[rarityOf(c[2])];
-    h+='<div class="sq-bn" style="--c:'+col+'"><b>'+c[2]+'</b><i>'+c[1]+'</i><em>'+c[0]+'</em></div>';
+    h+='<div class="sq-bn" style="--c:'+col+'"><b>'+c[2]+'</b><i>'+c[1]+'</i>'+
+(PLAYER_IMAGES[c[0]]
+? '<img src="'+PLAYER_IMAGES[c[0]]+'" style="width:90%;height:48px;object-fit:contain" onerror="this.style.display=\'none\'">'
+: '')+
+'<em>'+c[0]+'</em></div>';
   });
   h+='</div>';
 
