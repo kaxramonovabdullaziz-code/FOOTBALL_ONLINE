@@ -230,63 +230,93 @@ h2{color:#edc45c}
 @media (orientation:portrait){#playing.active #rotateHint{display:block}}
 #skipIntro{position:absolute;right:12px;top:64px;z-index:8;display:none;padding:8px 14px;font-size:12px;background:#000a;border:1px solid #b88b32;border-radius:8px}
 #skipIntro.show{display:block}
+/* === 11-YANGILANISH: bosh menyu va ekranlar === */
+body{background:radial-gradient(ellipse at 50% -10%,#2a2010 0%,#080909 55%) fixed #080909}
+.screen{padding-top:max(12px,env(safe-area-inset-top));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+.screen h2{margin:6px 0 4px;padding-bottom:8px;border-bottom:1px solid #70551e;letter-spacing:1px;font-size:20px}
+.panel button{min-height:50px;font-size:14px}
+.panel .back{background:#1b1b1b;border-color:#555;color:#ccc;min-height:44px}
+#home{background:none;padding-bottom:86px}
+.topbar2{display:flex;align-items:center;gap:10px;background:linear-gradient(145deg,#1d1810,#0d0d0d);border:1px solid #70551e;border-radius:14px;padding:10px 12px}
+.crestBig{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;background:radial-gradient(circle at 35% 30%,#edc45c,#8a6418);border:2px solid #fff3}
+.clubInfo{flex:1;min-width:0}
+.clubInfo b{display:block;font-size:13px;color:#f2ce72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clubInfo small{font-size:10px;color:#aaa}
+.xpTrack{height:6px;background:#000;border:1px solid #444;border-radius:4px;margin:4px 0 2px;overflow:hidden}
+.xpTrack i{display:block;height:100%;background:linear-gradient(90deg,#a77b20,#edc45c)}
+.cur{display:flex;flex-direction:column;gap:2px;font-size:12px;font-weight:bold;text-align:right}
+.homeGrid{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.heroCard{position:relative;border:1px solid #92702b;border-radius:16px;padding:12px 12px 16px;text-align:center;background:radial-gradient(ellipse at 50% 30%,#7b5d26 0%,transparent 55%),linear-gradient(145deg,#262014,#090909 75%);overflow:hidden}
+.heroCard .hero-image{height:min(32vh,240px);width:100%;object-fit:contain}
+.heroCard h1{margin:4px 0 0;font-size:24px;color:#f2ce72;letter-spacing:2px}
+.heroCard .tag{display:block;font-size:11px;color:#bbb;margin-bottom:12px}
+.playBtn{width:100%;min-height:56px;font-size:20px;letter-spacing:3px;background:linear-gradient(135deg,#edc45c,#a77b20);color:#111;border:0;box-shadow:0 0 18px #edc45c55}
+.tileCol{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.tile2{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:92px;padding:12px;text-align:left;background:linear-gradient(145deg,#2a2010,#0f0f0f);border:1px solid #9a762d;border-radius:13px}
+.tile2 i{font-style:normal;font-size:26px}
+.tile2 b{color:#f2ce72;font-size:15px}
+.tile2 small{color:#bbb;font-size:11px;font-weight:normal}
+.bottomNav{position:fixed;left:0;right:0;bottom:0;z-index:4;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:linear-gradient(#0000,#000 40%)}
+.bottomNav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;font-size:10px;background:#161616;border:1px solid #444;border-radius:10px}
+.bottomNav button i{font-style:normal;font-size:18px}
+.bottomNav button.on{background:linear-gradient(135deg,#30230b,#a77b20);border-color:#edc45c}
+@media (orientation:landscape){
+ .homeGrid{display:grid;grid-template-columns:1.2fr 1fr;align-items:stretch}
+ .heroCard .hero-image{height:min(38vh,200px)}
+}
+.modeBtn{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:16px}
+.modeBtn strong{font-size:17px;color:#f2ce72}
+.modeBtn small{font-size:12px;font-weight:normal;color:#ccc}
+#teams .panel{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#teams .back{grid-column:1/-1}
+.team{min-height:84px;font-size:14px;border-top:5px solid var(--tc,#b88b32);background:linear-gradient(145deg,#1f1f1f,#0b0b0b)}
+#chosenTeam{font-size:20px;font-weight:bold;color:#f2ce72;margin:0;text-align:center}
 </style>
 </head>
 <body>
 <section id="home" class="screen active">
 
- <div class="topbar">
-  <strong>⚽ FOOTBALL ONLINE</strong>
-  <span>LVL 1</span>
-  <span class="coins">🪙 10 000</span>
+ <div class="topbar2">
+  <div class="crestBig">⚽</div>
+  <div class="clubInfo">
+   <b>FOOTBALL ONLINE FC</b>
+   <div class="xpTrack"><i style="width:35%"></i></div>
+   <small>LVL 1</small>
+  </div>
+  <div class="cur"><span class="coins">🪙 10 000</span><span>💎 0</span></div>
  </div>
 
- <div class="menu-layout">
-
-  <div class="side-menu">
-   <button onclick="show('club')">☰</button>
-   <button onclick="show('packs')">💎</button>
-   <button onclick="show('settings')">🏆</button>
-  </div>
-
-  <div class="main-area">
-
-   <div class="hero">
+ <div class="homeGrid">
+  <div class="heroCard">
    <img class="hero-image" src="football_online_players.png" alt="Football players">
-    <h2>FOOTBALL ONLINE</h2>
-    <span>BLACK • GOLD • FOOTBALL</span>
-   </div>
-
-   <div class="tile">
-    <strong>KICK OFF</strong>
-    <span>Yangi uchrashuv</span>
-    <button onclick="show('modes')">O‘YIN</button>
-   </div>
-
-   <div class="tile club-tile">
-    <strong>KLUB</strong>
-    <span>Klub darajasi: 1</span>
-    <button onclick="show('club')">KLUBGA KIRISH</button>
-   </div>
-
+   <h1>FOOTBALL ONLINE</h1>
+   <span class="tag">BLACK • GOLD • FOOTBALL</span>
+   <button class="playBtn" onclick="show('modes')">▶ O‘YNASH</button>
+  </div>
+  <div class="tileCol">
+   <button class="tile2" onclick="mode='tour';show('teams')"><i>🏆</i><b>TURNIR</b><small>Kubok uchun kurash</small></button>
+   <button class="tile2" onclick="show('club')"><i>🏟</i><b>KLUB</b><small>Stadion va tarkib</small></button>
+   <button class="tile2" onclick="show('packs')"><i>🎁</i><b>PACKLAR</b><small>Yangi futbolchilar</small></button>
+   <button class="tile2" onclick="soon('TOPSHIRIQLAR')"><i>🎯</i><b>TOPSHIRIQ</b><small>Tez orada</small></button>
   </div>
  </div>
 
- <div class="bottom-menu">
-  <button onclick="show('packs')">🎯 QUESTS</button>
-  <button onclick="show('club')">🏆 LEAGUE</button>
-  <button onclick="show('packs')">🛒 MARKET</button>
-  <button onclick="show('settings')">⚙️ SOZLAMA</button>
- </div>
+ <nav class="bottomNav">
+  <button class="on" onclick="show('home')"><i>🏠</i>ASOSIY</button>
+  <button onclick="renderSquad();show('squad')"><i>📋</i>TARKIB</button>
+  <button onclick="show('packs')"><i>🛒</i>BOZOR</button>
+  <button onclick="mode='tour';show('teams')"><i>🏆</i>LIGA</button>
+  <button onclick="show('settings')"><i>⚙️</i>SOZLAMA</button>
+ </nav>
 
 </section>
 
 <section id="modes" class="screen">
   <h2>O‘YIN REJIMI</h2>
   <div class="panel">
-    <button onclick="mode='quick';show('teams')">TEZKOR O‘YIN</button>
-    <button onclick="mode='tour';show('teams')">TURNIR</button>
-    <button onclick="mode='quick';show('teams')">MASHG‘ULOT</button>
+    <button class="modeBtn" onclick="mode='quick';show('teams')"><strong>⚡ TEZKOR O‘YIN</strong><small>Bitta uchrashuv, AI raqibga qarshi</small></button>
+    <button class="modeBtn" onclick="mode='tour';show('teams')"><strong>🏆 TURNIR</strong><small>Kubok yo‘li: bosqichma-bosqich</small></button>
+    <button class="modeBtn" onclick="mode='quick';show('teams')"><strong>🎯 MASHG‘ULOT</strong><small>Erkin o‘ynab ko‘nikish</small></button>
     <button class="back" onclick="show('home')">ORTGA</button>
   </div>
 </section>
@@ -294,12 +324,12 @@ h2{color:#edc45c}
 <section id="teams" class="screen">
   <h2>JAMOANI TANLA</h2>
   <div class="panel">
-    <button class="team" onclick="pickTeam('REAL MADRID')">⚪ REAL MADRID</button>
-    <button class="team" onclick="pickTeam('BARCELONA')">🔵 BARCELONA</button>
-    <button class="team" onclick="pickTeam('MANCHESTER CITY')">🔷 MANCHESTER CITY</button>
-    <button class="team" onclick="pickTeam('LIVERPOOL')">🔴 LIVERPOOL</button>
-    <button class="team" onclick="pickTeam('ARSENAL')">🔴 ARSENAL</button>
-    <button class="team" onclick="pickTeam('BAYERN MUNICH')">🔴 BAYERN MUNICH</button>
+    <button class="team" style="--tc:#f4f4f4" onclick="pickTeam('REAL MADRID')">⚪ REAL MADRID</button>
+    <button class="team" style="--tc:#a50044" onclick="pickTeam('BARCELONA')">🔵 BARCELONA</button>
+    <button class="team" style="--tc:#6cabdd" onclick="pickTeam('MANCHESTER CITY')">🔷 MANCHESTER CITY</button>
+    <button class="team" style="--tc:#c8102e" onclick="pickTeam('LIVERPOOL')">🔴 LIVERPOOL</button>
+    <button class="team" style="--tc:#ef0107" onclick="pickTeam('ARSENAL')">🔴 ARSENAL</button>
+    <button class="team" style="--tc:#dc052d" onclick="pickTeam('BAYERN MUNICH')">🔴 BAYERN MUNICH</button>
     <button class="back" onclick="show('modes')">ORTGA</button>
   </div>
 </section>
@@ -433,6 +463,15 @@ h2{color:#edc45c}
   </div>
 </section>
 
+<section id="soon" class="screen">
+  <h2 id="soonTitle">TEZ ORADA</h2>
+  <div class="panel">
+    <p style="text-align:center;font-size:56px;margin:24px 0 0">🚧</p>
+    <p style="text-align:center;color:#ccc;margin:0 0 12px">Bu bo‘lim tez orada qo‘shiladi.</p>
+    <button class="back" onclick="show('home')">ORTGA</button>
+  </div>
+</section>
+
 <div id="packOverlay">
   <div id="packCards"></div>
   <p id="packInfo" style="color:#edc45c;font-weight:bold;margin:0;text-align:center"></p>
@@ -484,6 +523,11 @@ function show(id){
   if(cur0&&cur0.id!==id)prevScreen=cur0.id;
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
+}
+
+function soon(t){
+  document.getElementById('soonTitle').textContent=t;
+  show('soon');
 }
 
 function pickTeam(team){
@@ -2598,125 +2642,4 @@ const joy={x:0,y:0};
 const actions={pas:false,uzatma:false,zarba:false,yugurish:false,fint:false};
 
 (function(){
-  const base=document.getElementById('joyBase');
-  const knob=document.getElementById('joyKnob');
-  const MAX=37;
-  let id=null;
-
-  function move(e){
-    const r=base.getBoundingClientRect();
-    let dx=e.clientX-(r.left+r.width/2);
-    let dy=e.clientY-(r.top+r.height/2);
-    const d=Math.hypot(dx,dy);
-    if(d>MAX){dx=dx/d*MAX;dy=dy/d*MAX;}
-    knob.style.transform='translate('+dx+'px,'+dy+'px)';
-    joy.x=dx/MAX;
-    joy.y=dy/MAX;
-  }
-  function reset(){
-    id=null;joy.x=0;joy.y=0;
-    knob.style.transform='translate(0,0)';
-  }
-
-  base.addEventListener('pointerdown',e=>{
-    id=e.pointerId;
-    base.setPointerCapture(id);
-    move(e);
-  });
-  base.addEventListener('pointermove',e=>{if(e.pointerId===id)move(e);});
-  base.addEventListener('pointerup',e=>{if(e.pointerId===id)reset();});
-  base.addEventListener('pointercancel',reset);
-
-  document.querySelectorAll('.act').forEach(b=>{
-    const k=b.dataset.act;
-    b.addEventListener('pointerdown',e=>{
-      e.preventDefault();
-      actions[k]=true;
-      b.classList.add('down');
-    });
-    const up=()=>{actions[k]=false;b.classList.remove('down');};
-    b.addEventListener('pointerup',up);
-    b.addEventListener('pointercancel',up);
-    b.addEventListener('pointerleave',up);
-  });
-
-  document.addEventListener('contextmenu',e=>{
-    if(e.target.closest('#playing'))e.preventDefault();
-  });
-})();
-
-function beginMatch(){
-  restoreTeams();
-  HALF_REAL=(mode==='tour')?90:150;
-  document.getElementById('hudAway').textContent=abbr(oppName);
-  document.getElementById('hudForm').textContent=formation+' Attack ▾';
-  document.getElementById('crestH').style.background=hex6(homeColor);
-  document.getElementById('crestA').style.background=hex6(awayColor);
-  document.getElementById('endAgain').style.display=(mode==='tour')?'none':'';
-  document.getElementById('endNext').style.display=(mode==='tour')?'':'none';
-  resetScores();
-  matchTime = 0;
-  half = 1;
-  lastTeam='home';
-  document.getElementById('endPanel').classList.remove('show');
-  const view=document.getElementById('matchView');
-  const st=document.getElementById('stadium');
-  view.insertBefore(st,view.firstChild);
-  document.getElementById('hudHome').textContent=abbr(selectedTeam);
-  resetPositions();
-  state='start';
-  freezeT=1.4;
-  showBanner('O‘YIN BOSHLANDI',selectedTeam+' VS '+oppName);
-  camLook=null;
-  lastTime=0;
-  matchActive=true;
-  show('playing');
-  try{if(document.documentElement.requestFullscreen&&!document.fullscreenElement){document.documentElement.requestFullscreen().then(()=>{try{screen.orientation.lock('landscape').catch(()=>{});}catch(e){}}).catch(()=>{});}}catch(e){}
-  updatePlName();
-  setTimeout(fitStadium,100);
-  updateTimerText();
-  startIntro();
-}
-
-function leaveMatch(target){
-  try{if(document.fullscreenElement)document.exitFullscreen();}catch(e){}
-  try{cancelIntro();}catch(e){}
-  const lineup=document.getElementById('lineup');
-  const st=document.getElementById('stadium');
-  lineup.insertBefore(st,lineup.querySelector('.panel'));
-  matchActive=false;
-  hideBanner();
-  document.getElementById('endPanel').classList.remove('show');
-  if(camera)previewCam();
-  if(target==='home')stop3D();
-  show(target);
-  setTimeout(fitStadium,100);
-}
-
-function scoreGoal(who){
-  if(state!=='play')return;
-  if(who==='home') homeScore++;
-  else awayScore++;
-  const board = document.querySelector('.scoreboard b');
-  if(board) board.textContent = homeScore + ' ▾ ' + awayScore;
-  state='goal';
-  freezeT=4.4;
-  showBanner('GOL!',who==='home'?selectedTeam:oppName);
-  sfx('goal');
-  showGoalCard(who);
-  try{celebStart(who);}catch(e){celeb=null;}
-}
-
-function resetScores(){
-  homeScore = 0;
-  awayScore = 0;
-  const board = document.querySelector('.scoreboard b');
-  if(board) board.textContent = '0 ▾ 0';
-}
-
-loadSettings();
-setFormation(formation);
-updateCoins();
-</script>
-</body>
-</html>
+  const base=document.
