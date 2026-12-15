@@ -1,3 +1,4 @@
+
 let players = [];
 
 function escapeHTML(value) {
@@ -10,6 +11,7 @@ function escapeHTML(value) {
   })[char]);
 }
 
+// FUTBOLCHILARNI YUKLASH
 async function loadPlayers() {
   const content = document.getElementById("content");
   content.innerHTML = "<h2>Yuklanmoqda...</h2>";
@@ -28,46 +30,46 @@ async function loadPlayers() {
   renderPlayers();
 }
 
+// SAHIFALAR
 function showPage(page) {
   const content = document.getElementById("content");
 
   if (page === "players" || page === "cards") {
     loadPlayers();
-    return;
   }
 
   if (page === "add") {
     content.innerHTML = `
       <h2>Yangi futbolchi qo‘shish</h2>
-
       <input id="playerName" placeholder="Futbolchi ismi">
       <input id="playerClub" placeholder="Klubi">
       <input id="playerCountry" placeholder="Davlati">
-      <input id="playerImage" placeholder="Rasm URL manzili">
+      <input id="playerImage" placeholder="Rasm URL">
 
-      <label>Umumiy reyting</label>
-      <input id="playerRating" type="number" min="1" max="99" value="75">
+      <label>OVR</label>
+      <input id="playerRating" type="number" value="75">
 
       <label>Tezlik</label>
-      <input id="playerSpeed" type="number" min="1" max="99" value="75">
+      <input id="playerSpeed" type="number" value="75">
 
       <label>Zarba</label>
-      <input id="playerShot" type="number" min="1" max="99" value="75">
+      <input id="playerShot" type="number" value="75">
 
       <label>Pas</label>
-      <input id="playerPass" type="number" min="1" max="99" value="75">
+      <input id="playerPass" type="number" value="75">
 
       <label>Himoya</label>
-      <input id="playerDefense" type="number" min="1" max="99" value="75">
+      <input id="playerDefense" type="number" value="75">
 
-      <label>Jismoniy kuch</label>
-      <input id="playerPower" type="number" min="1" max="99" value="75">
+      <label>Kuch</label>
+      <input id="playerPower" type="number" value="75">
 
-      <button onclick="addPlayer()">Futbolchini saqlash</button>
+      <button onclick="addPlayer()">Saqlash</button>
     `;
   }
 }
 
+// YANGI FUTBOLCHI
 async function addPlayer() {
   const name = document.getElementById("playerName").value.trim();
 
@@ -94,20 +96,20 @@ async function addPlayer() {
     .insert([player]);
 
   if (error) {
-    alert("Saqlashda xatolik: " + error.message);
+    alert("Xatolik: " + error.message);
     return;
   }
 
-  alert("Futbolchi bazaga saqlandi!");
+  alert("Futbolchi saqlandi!");
   loadPlayers();
 }
 
+// FUTBOLCHILAR RO‘YXATI
 function renderPlayers() {
   const content = document.getElementById("content");
 
   content.innerHTML = `
     <h2>Futbolchilar kartalari</h2>
-    <button onclick="editPlayer(${p.id})">Tahrirlash</button>
     <div id="playerList"></div>
   `;
 
@@ -128,35 +130,19 @@ function renderPlayers() {
         <p>Tezlik: ${p.speed} | Zarba: ${p.shot}</p>
         <p>Pas: ${p.pass} | Himoya: ${p.defense}</p>
         <p>Kuch: ${p.power}</p>
+        <button onclick="editPlayer(${p.id})">Tahrirlash</button>
         <button onclick="deletePlayer(${p.id})">O‘chirish</button>
       </div>
     `;
   });
 }
 
-async function deletePlayer(id) {
-  if (!confirm("Futbolchini o‘chirmoqchimisiz?")) return;
-
-  const { error } = await supabaseClient
-    .from("players")
-    .delete()
-    .eq("id", id);
-
-  if (error) {
-    alert("O‘chirishda xatolik: " + error.message);
-    return;
-  }
-
-  alert("Futbolchi o‘chirildi!");
-  loadPlayers();
-}
-async function editPlayer(id) {
+// FUTBOLCHINI TAHRIRLASH
+function editPlayer(id) {
   const p = players.find(player => player.id === id);
   if (!p) return;
 
-  const content = document.getElementById("content");
-
-  content.innerHTML = `
+  document.getElementById("content").innerHTML = `
     <h2>Futbolchini tahrirlash</h2>
     <input id="editName" value="${escapeHTML(p.name)}" placeholder="Ismi">
     <input id="editClub" value="${escapeHTML(p.club)}" placeholder="Klubi">
@@ -165,20 +151,15 @@ async function editPlayer(id) {
 
     <label>OVR</label>
     <input id="editRating" type="number" value="${p.rating}">
-
     <label>Tezlik</label>
     <input id="editSpeed" type="number" value="${p.speed}">
-
     <label>Zarba</label>
     <input id="editShot" type="number" value="${p.shot}">
-
     <label>Pas</label>
     <input id="editPass" type="number" value="${p.pass}">
-
     <label>Himoya</label>
     <input id="editDefense" type="number" value="${p.defense}">
-
-    <label>Jismoniy kuch</label>
+    <label>Kuch</label>
     <input id="editPower" type="number" value="${p.power}">
 
     <button onclick="savePlayer(${p.id})">O‘zgarishlarni saqlash</button>
@@ -186,6 +167,7 @@ async function editPlayer(id) {
   `;
 }
 
+// O‘ZGARISHLARNI SAQLASH
 async function savePlayer(id) {
   const updated = {
     name: document.getElementById("editName").value.trim(),
@@ -213,4 +195,24 @@ async function savePlayer(id) {
   alert("Futbolchi yangilandi!");
   loadPlayers();
 }
+
+// FUTBOLCHINI O‘CHIRISH
+async function deletePlayer(id) {
+  if (!confirm("Futbolchini o‘chirmoqchimisiz?")) return;
+
+  const { error } = await supabaseClient
+    .from("players")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    alert("Xatolik: " + error.message);
+    return;
+  }
+
+  alert("Futbolchi o‘chirildi!");
+  loadPlayers();
+}
+
+// BOSHLANG‘ICH YUKLASH
 loadPlayers();
