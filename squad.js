@@ -147,3 +147,24 @@ function renderSquad(){
   `;
   document.head.appendChild(css);
 })();
+const totyFix = document.createElement('style');
+totyFix.textContent = `
+#squadInfo .sq-card {
+  width: 18% !important;
+  border: 2px solid #ffe28a !important;
+  background: linear-gradient(160deg,#2686ff,#12366f 65%,#07152f) !important;
+  box-shadow: 0 0 12px #168cff, 0 0 8px #ffd76b !important;
+  border-radius: 12px !important;
+}
+
+#squadInfo .sq-card b {
+  color: #ffe28a !important;
+  font-size: 20px !important;
+}
+
+#squadInfo .sq-card em {
+  color: white !important;
+  border: 1px solid #e9c65e !important;
+}
+`;
+document.head.appendChild(totyFix);
