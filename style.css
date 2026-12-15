@@ -266,3 +266,189 @@ body{background:radial-gradient(ellipse at 50% -10%,#2a2010 0%,#080909 55%) fixe
 .team{min-height:84px;font-size:14px;border-top:5px solid var(--tc,#b88b32);background:linear-gradient(145deg,#1f1f1f,#0b0b0b)}
 #chosenTeam{font-size:20px;font-weight:bold;color:#f2ce72;margin:0;text-align:center}
 
+/* ===== EA FC MOBILE STYLE MENU ===== */
+
+#home {
+  background: #07111f;
+  padding: 12px;
+  color: white;
+}
+
+#home .topbar2 {
+  background: linear-gradient(110deg, #142a43, #081321);
+  border: 1px solid #b99a4b;
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#home .crestBig {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #e9c76a, #87651e);
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+}
+
+#home .clubInfo {
+  flex: 1;
+}
+
+#home .clubInfo b {
+  color: #f3d47c;
+  font-size: 13px;
+}
+
+#home .xpTrack {
+  height: 5px;
+  background: #293b50;
+  border-radius: 10px;
+  margin: 6px 0;
+}
+
+#home .xpTrack i {
+  display: block;
+  height: 100%;
+  background: #e7bd58;
+  border-radius: 10px;
+}
+
+#home .cur {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 12px;
+}
+
+#home .homeGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+#home .heroCard {
+  position: relative;
+  overflow: hidden;
+  min-height: 270px;
+  border: 1px solid #b99a4b;
+  border-radius: 18px;
+  background: linear-gradient(140deg, #183958, #07111f);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+#home .hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .55;
+}
+
+#home .heroCard h1,
+#home .heroCard .tag,
+#home .heroCard button {
+  position: relative;
+  z-index: 1;
+}
+
+#home .heroCard h1 {
+  font-size: 27px;
+  color: #fff;
+  margin: 0 0 7px;
+  text-shadow: 0 2px 8px #000;
+}
+
+#home .heroCard .tag {
+  color: #f2d078;
+  font-size: 11px;
+  margin-bottom: 14px;
+}
+
+#home .playBtn {
+  background: linear-gradient(100deg, #f4d477, #b88b32);
+  color: #101827;
+  border: none;
+  border-radius: 9px;
+  padding: 14px;
+  font-weight: 900;
+  font-size: 16px;
+}
+
+#home .tileCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+#home .tile2 {
+  min-height: 105px;
+  background: linear-gradient(145deg, #19334d, #0b1929);
+  border: 1px solid #344d67;
+  border-radius: 13px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 13px;
+  gap: 5px;
+}
+
+#home .tile2 i {
+  font-size: 25px;
+}
+
+#home .tile2 b {
+  color: #f2d078;
+}
+
+#home .tile2 small {
+  color: #b6c3d1;
+  font-size: 10px;
+}
+
+#home .bottomNav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  background: #081321;
+  border-top: 1px solid #a9873e;
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 2px calc(10px + env(safe-area-inset-bottom));
+}
+
+#home .bottomNav button {
+  background: transparent;
+  border: none;
+  color: #aebccc;
+  font-size: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+#home .bottomNav button i {
+  font-size: 21px;
+}
+
+#home .bottomNav button.on {
+  color: #f2d078;
+}
+
+#home {
+  padding-bottom: 90px;
+}
+
