@@ -216,3 +216,63 @@ async function deletePlayer(id) {
 
 // BOSHLANG‘ICH YUKLASH
 loadPlayers();
+async function importDefaultPlayers() {
+  const defaultPlayers = [
+    ['Akbar T.','GK',62],['Bobur K.','DEF',61],['Jasur M.','DEF',62],['Aziz N.','DEF',60],['Otabek S.','DEF',61],
+    ['Dilshod A.','MID',63],['Rustam Q.','MID',62],['Sherzod B.','MID',63],['Anvar Y.','MID',61],['Hamza J.','FWD',64],['Umid Z.','FWD',63],
+    ['Farhod L.','GK',58],['Sanjar E.','DEF',64],['Nodir V.','DEF',66],['Ravshan D.','DEF',65],['Bekzod H.','MID',66],['Lazizbek O.','MID',65],
+    ['Azizbek P.','MID',67],['Mirzo G.','MID',64],['Jamshid F.','FWD',66],['Temur R.','FWD',67],['Doston U.','FWD',65],
+    ['Shomurodov','FWD',74],['Masharipov','MID',72],['Fayzullaev','MID',73],['Nico Williams','FWD',79],['Gakpo','FWD',78],['Havertz','FWD',78],
+    ['Gündoğan','MID',78],['Tchouaméni','MID',79],['Gavi','MID',78],['Zubimendi','MID',78],['Konaté','DEF',78],['Koundé','DEF',78],
+    ['Walker','DEF',79],['Stones','DEF',78],['Raya','GK',79],['Onana','GK',77],
+    ['Rodrygo','FWD',82],['Salah','FWD',87],['Kane','FWD',87],['Lewandowski','FWD',86],['Lautaro','FWD',86],['Saka','FWD',86],['Raphinha','FWD',85],
+    ['De Bruyne','MID',87],['Foden','MID',87],['Valverde','MID',86],['Musiala','MID',86],['Ødegaard','MID',86],['Kimmich','MID',85],['Modrić','MID',84],['Camavinga','MID',83],
+    ['Dias','DEF',87],['Rüdiger','DEF',85],['Hakimi','DEF',85],['Alexander-Arnold','DEF',85],['Carvajal','DEF',84],['Gvardiol','DEF',84],
+    ['Alisson','GK',87],['Ter Stegen','GK',86],
+    ['Mbappé','FWD',91],['Haaland','FWD',91],['Vinícius Jr','FWD',90],['Yamal','FWD',89],['Bellingham','MID',90],['Rodri','MID',89],['Pedri','MID',88],
+    ['Van Dijk','DEF',89],['Saliba','DEF',88],['Courtois','GK',89]
+  ];
+
+  const { data, error } = await supabaseClient
+    .from('players')
+    .select('name');
+
+  if (error) {
+    alert('Xatolik: ' + error.message);
+    return;
+  }
+
+  const existing = new Set((data || []).map(p => p.name.toLowerCase()));
+
+  const newPlayers = defaultPlayers
+    .filter(p => !existing.has(p[0].toLowerCase()))
+    .map(p => ({
+      name: p[0],
+      club: '',
+      country: '',
+      image: '',
+      rating: p[2],
+      speed: p[2],
+      shot: p[2],
+      pass: p[2],
+      defense: p[2],
+      power: p[2]
+    }));
+
+  if (!newPlayers.length) {
+    alert('Barcha futbolchilar bazada mavjud!');
+    return;
+  }
+
+  const { error: insertError } = await supabaseClient
+    .from('players')
+    .insert(newPlayers);
+
+  if (insertError) {
+    alert('Xatolik: ' + insertError.message);
+    return;
+  }
+
+  alert(newPlayers.length + ' ta futbolchi qo‘shildi!');
+  loadPlayers();
+}
