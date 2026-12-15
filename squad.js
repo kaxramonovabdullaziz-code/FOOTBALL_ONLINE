@@ -72,7 +72,11 @@ function renderSquad(){
     const top=8+(-5-p[1])/43*76;
     const col=RAR_COL[rarityOf(c[2])];
     h+='<div class="sq-card" style="--c:'+col+';left:'+left.toFixed(1)+'%;top:'+top.toFixed(1)+'%">'+
-       '<b>'+c[2]+'</b><i>'+c[1]+'</i><span class="sq-ic">⚽</span><em>'+c[0]+'</em></div>';
+       '<b>'+c[2]+'</b><i>'+c[1]+'</i>' +
+(PLAYER_IMAGES[c[0]]
+? '<img src="'+PLAYER_IMAGES[c[0]]+'" style="width:85%;height:48%;object-fit:contain" onerror="this.style.display=\'none\'">'
+: '<span class="sq-ic">⚽</span>') +
+'<em>'+c[0]+'</em></div>';
   });
   h+='</div>';
 
