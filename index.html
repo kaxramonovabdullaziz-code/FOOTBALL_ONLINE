@@ -2642,4 +2642,125 @@ const joy={x:0,y:0};
 const actions={pas:false,uzatma:false,zarba:false,yugurish:false,fint:false};
 
 (function(){
-  const base=document.
+  const base=document.getElementById('joyBase');
+  const knob=document.getElementById('joyKnob');
+  const MAX=37;
+  let id=null;
+
+  function move(e){
+    const r=base.getBoundingClientRect();
+    let dx=e.clientX-(r.left+r.width/2);
+    let dy=e.clientY-(r.top+r.height/2);
+    const d=Math.hypot(dx,dy);
+    if(d>MAX){dx=dx/d*MAX;dy=dy/d*MAX;}
+    knob.style.transform='translate('+dx+'px,'+dy+'px)';
+    joy.x=dx/MAX;
+    joy.y=dy/MAX;
+  }
+  function reset(){
+    id=null;joy.x=0;joy.y=0;
+    knob.style.transform='translate(0,0)';
+  }
+
+  base.addEventListener('pointerdown',e=>{
+    id=e.pointerId;
+    base.setPointerCapture(id);
+    move(e);
+  });
+  base.addEventListener('pointermove',e=>{if(e.pointerId===id)move(e);});
+  base.addEventListener('pointerup',e=>{if(e.pointerId===id)reset();});
+  base.addEventListener('pointercancel',reset);
+
+  document.querySelectorAll('.act').forEach(b=>{
+    const k=b.dataset.act;
+    b.addEventListener('pointerdown',e=>{
+      e.preventDefault();
+      actions[k]=true;
+      b.classList.add('down');
+    });
+    const up=()=>{actions[k]=false;b.classList.remove('down');};
+    b.addEventListener('pointerup',up);
+    b.addEventListener('pointercancel',up);
+    b.addEventListener('pointerleave',up);
+  });
+
+  document.addEventListener('contextmenu',e=>{
+    if(e.target.closest('#playing'))e.preventDefault();
+  });
+})();
+
+function beginMatch(){
+  restoreTeams();
+  HALF_REAL=(mode==='tour')?90:150;
+  document.getElementById('hudAway').textContent=abbr(oppName);
+  document.getElementById('hudForm').textContent=formation+' Attack ▾';
+  document.getElementById('crestH').style.background=hex6(homeColor);
+  document.getElementById('crestA').style.background=hex6(awayColor);
+  document.getElementById('endAgain').style.display=(mode==='tour')?'none':'';
+  document.getElementById('endNext').style.display=(mode==='tour')?'':'none';
+  resetScores();
+  matchTime = 0;
+  half = 1;
+  lastTeam='home';
+  document.getElementById('endPanel').classList.remove('show');
+  const view=document.getElementById('matchView');
+  const st=document.getElementById('stadium');
+  view.insertBefore(st,view.firstChild);
+  document.getElementById('hudHome').textContent=abbr(selectedTeam);
+  resetPositions();
+  state='start';
+  freezeT=1.4;
+  showBanner('O‘YIN BOSHLANDI',selectedTeam+' VS '+oppName);
+  camLook=null;
+  lastTime=0;
+  matchActive=true;
+  show('playing');
+  try{if(document.documentElement.requestFullscreen&&!document.fullscreenElement){document.documentElement.requestFullscreen().then(()=>{try{screen.orientation.lock('landscape').catch(()=>{});}catch(e){}}).catch(()=>{});}}catch(e){}
+  updatePlName();
+  setTimeout(fitStadium,100);
+  updateTimerText();
+  startIntro();
+}
+
+function leaveMatch(target){
+  try{if(document.fullscreenElement)document.exitFullscreen();}catch(e){}
+  try{cancelIntro();}catch(e){}
+  const lineup=document.getElementById('lineup');
+  const st=document.getElementById('stadium');
+  lineup.insertBefore(st,lineup.querySelector('.panel'));
+  matchActive=false;
+  hideBanner();
+  document.getElementById('endPanel').classList.remove('show');
+  if(camera)previewCam();
+  if(target==='home')stop3D();
+  show(target);
+  setTimeout(fitStadium,100);
+}
+
+function scoreGoal(who){
+  if(state!=='play')return;
+  if(who==='home') homeScore++;
+  else awayScore++;
+  const board = document.querySelector('.scoreboard b');
+  if(board) board.textContent = homeScore + ' ▾ ' + awayScore;
+  state='goal';
+  freezeT=4.4;
+  showBanner('GOL!',who==='home'?selectedTeam:oppName);
+  sfx('goal');
+  showGoalCard(who);
+  try{celebStart(who);}catch(e){celeb=null;}
+}
+
+function resetScores(){
+  homeScore = 0;
+  awayScore = 0;
+  const board = document.querySelector('.scoreboard b');
+  if(board) board.textContent = '0 ▾ 0';
+}
+
+loadSettings();
+setFormation(formation);
+updateCoins();
+</script>
+</body>
+</html>
