@@ -1,1 +1,268 @@
-/* FOOTBALL ONLINE — DESIGN */
+
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080909;color:white;
+ font-family:Arial,sans-serif;
+}
+button{
+ color:white;border:1px solid #b88b32;
+ background:linear-gradient(135deg,#30230b,#a77b20);
+ border-radius:10px;padding:12px;font-weight:bold;
+ cursor:pointer;
+}
+.screen{display:none;min-height:100vh;padding:12px}
+.screen.active{display:block}
+.panel{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+h2{color:#edc45c}
+#home{padding:10px;background:#080909}
+.topbar{
+ display:flex;align-items:center;justify-content:space-between;
+ background:#171717;border:1px solid #70551e;
+ border-radius:12px;padding:12px;font-size:13px;
+}
+.coins{color:#edc45c;font-weight:bold}
+.menu-layout{
+ display:grid;grid-template-columns:55px 1fr;
+ gap:10px;margin-top:12px;min-height:65vh;
+}
+.side-menu{display:flex;flex-direction:column;gap:10px}
+.side-menu button{height:55px;font-size:21px;padding:5px}
+.main-area{
+ display:grid;grid-template-columns:1.2fr 1fr;
+ gap:9px;min-width:0;
+}
+.hero{
+ grid-row:span 2;min-height:350px;
+ border:1px solid #92702b;border-radius:14px;
+ background:
+ radial-gradient(ellipse at 50% 35%,#8b692b 0%,transparent 48%),
+ linear-gradient(145deg,#262014,#090909 70%);
+ display:flex;flex-direction:column;
+ justify-content:flex-end;padding:15px;
+ overflow:hidden;
+}
+.hero-image{
+ width:100%;
+ height:250px;
+ object-fit:contain;
+ display:block;
+ margin:auto;
+}
+#stadium{
+ width:100%;
+ height:420px;
+ min-height:420px;
+ background:#17652c;
+ border:2px solid #c9a13a;
+ border-radius:12px;
+ overflow:hidden;
+}
+#stadium canvas{
+ display:block;
+ width:100%;
+ height:100%;
+}
+.hero h2{color:#edc45c;text-align:left}
+.tile{
+ min-height:130px;border:1px solid #9a762d;
+ border-radius:13px;padding:14px;
+ display:flex;flex-direction:column;
+ justify-content:space-between;text-align:left;
+ background:linear-gradient(145deg,#34250d,#111);
+}
+.tile strong{font-size:20px;color:#f2ce72}
+.tile span{font-size:12px;color:#ddd}
+.club-tile{background:linear-gradient(135deg,#29251a,#111)}
+.bottom-menu{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:5px;margin-top:12px;
+}
+.bottom-menu button{
+ padding:13px 2px;font-size:11px;
+ background:#222;border-color:#555;
+}
+@media(max-width:420px){
+ .main-area{grid-template-columns:1fr 1fr}
+ .hero{grid-column:1/-1;grid-row:auto;min-height:240px}
+ .tile{min-height:105px}
+ .topbar{font-size:11px}
+}
+
+/* === 1-BOSQICH: O'YIN EKRANI === */
+#playing{
+ padding:0;position:fixed;inset:0;background:#000;z-index:5;
+ touch-action:none;user-select:none;-webkit-user-select:none;
+ -webkit-touch-callout:none;min-height:0;
+}
+#matchView{position:relative;width:100%;height:100%;overflow:hidden}
+#playing #stadium{height:100%;min-height:0;border:0;border-radius:0}
+#hud{
+ position:absolute;top:0;left:0;right:0;z-index:3;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:8px 10px;background:linear-gradient(#000c,#0000);
+ pointer-events:none;
+}
+#hud>*{pointer-events:auto}
+.hud-btn{width:42px;height:42px;padding:0;font-size:18px}
+.scoreboard{
+ display:flex;align-items:center;gap:10px;
+ background:#111d;border:1px solid #b88b32;border-radius:12px;
+ padding:6px 14px;font-size:12px;font-weight:bold;
+}
+.scoreboard b{color:#edc45c;font-size:20px}
+.timer{color:#edc45c;font-size:12px;font-weight:bold;min-width:70px;text-align:right}
+#controls{
+ position:absolute;left:0;right:0;bottom:0;height:200px;
+ z-index:3;pointer-events:none;
+}
+#joyBase{
+ position:absolute;left:22px;bottom:26px;width:130px;height:130px;
+ border-radius:50%;background:#0008;border:2px solid #b88b32;
+ pointer-events:auto;touch-action:none;
+}
+#joyKnob{
+ position:absolute;left:37px;top:37px;width:56px;height:56px;
+ border-radius:50%;background:linear-gradient(135deg,#edc45c,#a77b20);
+ box-shadow:0 0 12px #edc45c88;
+}
+#actionBtns{
+ position:absolute;right:0;bottom:0;width:250px;height:200px;
+ pointer-events:none;
+}
+.act{
+ position:absolute;border-radius:50%;padding:0;font-size:11px;
+ pointer-events:auto;touch-action:none;background:#000a;
+ border:2px solid #b88b32;color:#edc45c;
+}
+.act.down{background:linear-gradient(135deg,#edc45c,#a77b20);color:#000;transform:scale(.92)}
+#powerBar{position:absolute;right:20px;bottom:120px;width:84px;height:6px;background:#0008;border:1px solid #b88b32;border-radius:4px;overflow:hidden}
+#powerFill{display:block;height:100%;width:0;background:linear-gradient(90deg,#a77b20,#edc45c)}
+.a-zarba{width:84px;height:84px;right:20px;bottom:30px;font-size:14px}
+.a-pas{width:64px;height:64px;right:116px;bottom:22px}
+.a-uzatma{width:64px;height:64px;right:104px;bottom:96px}
+.a-fint{width:56px;height:56px;right:22px;bottom:128px}
+.a-yugurish{width:56px;height:56px;right:178px;bottom:104px;font-size:9px}
+
+/* === 2-YANGILANISH: radar, kuch, e'lon, yakuniy oyna === */
+#radar{
+ position:absolute;left:50%;margin-left:-85px;bottom:6px;width:170px;height:100px;
+ z-index:3;pointer-events:none;opacity:.92;border-radius:6px;
+}
+#stamBar{
+ position:absolute;left:22px;bottom:164px;width:130px;height:6px;
+ background:#0008;border:1px solid #b88b32;border-radius:4px;overflow:hidden;
+}
+#stamFill{display:block;height:100%;width:100%;background:linear-gradient(90deg,#2a8f3a,#7be08a)}
+#banner{
+ position:absolute;left:0;right:0;top:30%;text-align:center;z-index:4;
+ pointer-events:none;opacity:0;transition:opacity .2s;
+ font-weight:900;font-size:44px;color:#edc45c;letter-spacing:2px;
+ text-shadow:0 0 18px #000,0 0 6px #b88b32;
+}
+#banner.show{opacity:1}
+#banner small{display:block;font-size:16px;color:#fff;margin-top:6px;letter-spacing:1px}
+#endPanel{
+ position:absolute;inset:0;z-index:6;display:none;
+ flex-direction:column;align-items:center;justify-content:center;
+ gap:12px;background:#000c;text-align:center;padding:20px;
+}
+#endPanel.show{display:flex}
+#endPanel h2{font-size:34px;margin:0}
+#endPanel p{margin:0;font-size:18px}
+#endPanel button{min-width:220px}
+#plName{position:absolute;left:10px;top:118px;z-index:3;font-size:11px;font-weight:bold;color:#edc45c;text-shadow:0 0 4px #000;pointer-events:none}
+#packOverlay{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#000e;padding:12px}
+#packOverlay.show{display:flex}
+#packCards{display:flex;gap:10px}
+.pcard{width:30vw;max-width:130px;min-height:170px;border:3px solid var(--c);border-radius:12px;background:linear-gradient(160deg,#222,#000);box-shadow:0 0 18px var(--c);padding:8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;opacity:0;animation:flip .6s forwards}
+@keyframes flip{from{transform:rotateY(90deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
+.pcard b{font-size:30px;color:var(--c)}
+.pcard span{font-size:12px;color:#aaa}
+.pcard em{font-style:normal;font-weight:bold;font-size:13px}
+.pcard small{font-size:11px;color:#ddd}
+
+/* === 8-YANGILANISH: FC Mobile ko'rinishi === */
+#hud{padding:6px 10px;align-items:flex-start}
+.sbWrap{display:flex;align-items:center;background:#ececec;border-radius:6px;overflow:hidden;color:#111;font-weight:800;box-shadow:0 2px 8px #0008}
+.crest{width:26px;height:26px;border-radius:50%;margin:0 5px;border:2px solid #fff;box-shadow:0 0 0 1px #0004}
+.sbWrap .scoreboard{background:none;border:0;border-radius:0;padding:4px 4px;gap:8px;color:#111;font-size:13px}
+.sbWrap .scoreboard b{color:#111;font-size:15px}
+.sbWrap .timer{background:#19e24a;color:#000;font-size:14px;font-weight:900;padding:9px 10px;min-width:0;text-align:center;margin-left:4px}
+.hudR{display:flex;align-items:center;gap:6px}
+.fmchip{background:#000a;border:1px solid #444;border-radius:8px;padding:10px 12px;font-size:12px;font-weight:bold;color:#fff}
+.hud-btn{background:#000a;border:1px solid #555;border-radius:8px;color:#fff;width:40px;height:36px;font-size:17px}
+#joyBase{background:radial-gradient(circle,#2228,#0008);border:2px solid #fff3;width:132px;height:132px;left:26px;bottom:26px}
+#joyKnob{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#fff,#b9b9b9);color:#555;font-weight:900;font-size:14px;box-shadow:0 2px 10px #000a;width:58px;height:58px;left:37px;top:37px}
+.act{background:radial-gradient(circle at 50% 35%,#2b2b2b,#0c0c0c);border:3px solid var(--ac);color:#fff;font-weight:800;font-size:11px;box-shadow:0 0 0 2px #0008,0 0 12px var(--ac)}
+.act::before{content:'▲';position:absolute;left:50%;top:-15px;transform:translateX(-50%);font-size:9px;color:var(--ac)}
+.act::after{content:'▼';position:absolute;left:50%;bottom:-15px;transform:translateX(-50%);font-size:9px;color:var(--ac)}
+.act.down{background:var(--ac);color:#000;transform:scale(.94)}
+.a-zarba{--ac:#f0a020;width:68px;height:68px;right:16px;bottom:104px;font-size:12px}
+.a-uzatma{--ac:#f2d33a;width:62px;height:62px;right:96px;bottom:84px}
+.a-pas{--ac:#2a8de0;width:62px;height:62px;right:110px;bottom:12px}
+.a-yugurish{--ac:#22c55e;width:84px;height:84px;right:18px;bottom:12px;font-size:12px}
+.a-fint{--ac:#c7cbd1;width:44px;height:44px;right:182px;bottom:62px;font-size:9px}
+#powerBar{right:16px;bottom:184px;width:68px}
+#plName{display:none}
+#plTri{position:absolute;left:0;top:0;z-index:3;color:#2fe6c0;font-size:18px;pointer-events:none;text-shadow:0 0 4px #000}
+#plTag{position:absolute;left:0;top:0;z-index:3;width:60px;text-align:center;font-size:11px;font-weight:bold;color:#fff;text-shadow:0 0 3px #000;pointer-events:none}
+.stamTrack{height:4px;background:#000a;border-radius:2px;margin-top:2px;overflow:hidden}
+#goalCard,#goalBar{position:absolute;z-index:5;display:none;pointer-events:none}
+#goalCard{left:7%;top:20%;width:92px;padding:8px 6px;border:3px solid var(--c,#edc45c);border-radius:10px;background:linear-gradient(160deg,#134a42,#061c19);text-align:center;box-shadow:0 0 18px var(--c,#edc45c)}
+#goalCard b{display:block;font-size:30px;color:var(--c,#edc45c)}
+#goalCard span{display:block;font-size:12px;color:#fff}
+#goalCard em{display:block;font-style:normal;font-weight:900;font-size:13px;margin-top:4px;color:#fff}
+#goalBar{left:5%;top:calc(20% + 150px);background:linear-gradient(90deg,#19e24a,#12a83a);color:#fff;font-weight:900;padding:8px 14px;border-radius:2px;min-width:170px;font-size:14px}
+#goalCard.show,#goalBar.show{display:block}
+#goalBar span{float:right;margin-left:24px}
+
+/* === 9-YANGILANISH: gorizontal rejim va xavfsiz hudud === */
+#hud{padding-top:max(6px,env(safe-area-inset-top));padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+#joyBase{left:max(26px,calc(env(safe-area-inset-left) + 16px));bottom:max(26px,calc(env(safe-area-inset-bottom) + 16px))}
+#actionBtns{right:env(safe-area-inset-right)}
+#rotateHint{position:absolute;left:50%;top:70px;transform:translateX(-50%);z-index:7;display:none;background:#000d;border:1px solid #b88b32;border-radius:20px;padding:8px 16px;color:#edc45c;font-weight:800;font-size:13px;white-space:nowrap;pointer-events:none}
+@media (orientation:portrait){#playing.active #rotateHint{display:block}}
+#skipIntro{position:absolute;right:12px;top:64px;z-index:8;display:none;padding:8px 14px;font-size:12px;background:#000a;border:1px solid #b88b32;border-radius:8px}
+#skipIntro.show{display:block}
+/* === 11-YANGILANISH: bosh menyu va ekranlar === */
+body{background:radial-gradient(ellipse at 50% -10%,#2a2010 0%,#080909 55%) fixed #080909}
+.screen{padding-top:max(12px,env(safe-area-inset-top));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+.screen h2{margin:6px 0 4px;padding-bottom:8px;border-bottom:1px solid #70551e;letter-spacing:1px;font-size:20px}
+.panel button{min-height:50px;font-size:14px}
+.panel .back{background:#1b1b1b;border-color:#555;color:#ccc;min-height:44px}
+#home{background:none;padding-bottom:86px}
+.topbar2{display:flex;align-items:center;gap:10px;background:linear-gradient(145deg,#1d1810,#0d0d0d);border:1px solid #70551e;border-radius:14px;padding:10px 12px}
+.crestBig{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;background:radial-gradient(circle at 35% 30%,#edc45c,#8a6418);border:2px solid #fff3}
+.clubInfo{flex:1;min-width:0}
+.clubInfo b{display:block;font-size:13px;color:#f2ce72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clubInfo small{font-size:10px;color:#aaa}
+.xpTrack{height:6px;background:#000;border:1px solid #444;border-radius:4px;margin:4px 0 2px;overflow:hidden}
+.xpTrack i{display:block;height:100%;background:linear-gradient(90deg,#a77b20,#edc45c)}
+.cur{display:flex;flex-direction:column;gap:2px;font-size:12px;font-weight:bold;text-align:right}
+.homeGrid{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.heroCard{position:relative;border:1px solid #92702b;border-radius:16px;padding:12px 12px 16px;text-align:center;background:radial-gradient(ellipse at 50% 30%,#7b5d26 0%,transparent 55%),linear-gradient(145deg,#262014,#090909 75%);overflow:hidden}
+.heroCard .hero-image{height:min(32vh,240px);width:100%;object-fit:contain}
+.heroCard h1{margin:4px 0 0;font-size:24px;color:#f2ce72;letter-spacing:2px}
+.heroCard .tag{display:block;font-size:11px;color:#bbb;margin-bottom:12px}
+.playBtn{width:100%;min-height:56px;font-size:20px;letter-spacing:3px;background:linear-gradient(135deg,#edc45c,#a77b20);color:#111;border:0;box-shadow:0 0 18px #edc45c55}
+.tileCol{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.tile2{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:92px;padding:12px;text-align:left;background:linear-gradient(145deg,#2a2010,#0f0f0f);border:1px solid #9a762d;border-radius:13px}
+.tile2 i{font-style:normal;font-size:26px}
+.tile2 b{color:#f2ce72;font-size:15px}
+.tile2 small{color:#bbb;font-size:11px;font-weight:normal}
+.bottomNav{position:fixed;left:0;right:0;bottom:0;z-index:4;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:linear-gradient(#0000,#000 40%)}
+.bottomNav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;font-size:10px;background:#161616;border:1px solid #444;border-radius:10px}
+.bottomNav button i{font-style:normal;font-size:18px}
+.bottomNav button.on{background:linear-gradient(135deg,#30230b,#a77b20);border-color:#edc45c}
+@media (orientation:landscape){
+ .homeGrid{display:grid;grid-template-columns:1.2fr 1fr;align-items:stretch}
+ .heroCard .hero-image{height:min(38vh,200px)}
+}
+.modeBtn{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:16px}
+.modeBtn strong{font-size:17px;color:#f2ce72}
+.modeBtn small{font-size:12px;font-weight:normal;color:#ccc}
+#teams .panel{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#teams .back{grid-column:1/-1}
+.team{min-height:84px;font-size:14px;border-top:5px solid var(--tc,#b88b32);background:linear-gradient(145deg,#1f1f1f,#0b0b0b)}
+#chosenTeam{font-size:20px;font-weight:bold;color:#f2ce72;margin:0;text-align:center}
+
