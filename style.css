@@ -452,3 +452,73 @@ body{background:radial-gradient(ellipse at 50% -10%,#2a2010 0%,#080909 55%) fixe
   padding-bottom: 90px;
 }
 
+/* ===== FOOTBALL PLAYER CARDS ===== */
+
+.player-card-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  margin:14px 0;
+}
+
+.player-card{
+  position:relative;
+  min-width:0;
+  padding:10px 5px;
+  text-align:center;
+  border:2px solid #c69b3c;
+  border-radius:12px;
+  background:linear-gradient(160deg,#273d55,#101b2b 65%,#8a6425);
+  color:white;
+  box-shadow:0 4px 12px #0008;
+}
+
+.card-rating{
+  font-size:25px;
+  font-weight:900;
+  color:#ffd76b;
+}
+
+.card-position{
+  font-size:11px;
+  color:#ddd;
+}
+
+.card-icon{
+  font-size:35px;
+  margin:8px 0;
+}
+
+.card-name{
+  font-size:12px;
+  font-weight:bold;
+  overflow-wrap:anywhere;
+}
+
+.card-club{
+  font-size:10px;
+  color:#ddd;
+  margin:4px 0;
+}
+
+.card-rarity{
+  color:#ffd76b;
+  font-size:18px;
+}
+
+.card-stats{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  font-size:10px;
+  font-weight:bold;
+  margin-top:8px;
+}
+
+.squad-header,
+.squad-rating{
+  text-align:center;
+  color:#ffd76b;
+  padding:10px;
+}
+
