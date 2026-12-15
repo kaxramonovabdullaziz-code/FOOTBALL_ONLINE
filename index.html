@@ -176,6 +176,16 @@ h2{color:#edc45c}
 #endPanel h2{font-size:34px;margin:0}
 #endPanel p{margin:0;font-size:18px}
 #endPanel button{min-width:220px}
+#plName{position:absolute;left:10px;top:118px;z-index:3;font-size:11px;font-weight:bold;color:#edc45c;text-shadow:0 0 4px #000;pointer-events:none}
+#packOverlay{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#000e;padding:12px}
+#packOverlay.show{display:flex}
+#packCards{display:flex;gap:10px}
+.pcard{width:30vw;max-width:130px;min-height:170px;border:3px solid var(--c);border-radius:12px;background:linear-gradient(160deg,#222,#000);box-shadow:0 0 18px var(--c);padding:8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;opacity:0;animation:flip .6s forwards}
+@keyframes flip{from{transform:rotateY(90deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
+.pcard b{font-size:30px;color:var(--c)}
+.pcard span{font-size:12px;color:#aaa}
+.pcard em{font-style:normal;font-weight:bold;font-size:13px}
+.pcard small{font-size:11px;color:#ddd}
 </style>
 </head>
 <body>
@@ -258,6 +268,7 @@ h2{color:#edc45c}
     <button id="fm0" onclick="setFormation('4-4-2')">4-4-2</button>
     <button id="fm1" onclick="setFormation('4-3-3')">4-3-3</button>
     <button id="fm2" onclick="setFormation('3-5-2')">3-5-2</button>
+    <button onclick="renderSquad();show('squad')">📋 TARKIB</button>
     <button id="goBtn" onclick="goStart()">🤖 AI JAMOA</button>
     <button class="back" onclick="show('teams')">ORTGA</button>
   </div>
@@ -287,6 +298,7 @@ h2{color:#edc45c}
     </div>
     <canvas id="radar" width="86" height="56"></canvas>
     <div id="banner"></div>
+    <div id="plName"></div>
     <div id="controls">
       <div id="stamBar"><i id="stamFill"></i></div>
       <div id="joyBase"><div id="joyKnob"></div></div>
@@ -325,6 +337,7 @@ h2{color:#edc45c}
     <p>FOOTBALL ONLINE KLUBI</p>
     <p>Klub darajasi: 1</p>
     <p>Stadion: SANTIAGO BERNABÉU</p>
+    <button onclick="renderSquad();show('squad')">📋 TARKIB</button>
     <button class="back" onclick="show('home')">ORTGA</button>
   </div>
 </section>
@@ -332,11 +345,23 @@ h2{color:#edc45c}
 <section id="packs" class="screen">
   <h2>PACKLAR</h2>
   <div class="panel">
-    <p>BRONZE PACK</p>
-    <p>SILVER PACK</p>
-    <p>GOLD PACK</p>
-    <p>LEGENDARY PACK</p>
+    <p id="packCoins"></p>
+    <button onclick="openPack(0)">BRONZE PACK — 500 🪙</button>
+    <button onclick="openPack(1)">SILVER PACK — 1 500 🪙</button>
+    <button onclick="openPack(2)">GOLD PACK — 4 000 🪙</button>
+    <button onclick="openPack(3)">LEGENDARY PACK — 10 000 🪙</button>
+    <p id="packMsg" style="color:#edc45c;min-height:20px;margin:0"></p>
+    <button onclick="renderSquad();show('squad')">📋 TARKIB VA KARTALAR</button>
     <button class="back" onclick="show('home')">ORTGA</button>
+  </div>
+</section>
+
+<section id="squad" class="screen">
+  <h2>TARKIB</h2>
+  <div class="panel">
+    <pre id="squadInfo" style="white-space:pre-wrap;font-family:monospace;font-size:12px;margin:0;line-height:1.5"></pre>
+    <button onclick="show('packs')">🎁 PACK OCHISH</button>
+    <button class="back" onclick="show(prevScreen)">ORTGA</button>
   </div>
 </section>
 
@@ -351,6 +376,11 @@ h2{color:#edc45c}
   </div>
 </section>
 
+<div id="packOverlay">
+  <div id="packCards"></div>
+  <p id="packInfo" style="color:#edc45c;font-weight:bold;margin:0;text-align:center"></p>
+  <button onclick="closePack()">DAVOM ETISH</button>
+</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 let selectedTeam = "REAL MADRID";
@@ -362,7 +392,7 @@ let awayScore = 0;
 let matchTime = 0;
 let half = 1;
 // === 4-YANGILANISH: aut, burchak, shtraf, penalti, hakam ===
-let formation='4-4-2', mode='quick', oppName='AI JAMOA', held=null, homeAll=[], awayAll=[], T=null, offFree=0;
+let prevScreen='home', formation='4-4-2', mode='quick', oppName='AI JAMOA', held=null, homeAll=[], awayAll=[], T=null, offFree=0;
 let lastTeam='home', foulCD=0, spKind='', spTeam='', spTaker=null, referee=null;
 
 // === 2-YANGILANISH: yangi o'zgaruvchilar ===
@@ -393,6 +423,8 @@ Object.keys(ROLE_CNT).forEach(f=>{
 });
 
 function show(id){
+  const cur0=document.querySelector('.screen.active');
+  if(cur0&&cur0.id!==id)prevScreen=cur0.id;
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
 }
@@ -448,6 +480,8 @@ function saveSettings(){
 function toggleSound(){soundOn=!soundOn;saveSettings();refreshSettingsUI();}
 function cycleDiff(){difficulty=(difficulty+1)%3;saveSettings();refreshSettingsUI();}
 function updateCoins(){
+  const pc=document.getElementById('packCoins');
+  if(pc)pc.textContent='Tangalar: '+coins+' 🪙';
   const el=document.querySelector('.coins');
   if(el)el.textContent='🪙 '+String(coins).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
 }
@@ -457,6 +491,8 @@ function loadSettings(){
     if(s){soundOn=s.soundOn!==false;difficulty=[0,1,2].indexOf(s.difficulty)>=0?s.difficulty:1;}
     const c=parseInt(localStorage.getItem('fo_coins'));
     if(!isNaN(c))coins=c;
+    const oc=JSON.parse(localStorage.getItem('fo_cards')||'null');
+    if(oc&&oc.length)owned=oc.filter(i=>POOL[i]);
   }catch(e){}
   refreshSettingsUI();
   updateCoins();
@@ -823,6 +859,8 @@ function createStadium(){
     awayPlayers.push(g);
   });
 
+  const lu=buildLineup(formation);
+  homePlayers.forEach((g,i)=>{g.userData.card=lu[i];g.userData.st=statsOf(lu[i]);});
   homeAll=homePlayers.slice();awayAll=awayPlayers.slice();
   controlled=homePlayers[9];
   mark=new THREE.Mesh(
@@ -1082,7 +1120,7 @@ function updateGame(dt){
 
   if(moving){
     const dx=-joy.y/m, dz=joy.x/m;
-    const speed=(sprint?15:9)*Math.min(1,m);
+    const speed=(sprint?15:9)*Math.min(1,m)*sMul('pace');
     controlled.position.x=Math.max(-32,Math.min(32,controlled.position.x+dx*speed*dt));
     controlled.position.z=Math.max(-50,Math.min(50,controlled.position.z+dz*speed*dt));
 
@@ -1132,6 +1170,7 @@ function switchTo(g){
   if(!g||g===controlled)return;
   controlled=g;
   g.add(mark);
+  updatePlName();
 }
 
 function bestMate(dx0,dz0,maxAng){
@@ -1176,7 +1215,7 @@ function handleActions(dt,moving){
   if(P.zarba && !A.zarba){
     if(can){
       const pw=charge/.8;
-      kickBall(dir.x,dir.z,21+pw*23,1.5+pw*6);
+      kickBall(dir.x,dir.z,(21+pw*23)*sMul('shoot'),1.5+pw*6);
     }
     charge=0;
   }
@@ -1188,7 +1227,7 @@ function handleActions(dt,moving){
       const dx=mate.position.x-controlled.position.x;
       const dz=mate.position.z-controlled.position.z;
       const d=Math.hypot(dx,dz);
-      kickBall(dx,dz,Math.min(34,Math.max(11,d*FRICTION*1.3)),0);
+      {const jj=jit(dx,dz);kickBall(jj[0],jj[1],Math.min(34,Math.max(11,d*FRICTION*1.3)),0);}
       switchTo(mate);
       noSwitchT=1.3;
     }else{
@@ -1205,7 +1244,7 @@ function handleActions(dt,moving){
       const dx=tx-controlled.position.x;
       const dz=tz-controlled.position.z;
       const d=Math.hypot(dx,dz);
-      kickBall(dx,dz,Math.min(36,Math.max(12,d*FRICTION*1.3)),0);
+      {const jj=jit(dx,dz);kickBall(jj[0],jj[1],Math.min(36,Math.max(12,d*FRICTION*1.3)),0);}
       switchTo(mate);
       noSwitchT=1.3;
     }else{
@@ -1337,7 +1376,7 @@ function keeper(gk,dt){
     u.lock=.7;lastTeam=u.team;
     const outZ=isHome?1:-1;
     if(sp>=14){
-      const chance=isHome?.6:[.45,.6,.75][difficulty];
+      const chance=isHome?(u.st?(.4+u.st.def/100*.4):.6):[.45,.6,.75][difficulty];
       if(Math.random()<chance){
         bv.z=outZ*(7+Math.random()*8);
         bv.x=(Math.random()*2-1)*9;
@@ -1445,7 +1484,7 @@ function updateTeams(dt){
   const nA=nearestTo(awayPlayers,bx,bz,null);
   if(nA.p && nA.d<2.2 && ballDist()<2.2 && kickLock===0 && aiTackleCD<=0 && ball.position.y<1.6){
     aiTackleCD=1.2;
-    if(Math.random()<[.3,.45,.6][difficulty]){
+    if(Math.random()<[.3,.45,.6][difficulty]*tackM()){
       kickLock=.5;
       aiLock=0;
       bv.x=(nA.p.position.x-ball.position.x)*6;
@@ -1769,6 +1808,140 @@ function tourContinue(){
   renderTour();
 }
 
+// ---------- 5-YANGILANISH: KARTALAR VA PACKLAR ----------
+const POOL=[
+ ['Akbar T.','GK',62],['Bobur K.','DEF',61],['Jasur M.','DEF',62],['Aziz N.','DEF',60],['Otabek S.','DEF',61],
+ ['Dilshod A.','MID',63],['Rustam Q.','MID',62],['Sherzod B.','MID',63],['Anvar Y.','MID',61],['Hamza J.','FWD',64],['Umid Z.','FWD',63],
+ ['Farhod L.','GK',58],['Sanjar E.','DEF',64],['Nodir V.','DEF',66],['Ravshan D.','DEF',65],['Bekzod H.','MID',66],['Lazizbek O.','MID',65],
+ ['Azizbek P.','MID',67],['Mirzo G.','MID',64],['Jamshid F.','FWD',66],['Temur R.','FWD',67],['Doston U.','FWD',65],
+ ['Shomurodov','FWD',74],['Masharipov','MID',72],['Fayzullaev','MID',73],['Nico Williams','FWD',79],['Gakpo','FWD',78],['Havertz','FWD',78],
+ ['Gündoğan','MID',78],['Tchouaméni','MID',79],['Gavi','MID',78],['Zubimendi','MID',78],['Konaté','DEF',78],['Koundé','DEF',78],
+ ['Walker','DEF',79],['Stones','DEF',78],['Raya','GK',79],['Onana','GK',77],
+ ['Rodrygo','FWD',82],['Salah','FWD',87],['Kane','FWD',87],['Lewandowski','FWD',86],['Lautaro','FWD',86],['Saka','FWD',86],['Raphinha','FWD',85],
+ ['De Bruyne','MID',87],['Foden','MID',87],['Valverde','MID',86],['Musiala','MID',86],['Ødegaard','MID',86],['Kimmich','MID',85],['Modrić','MID',84],['Camavinga','MID',83],
+ ['Dias','DEF',87],['Rüdiger','DEF',85],['Hakimi','DEF',85],['Alexander-Arnold','DEF',85],['Carvajal','DEF',84],['Gvardiol','DEF',84],
+ ['Alisson','GK',87],['Ter Stegen','GK',86],
+ ['Mbappé','FWD',91],['Haaland','FWD',91],['Vinícius Jr','FWD',90],['Yamal','FWD',89],['Bellingham','MID',90],['Rodri','MID',89],['Pedri','MID',88],
+ ['Van Dijk','DEF',89],['Saliba','DEF',88],['Courtois','GK',89]
+];
+const RAR_NAMES=['BRONZE','SILVER','GOLD','LEGEND'];
+const RAR_COL=['#b07a3c','#c0c6d0','#edc45c','#b46bff'];
+const RAR_ICON=['🥉','🥈','🥇','💎'];
+const SELL=[50,150,500,2000];
+const PACKS=[
+ {p:500,w:[80,18,2,0]},{p:1500,w:[30,58,11,1]},{p:4000,w:[0,40,52,8]},{p:10000,w:[0,10,55,35]}
+];
+let owned=[0,1,2,3,4,5,6,7,8,9,10];
+
+function rarityOf(r){return r>=88?3:(r>=80?2:(r>=70?1:0));}
+
+function statsOf(c){
+  const r=c[2];
+  let h=0;
+  for(let i=0;i<c[0].length;i++)h=(h*31+c[0].charCodeAt(i))%9;
+  const v=h-4;
+  const t={FWD:[3,5,-8,-30],MID:[-3,-8,5,-10],DEF:[-5,-25,-5,6],GK:[-20,-35,-10,5]}[c[1]];
+  const cl=x=>Math.max(30,Math.min(99,x));
+  return {pace:cl(r+t[0]+v),shoot:cl(r+t[1]-v),pass:cl(r+t[2]+v),def:cl(r+t[3]-v)};
+}
+
+function buildLineup(f){
+  const roles=ROLES[f], P={gk:'GK',def:'DEF',mid:'MID',fwd:'FWD'}, used={}, res=[];
+  roles.forEach(rl=>{
+    let best=-1;
+    owned.forEach(id=>{
+      if(used[id]||POOL[id][1]!==P[rl])return;
+      if(best<0||POOL[id][2]>POOL[best][2])best=id;
+    });
+    if(best<0)owned.forEach(id=>{
+      if(used[id])return;
+      if(best<0||POOL[id][2]>POOL[best][2])best=id;
+    });
+    used[best]=1;
+    res.push(POOL[best]);
+  });
+  return res;
+}
+
+function sMul(k){
+  const s=controlled&&controlled.userData.st;
+  return s?(.85+s[k]/100*.3):1;
+}
+function tackM(){
+  const s=controlled&&controlled.userData.st;
+  return s?(1.25-s.def/100*.5):1;
+}
+function jit(dx,dz){
+  const s=controlled.userData.st;
+  const e=(s?(100-s.pass)/100:.4)*.22*(Math.random()*2-1);
+  const c=Math.cos(e), n=Math.sin(e);
+  return [dx*c-dz*n,dx*n+dz*c];
+}
+function updatePlName(){
+  const el=document.getElementById('plName');
+  if(!el)return;
+  const c=controlled&&controlled.userData.card;
+  el.textContent=c?c[0]+'  '+c[2]:'';
+}
+
+function saveCards(){
+  try{
+    localStorage.setItem('fo_cards',JSON.stringify(owned));
+    localStorage.setItem('fo_coins',String(coins));
+  }catch(e){}
+}
+
+function openPack(k){
+  const pk=PACKS[k], msg=document.getElementById('packMsg');
+  if(coins<pk.p){msg.textContent='TANGA YETARLI EMAS';return;}
+  msg.textContent='';
+  coins-=pk.p;
+  let refund=0;
+  const res=[];
+  for(let i=0;i<3;i++){
+    const r=Math.random()*100;
+    let tier=0,acc=0;
+    for(let t=0;t<4;t++){acc+=pk.w[t];if(r<acc){tier=t;break;}}
+    const cand=[];
+    POOL.forEach((c,id)=>{if(rarityOf(c[2])===tier)cand.push(id);});
+    const id=cand[(Math.random()*cand.length)|0];
+    const dup=owned.indexOf(id)>=0;
+    if(dup)refund+=SELL[tier];
+    else owned.push(id);
+    res.push({id:id,dup:dup,tier:tier});
+  }
+  coins+=refund;
+  saveCards();
+  updateCoins();
+  const box=document.getElementById('packCards');
+  box.innerHTML=res.map((x,i)=>{
+    const c=POOL[x.id];
+    return '<div class="pcard" style="--c:'+RAR_COL[x.tier]+';animation-delay:'+(i*.55)+'s"><b>'+c[2]+'</b><span>'+c[1]+' • '+RAR_NAMES[x.tier]+'</span><em>'+c[0]+'</em><small>'+(x.dup?'TAKROR +'+SELL[x.tier]+' 🪙':'YANGI! ✨')+'</small></div>';
+  }).join('');
+  document.getElementById('packInfo').textContent=refund?'Takror kartalar tangaga almashtirildi: +'+refund+' 🪙':'';
+  document.getElementById('packOverlay').classList.add('show');
+}
+function closePack(){
+  document.getElementById('packOverlay').classList.remove('show');
+}
+
+function renderSquad(){
+  const lu=buildLineup(formation), roles=ROLES[formation];
+  let sum=0,s='FORMATSIYA: '+formation+'\n\n';
+  const inXI={};
+  lu.forEach((c,i)=>{
+    sum+=c[2];
+    inXI[POOL.indexOf(c)]=1;
+    const st=statsOf(c);
+    s+=roles[i].toUpperCase().padEnd(4)+' '+c[0].slice(0,15).padEnd(15)+' '+c[2]+' '+RAR_ICON[rarityOf(c[2])]+'  TEZ'+st.pace+' ZAR'+st.shoot+' PAS'+st.pass+'\n';
+  });
+  s+='\nJAMOA REYTINGI: '+Math.round(sum/11)+'\nKARTALAR: '+owned.length+' / '+POOL.length+'\n\nZAXIRA:\n';
+  const bench=owned.filter(id=>!inXI[id]).sort((a,b)=>POOL[b][2]-POOL[a][2]);
+  s+=bench.length?bench.map(id=>POOL[id][1].padEnd(4)+' '+POOL[id][0].slice(0,15).padEnd(15)+' '+POOL[id][2]+' '+RAR_ICON[rarityOf(POOL[id][2])]).join('\n'):'(bo‘sh)';
+  s+='\n\nEng yaxshi 11 talik tarkib avtomatik tanlanadi.';
+  document.getElementById('squadInfo').textContent=s;
+}
+
 function stop3D(){
   if(animationId)cancelAnimationFrame(animationId);
   animationId=null;
@@ -1862,6 +2035,7 @@ function beginMatch(){
   lastTime=0;
   matchActive=true;
   show('playing');
+  updatePlName();
   setTimeout(fitStadium,100);
   updateTimerText();
   sfx('whistle');
@@ -1901,6 +2075,7 @@ function resetScores(){
 
 loadSettings();
 setFormation(formation);
+updateCoins();
 </script>
 </body>
 </html>
