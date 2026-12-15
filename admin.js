@@ -150,5 +150,67 @@ async function deletePlayer(id) {
   alert("Futbolchi o‘chirildi!");
   loadPlayers();
 }
+async function editPlayer(id) {
+  const p = players.find(player => player.id === id);
+  if (!p) return;
 
+  const content = document.getElementById("content");
+
+  content.innerHTML = `
+    <h2>Futbolchini tahrirlash</h2>
+    <input id="editName" value="${escapeHTML(p.name)}" placeholder="Ismi">
+    <input id="editClub" value="${escapeHTML(p.club)}" placeholder="Klubi">
+    <input id="editCountry" value="${escapeHTML(p.country)}" placeholder="Davlati">
+    <input id="editImage" value="${escapeHTML(p.image)}" placeholder="Rasm URL">
+
+    <label>OVR</label>
+    <input id="editRating" type="number" value="${p.rating}">
+
+    <label>Tezlik</label>
+    <input id="editSpeed" type="number" value="${p.speed}">
+
+    <label>Zarba</label>
+    <input id="editShot" type="number" value="${p.shot}">
+
+    <label>Pas</label>
+    <input id="editPass" type="number" value="${p.pass}">
+
+    <label>Himoya</label>
+    <input id="editDefense" type="number" value="${p.defense}">
+
+    <label>Jismoniy kuch</label>
+    <input id="editPower" type="number" value="${p.power}">
+
+    <button onclick="savePlayer(${p.id})">O‘zgarishlarni saqlash</button>
+    <button onclick="loadPlayers()">Orqaga</button>
+  `;
+}
+
+async function savePlayer(id) {
+  const updated = {
+    name: document.getElementById("editName").value.trim(),
+    club: document.getElementById("editClub").value.trim(),
+    country: document.getElementById("editCountry").value.trim(),
+    image: document.getElementById("editImage").value.trim(),
+    rating: Number(document.getElementById("editRating").value),
+    speed: Number(document.getElementById("editSpeed").value),
+    shot: Number(document.getElementById("editShot").value),
+    pass: Number(document.getElementById("editPass").value),
+    defense: Number(document.getElementById("editDefense").value),
+    power: Number(document.getElementById("editPower").value)
+  };
+
+  const { error } = await supabaseClient
+    .from("players")
+    .update(updated)
+    .eq("id", id);
+
+  if (error) {
+    alert("Xatolik: " + error.message);
+    return;
+  }
+
+  alert("Futbolchi yangilandi!");
+  loadPlayers();
+}
 loadPlayers();
