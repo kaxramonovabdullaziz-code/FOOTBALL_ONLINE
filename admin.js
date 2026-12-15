@@ -107,7 +107,7 @@ function renderPlayers() {
 
   content.innerHTML = `
     <h2>Futbolchilar kartalari</h2>
-    <button onclick="showPage('add')">+ Yangi futbolchi</button>
+    <button onclick="editPlayer(${p.id})">Tahrirlash</button>
     <div id="playerList"></div>
   `;
 
