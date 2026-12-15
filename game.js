@@ -1447,22 +1447,77 @@ function closePack(){
   document.getElementById('packOverlay').classList.remove('show');
 }
 
+
 function renderSquad(){
-  const lu=buildLineup(formation), roles=ROLES[formation];
-  let sum=0,s='FORMATSIYA: '+formation+'\n\n';
+  const lu=buildLineup(formation);
+  const roles=ROLES[formation];
+  let sum=0;
   const inXI={};
+
+  let html=`
+    <div class="squad-header">
+      <h3>⭐ ASOSIY TARKIB</h3>
+      <p>FORMATSIYA: ${formation}</p>
+    </div>
+    <div class="player-card-grid">
+  `;
+
   lu.forEach((c,i)=>{
     sum+=c[2];
     inXI[POOL.indexOf(c)]=1;
     const st=statsOf(c);
-    s+=roles[i].toUpperCase().padEnd(4)+' '+c[0].slice(0,15).padEnd(15)+' '+c[2]+' '+RAR_ICON[rarityOf(c[2])]+'  TEZ'+st.pace+' ZAR'+st.shoot+' PAS'+st.pass+'\n';
+    const rating=c[2];
+    const rarity=RAR_ICON[rarityOf(rating)];
+
+    html+=`
+      <div class="player-card">
+        <div class="card-rating">${rating}</div>
+        <div class="card-position">${roles[i]}</div>
+        <div class="card-icon">⚽</div>
+        <div class="card-name">${c[0]}</div>
+        <div class="card-club">${c[1]}</div>
+        <div class="card-rarity">${rarity}</div>
+        <div class="card-stats">
+          <span>TEZ ${st.pace}</span>
+          <span>ZAR ${st.shoot}</span>
+          <span>PAS ${st.pass}</span>
+        </div>
+      </div>
+    `;
   });
-  s+='\nJAMOA REYTINGI: '+Math.round(sum/11)+'\nKARTALAR: '+owned.length+' / '+POOL.length+'\n\nZAXIRA:\n';
-  const bench=owned.filter(id=>!inXI[id]).sort((a,b)=>POOL[b][2]-POOL[a][2]);
-  s+=bench.length?bench.map(id=>POOL[id][1].padEnd(4)+' '+POOL[id][0].slice(0,15).padEnd(15)+' '+POOL[id][2]+' '+RAR_ICON[rarityOf(POOL[id][2])]).join('\n'):'(bo‘sh)';
-  s+='\n\nEng yaxshi 11 talik tarkib avtomatik tanlanadi.';
-  document.getElementById('squadInfo').textContent=s;
+
+  const bench=owned
+    .filter(id=>!inXI[id])
+    .sort((a,b)=>POOL[b][2]-POOL[a][2]);
+
+  html+=`</div>
+    <div class="squad-rating">
+      JAMOA REYTINGI: ${Math.round(sum/11)}
+    </div>
+    <h3>🪑 ZAXIRA</h3>
+    <div class="player-card-grid">
+  `;
+
+  bench.forEach(id=>{
+    const c=POOL[id];
+    html+=`
+      <div class="player-card">
+        <div class="card-rating">${c[2]}</div>
+        <div class="card-icon">⚽</div>
+        <div class="card-name">${c[0]}</div>
+        <div class="card-club">${c[1]}</div>
+        <div class="card-rarity">${RAR_ICON[rarityOf(c[2])]}</div>
+      </div>
+    `;
+  });
+
+  html+=`</div>
+    <p>KARTALAR: ${owned.length} / ${POOL.length}</p>
+  `;
+
+  document.getElementById('squadInfo').innerHTML=html;
 }
+
 
 // ---------- 8-YANGILANISH: FC Mobile HUD ----------
 function abbr(n){
