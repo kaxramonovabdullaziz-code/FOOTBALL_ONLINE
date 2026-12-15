@@ -110,6 +110,9 @@ function renderPlayers() {
 
   content.innerHTML = `
     <h2>Futbolchilar kartalari</h2>
+    <button onclick="importDefaultPlayers()">
+  ⚽ 72 TA FUTBOLCHINI BAZAGA QO‘SHISH
+</button>
     <div id="playerList"></div>
   `;
 
