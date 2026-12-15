@@ -522,3 +522,42 @@ body{background:radial-gradient(ellipse at 50% -10%,#2a2010 0%,#080909 55%) fixe
   padding:10px;
 }
 
+/* KICHIK FUTBOLCHI KARTALARI */
+
+.player-card-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:7px;
+}
+
+.player-card{
+  padding:6px 3px;
+  border-radius:9px;
+}
+
+.card-rating{
+  font-size:19px;
+}
+
+.card-icon{
+  font-size:25px;
+  margin:3px 0;
+}
+
+.card-name{
+  font-size:10px;
+}
+
+.card-club{
+  font-size:9px;
+}
+
+.card-rarity{
+  font-size:14px;
+}
+
+.card-stats{
+  font-size:9px;
+  gap:2px;
+  margin-top:5px;
+}
+
