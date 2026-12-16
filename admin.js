@@ -61,36 +61,7 @@ function showPage(page) {
   }
 }
 
-  if (page === "add") {
-    content.innerHTML = `
-      <h2>Yangi futbolchi qo‘shish</h2>
-      <input id="playerName" placeholder="Futbolchi ismi">
-      <input id="playerClub" placeholder="Klubi">
-      <input id="playerCountry" placeholder="Davlati">
-      <input id="playerImage" placeholder="Rasm URL">
-
-      <label>OVR</label>
-      <input id="playerRating" type="number" value="75">
-
-      <label>Tezlik</label>
-      <input id="playerSpeed" type="number" value="75">
-
-      <label>Zarba</label>
-      <input id="playerShot" type="number" value="75">
-
-      <label>Pas</label>
-      <input id="playerPass" type="number" value="75">
-
-      <label>Himoya</label>
-      <input id="playerDefense" type="number" value="75">
-
-      <label>Kuch</label>
-      <input id="playerPower" type="number" value="75">
-
-      <button onclick="addPlayer()">Saqlash</button>
-    `;
-  }
-}
+  
 
 let giftTarget = null;
 
