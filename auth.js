@@ -101,9 +101,10 @@ box.replaceChildren(
   title, name, club, level,
   clubInput, saveClub, email, logout
 );
-}
+
 if (typeof loadCloudCards === "function") {
   await loadCloudCards();
+}
 }
 // SESSIYANI TEKSHIRISH
 async function checkLogin() {
