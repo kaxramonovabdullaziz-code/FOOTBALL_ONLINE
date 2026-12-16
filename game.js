@@ -1407,10 +1407,14 @@ function updatePlName(){
 }
 
 function saveCards(){
-  try{
-    localStorage.setItem('fo_cards',JSON.stringify(owned));
-    localStorage.setItem('fo_coins',String(coins));
-  }catch(e){}
+  try {
+    localStorage.setItem("fo_cards", JSON.stringify(owned));
+    localStorage.setItem("fo_coins", String(coins));
+  } catch(e) {}
+
+  if (typeof syncCardsToCloud === "function") {
+    syncCardsToCloud();
+  }
 }
 
 function openPack(k){
