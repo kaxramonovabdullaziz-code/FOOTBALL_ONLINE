@@ -9,6 +9,14 @@
 </head>
 <body>
 <section id="home" class="screen active">
+ <div id="authBox" class="panel">
+  <h3>⚽ FUTBOL ONLINE</h3>
+  <p>O‘yinga kirish uchun Google hisobingizdan foydalaning.</p>
+  <button onclick="signInWithGoogle()">
+    🌐 GOOGLE ORQALI KIRISH
+  </button>
+  <p id="authStatus"></p>
+ </div>
 
  <div class="topbar2">
   <div class="crestBig">⚽</div>
@@ -219,5 +227,6 @@
 <script src="game.js"></script>
 <script src="squad.js?v=3"></script>
 <script src="online.js"></script>
+<script src="auth.js"></script>
 </body>
 </html>
