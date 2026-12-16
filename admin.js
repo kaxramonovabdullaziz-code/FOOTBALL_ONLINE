@@ -1,4 +1,4 @@
-
+console.log("ADMIN JS ISHLADI");
 let players = [];
 
 function escapeHTML(value) {
