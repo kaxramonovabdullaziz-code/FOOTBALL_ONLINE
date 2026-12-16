@@ -117,3 +117,33 @@ async function signOutUser() {
 }
 
 checkLogin();
+// KLUB NOMINI O'ZGARTIRISH
+async function changeClubName() {
+  const input = document.getElementById("clubInput");
+  const newName = input.value.trim();
+
+  if (!newName) {
+    alert("Klub nomini kiriting!");
+    return;
+  }
+
+  const { data } = await supabaseClient.auth.getUser();
+
+  if (!data.user) {
+    alert("Avval Google orqali kiring!");
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("profiles")
+    .update({ club_name: newName })
+    .eq("id", data.user.id);
+
+  if (error) {
+    alert("Xatolik: " + error.message);
+    return;
+  }
+
+  alert("Klub nomi saqlandi!");
+  await checkLogin();
+}
