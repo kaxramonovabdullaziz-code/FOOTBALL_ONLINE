@@ -31,12 +31,35 @@ async function loadPlayers() {
 }
 
 // SAHIFALAR
+
 function showPage(page) {
   const content = document.getElementById("content");
 
   if (page === "players" || page === "cards") {
     loadPlayers();
   }
+
+  if (page === "add") {
+    content.innerHTML = `
+      <h2>Yangi futbolchi qo‘shish</h2>
+      <input id="playerName" placeholder="Futbolchi ismi">
+      <input id="playerClub" placeholder="Klubi">
+      <input id="playerCountry" placeholder="Davlati">
+      <input id="playerImage" placeholder="Rasm URL">
+      <label>OVR</label><input id="playerRating" type="number" value="75">
+      <label>Tezlik</label><input id="playerSpeed" type="number" value="75">
+      <label>Zarba</label><input id="playerShot" type="number" value="75">
+      <label>Pas</label><input id="playerPass" type="number" value="75">
+      <label>Himoya</label><input id="playerDefense" type="number" value="75">
+      <label>Kuch</label><input id="playerPower" type="number" value="75">
+      <button onclick="addPlayer()">Saqlash</button>
+    `;
+  }
+
+  if (page === "gifts") {
+    showGiftPage();
+  }
+}
 
   if (page === "add") {
     content.innerHTML = `
@@ -67,6 +90,160 @@ function showPage(page) {
       <button onclick="addPlayer()">Saqlash</button>
     `;
   }
+}
+
+let giftTarget = null;
+
+async function showGiftPage() {
+  const content = document.getElementById("content");
+
+  const { data: authData } = await supabaseClient.auth.getUser();
+  const user = authData?.user;
+
+  if (!user) {
+    content.innerHTML = "<h2>Avval Google orqali tizimga kiring.</h2>";
+    return;
+  }
+
+  const { data: profile, error } = await supabaseClient
+    .from("profiles")
+    .select("role")
+    .eq("id", user.id)
+    .single();
+
+  if (error || profile?.role !== "admin") {
+    content.innerHTML = "<h2>Admin huquqi talab qilinadi.</h2>";
+    return;
+  }
+
+  const { data: cards, error: cardsError } = await supabaseClient
+    .from("players")
+    .select("id,name,rating")
+    .order("name");
+
+  if (cardsError) {
+    content.innerHTML = "<h2>Kartalarni yuklashda xatolik: " +
+      escapeHTML(cardsError.message) + "</h2>";
+    return;
+  }
+
+  window.giftCards = cards || [];
+
+  content.innerHTML = `
+    <h2>🎁 O‘yinchiga sovg‘a yuborish</h2>
+
+    <input id="giftClub" placeholder="O‘yinchi klub nomi">
+    <button onclick="searchGiftPlayer()">🔎 Qidirish</button>
+
+    <div id="giftSearchResult"></div>
+
+    <hr>
+
+    <label>Tanga miqdori</label>
+    <input id="giftCoins" type="number" min="0" value="0">
+
+    <label>Futbolchi kartasi</label>
+    <select id="giftCard">
+      <option value="">Karta yubormaslik</option>
+      ${window.giftCards.map(p =>
+        `<option value="${p.id}">${escapeHTML(p.name)} — OVR ${p.rating}</option>`
+      ).join("")}
+    </select>
+
+    <button onclick="sendGift()">🎁 SOVG‘ANI YUBORISH</button>
+    <p id="giftStatus"></p>
+  `;
+}
+
+async function searchGiftPlayer() {
+  const club = document.getElementById("giftClub").value.trim();
+  const result = document.getElementById("giftSearchResult");
+
+  giftTarget = null;
+
+  if (!club) {
+    result.textContent = "Klub nomini kiriting.";
+    return;
+  }
+
+  result.textContent = "Qidirilmoqda...";
+
+  const { data, error } = await supabaseClient
+    .from("profiles")
+    .select("id,club_name")
+    .ilike("club_name", `%${club}%`)
+    .limit(10);
+
+  if (error) {
+    result.textContent = "Xatolik: " + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    result.textContent = "O‘yinchi topilmadi.";
+    return;
+  }
+
+  result.innerHTML = data.map((p, index) => `
+    <button onclick="selectGiftTarget(${index})">
+      ${escapeHTML(p.club_name)}
+    </button>
+  `).join("");
+
+  window.giftSearchResults = data;
+}
+
+function selectGiftTarget(index) {
+  giftTarget = window.giftSearchResults[index];
+
+  document.getElementById("giftSearchResult").textContent =
+    "Tanlandi: " + giftTarget.club_name;
+}
+
+async function sendGift() {
+  const status = document.getElementById("giftStatus");
+
+  if (!giftTarget) {
+    status.textContent = "Avval o‘yinchini qidiring va tanlang.";
+    return;
+  }
+
+  const coins = Number(document.getElementById("giftCoins").value);
+  const cardValue = document.getElementById("giftCard").value;
+  const playerId = cardValue ? Number(cardValue) : null;
+
+  if (!Number.isSafeInteger(coins) || coins < 0) {
+    status.textContent = "Tanga miqdori noto‘g‘ri.";
+    return;
+  }
+
+  if (coins === 0 && playerId === null) {
+    status.textContent = "Tanga yoki karta tanlang.";
+    return;
+  }
+
+  if (!confirm(giftTarget.club_name + " klubiga sovg‘a yuborilsinmi?")) {
+    return;
+  }
+
+  status.textContent = "Sovg‘a yuborilmoqda...";
+
+  const { data, error } = await supabaseClient.rpc("send_gift", {
+    p_club_name: giftTarget.club_name,
+    p_coins: coins,
+    p_player_id: playerId
+  });
+
+  if (error) {
+    status.textContent = "Xatolik: " + error.message;
+    return;
+  }
+
+  status.textContent =
+    "Sovg‘a yuborildi! Tanga: " + data.coins_sent +
+    " | Karta qo‘shildi: " + (data.card_added ? "Ha" : "Yo‘q");
+
+  giftTarget = null;
 }
 
 // YANGI FUTBOLCHI
