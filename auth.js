@@ -89,7 +89,18 @@ async function loadProfile(session) {
   logout.textContent = "CHIQISH";
   logout.onclick = signOutUser;
 
-  box.replaceChildren(title, name, club, level, email, logout);
+  const clubInput = document.createElement("input");
+clubInput.id = "clubInput";
+clubInput.placeholder = "Yangi klub nomi";
+
+const saveClub = document.createElement("button");
+saveClub.textContent = "KLUB NOMINI SAQLASH";
+saveClub.onclick = changeClubName;
+
+box.replaceChildren(
+  title, name, club, level,
+  clubInput, saveClub, email, logout
+);
 }
 
 // SESSIYANI TEKSHIRISH
