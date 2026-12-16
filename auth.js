@@ -16,20 +16,43 @@ async function signInWithGoogle() {
   }
 }
 
-// FOYDALANUVCHINI TEKSHIRISH
-async function checkLogin() {
-  const { data } = await supabaseClient.auth.getSession();
-
+// FOYDALANUVCHINI KO‘RSATISH
+function showUser(session) {
   const box = document.getElementById("authBox");
+  if (!box) return;
 
-  if (data.session) {
+  if (session) {
     box.innerHTML = `
-      <h3>✅ Xush kelibsiz!</h3>
-      <p>${data.session.user.email}</p>
-      <button onclick="signOutUser()">Chiqish</button>
+      <h3>✅ XUSH KELIBSIZ!</h3>
+      <p>${session.user.email}</p>
+      <button onclick="signOutUser()">CHIQISH</button>
+    `;
+  } else {
+    box.innerHTML = `
+      <h3>⚽ FOOTBALL ONLINE</h3>
+      <p>O‘yinga Google orqali kiring.</p>
+      <button onclick="signInWithGoogle()">🌐 GOOGLE ORQALI KIRISH</button>
+      <p id="authStatus"></p>
     `;
   }
 }
+
+// SESSIYANI TEKSHIRISH
+async function checkLogin() {
+  const { data, error } = await supabaseClient.auth.getSession();
+
+  if (error) {
+    console.error(error);
+    return;
+  }
+
+  showUser(data.session);
+}
+
+// KIRISH HOLATINI KUZATISH
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  showUser(session);
+});
 
 // HISOBDAN CHIQISH
 async function signOutUser() {
@@ -37,4 +60,4 @@ async function signOutUser() {
   location.reload();
 }
 
-window.addEventListener("load", checkLogin);
+checkLogin();
