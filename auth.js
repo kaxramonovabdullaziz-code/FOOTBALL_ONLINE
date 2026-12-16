@@ -138,23 +138,28 @@ async function changeClubName() {
     return;
   }
 
-  const { data } = await supabaseClient.auth.getUser();
+  const { data: userData, error: userError } =
+    await supabaseClient.auth.getUser();
 
-  if (!data.user) {
-    alert("Avval Google orqali kiring!");
+  if (userError || !userData.user) {
+    alert("Qaytadan Google orqali kiring!");
     return;
   }
 
-  const { error } = await supabaseClient
+  const { data, error } = await supabaseClient
     .from("profiles")
     .update({ club_name: newName })
-    .eq("id", data.user.id);
+    .eq("id", userData.user.id)
+    .select("club_name")
+    .single();
 
   if (error) {
     alert("Xatolik: " + error.message);
     return;
   }
 
-  alert("Klub nomi saqlandi!");
-  await checkLogin();
+  const clubText = document.querySelector("#authBox p");
+  if (clubText) clubText.textContent = "🏟 " + data.club_name;
+
+  alert("Klub nomi muvaffaqiyatli saqlandi!");
 }
