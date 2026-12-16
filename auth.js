@@ -1,8 +1,8 @@
+
 // GOOGLE ORQALI KIRISH
 async function signInWithGoogle() {
   const status = document.getElementById("authStatus");
-
-  status.textContent = "Google orqali kirish...";
+  if (status) status.textContent = "Google orqali kirish...";
 
   const { error } = await supabaseClient.auth.signInWithOAuth({
     provider: "google",
@@ -11,30 +11,85 @@ async function signInWithGoogle() {
     }
   });
 
-  if (error) {
+  if (error && status) {
     status.textContent = "Xatolik: " + error.message;
   }
 }
 
-// FOYDALANUVCHINI KO‘RSATISH
-function showUser(session) {
+// PROFILNI YUKLASH VA YARATISH
+async function loadProfile(session) {
   const box = document.getElementById("authBox");
   if (!box) return;
 
-  if (session) {
-    box.innerHTML = `
-      <h3>✅ XUSH KELIBSIZ!</h3>
-      <p>${session.user.email}</p>
-      <button onclick="signOutUser()">CHIQISH</button>
-    `;
-  } else {
+  if (!session) {
     box.innerHTML = `
       <h3>⚽ FOOTBALL ONLINE</h3>
       <p>O‘yinga Google orqali kiring.</p>
       <button onclick="signInWithGoogle()">🌐 GOOGLE ORQALI KIRISH</button>
       <p id="authStatus"></p>
     `;
+    return;
   }
+
+  box.textContent = "Profil yuklanmoqda...";
+
+  const user = session.user;
+  const username =
+    user.user_metadata?.full_name ||
+    user.user_metadata?.name ||
+    user.email?.split("@")[0] ||
+    "Player";
+
+  let { data: profile, error } = await supabaseClient
+    .from("profiles")
+    .select("*")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (error) {
+    box.textContent = "Profil xatosi: " + error.message;
+    return;
+  }
+
+  if (!profile) {
+    const result = await supabaseClient
+      .from("profiles")
+      .insert({
+        id: user.id,
+        username: username
+      })
+      .select()
+      .single();
+
+    profile = result.data;
+    error = result.error;
+  }
+
+  if (error) {
+    box.textContent = "Profil xatosi: " + error.message;
+    return;
+  }
+
+  const title = document.createElement("h3");
+  title.textContent = "✅ XUSH KELIBSIZ!";
+
+  const name = document.createElement("p");
+  name.textContent = "👤 " + (profile.username || username);
+
+  const club = document.createElement("p");
+  club.textContent = "🏟 " + (profile.club_name || "My Club");
+
+  const level = document.createElement("p");
+  level.textContent = "⭐ LEVEL " + (profile.level || 1);
+
+  const email = document.createElement("p");
+  email.textContent = user.email || "";
+
+  const logout = document.createElement("button");
+  logout.textContent = "CHIQISH";
+  logout.onclick = signOutUser;
+
+  box.replaceChildren(title, name, club, level, email, logout);
 }
 
 // SESSIYANI TEKSHIRISH
@@ -46,12 +101,13 @@ async function checkLogin() {
     return;
   }
 
-  showUser(data.session);
+  await loadProfile(data.session);
 }
 
 // KIRISH HOLATINI KUZATISH
 supabaseClient.auth.onAuthStateChange((event, session) => {
-  showUser(session);
+  if (event === "INITIAL_SESSION") return;
+  loadProfile(session);
 });
 
 // HISOBDAN CHIQISH
