@@ -102,7 +102,9 @@ box.replaceChildren(
   clubInput, saveClub, email, logout
 );
 }
-
+if (typeof loadCloudCards === "function") {
+  await loadCloudCards();
+}
 // SESSIYANI TEKSHIRISH
 async function checkLogin() {
   const { data, error } = await supabaseClient.auth.getSession();
