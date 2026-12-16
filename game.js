@@ -1858,3 +1858,85 @@ function emotePose(p,u,C){
 loadSettings();
 setFormation(formation);
 updateCoins();
+
+// SUPABASE BULUTLI KARTALAR
+async function loadCloudCards() {
+  const { data: userData } = await supabaseClient.auth.getUser();
+  if (!userData.user) return;
+
+  const { data: players, error: pError } = await supabaseClient
+    .from("players")
+    .select("id,name");
+
+  if (pError) {
+    console.error(pError);
+    return;
+  }
+
+  const { data: rows, error } = await supabaseClient
+    .from("player_inventory")
+    .select("player_id")
+    .eq("user_id", userData.user.id);
+
+  if (error) {
+    console.error(error);
+    return;
+  }
+
+  const nameToIndex = new Map(
+    POOL.map((player, index) => [player[0], index])
+  );
+
+  if (rows.length > 0) {
+    const cloudOwned = rows
+      .map(row => {
+        const player = players.find(p => p.id === row.player_id);
+        return player ? nameToIndex.get(player.name) : undefined;
+      })
+      .filter(Number.isInteger);
+
+    if (cloudOwned.length) {
+      owned = [...new Set(cloudOwned)];
+      saveCards();
+      if (typeof renderSquad === "function") renderSquad();
+    }
+  } else {
+    await syncCardsToCloud();
+  }
+}
+
+// KARTALARNI BAZAGA SAQLASH
+async function syncCardsToCloud() {
+  const { data: userData } = await supabaseClient.auth.getUser();
+  if (!userData.user) return;
+
+  const { data: players, error } = await supabaseClient
+    .from("players")
+    .select("id,name");
+
+  if (error) {
+    console.error(error);
+    return;
+  }
+
+  const records = owned
+    .map(index => {
+      const player = players.find(p => p.name === POOL[index]?.[0]);
+      return player
+        ? { user_id: userData.user.id, player_id: player.id }
+        : null;
+    })
+    .filter(Boolean);
+
+  if (!records.length) return;
+
+  const { error: saveError } = await supabaseClient
+    .from("player_inventory")
+    .upsert(records, {
+      onConflict: "user_id,player_id",
+      ignoreDuplicates: true
+    });
+
+  if (saveError) console.error(saveError);
+}
+
