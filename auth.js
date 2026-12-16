@@ -2,17 +2,26 @@
 // GOOGLE ORQALI KIRISH
 async function signInWithGoogle() {
   const status = document.getElementById("authStatus");
-  if (status) status.textContent = "Google orqali kirish...";
 
-  const { error } = await supabaseClient.auth.signInWithOAuth({
-    provider: "google",
-    options: {
-      redirectTo: "https://kaxramonovabdullaziz-code.github.io/FOOTBALL_ONLINE/"
+  try {
+    status.textContent = "Google orqali kirish...";
+
+    if (!window.supabase || !supabaseClient) {
+      throw new Error("Supabase yuklanmagan!");
     }
-  });
 
-  if (error && status) {
+    const { error } = await supabaseClient.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: "https://kaxramonovabdullaziz-code.github.io/FOOTBALL_ONLINE/"
+      }
+    });
+
+    if (error) throw error;
+
+  } catch (error) {
     status.textContent = "Xatolik: " + error.message;
+    console.error(error);
   }
 }
 
