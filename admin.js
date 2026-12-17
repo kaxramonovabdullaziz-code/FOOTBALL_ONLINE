@@ -140,35 +140,6 @@ async function searchGiftPlayer() {
     return;
   }
 
-  result.textContent = "Qidirilmoqda...";
-
-  const { data, error } = await supabaseClient
-    .from("profiles")
-    .select("id, username, club_name")
-    .or(`username.ilike.%${query}%,club_name.ilike.%${query}%`)
-    .limit(20);
-
-  if (error) {
-    result.textContent = "Xatolik: " + error.message;
-    console.error(error);
-    return;
-  }
-
-  if (!data || data.length === 0) {
-    result.textContent = "O‘yinchi topilmadi.";
-    return;
-  }
-
-  window.giftSearchResults = data;
-
-  result.innerHTML = data.map((p, index) => `
-    <button onclick="selectGiftTarget(${index})">
-      👤 ${escapeHTML(p.username || "Nomsiz")}
-      — 🏟️ ${escapeHTML(p.club_name || "Klubsiz")}
-    </button>
-  `).join("");
-}
-
 function selectGiftTarget(index) {
   giftTarget = window.giftSearchResults[index];
 
