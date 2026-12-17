@@ -1368,6 +1368,7 @@ function swapSquadPlayer(benchId, position) {
 
   manualLineup[formation][position] = benchId;
   renderSquad();
+    } 
 function buildLineup(f) {
   const roles = ROLES[f];
   const P = {gk:'GK', def:'DEF', mid:'MID', fwd:'FWD'};
