@@ -86,7 +86,9 @@ async function loadProfile(session) {
     if (typeof loadCloudCards === "function") {
       await loadCloudCards();
     }
-
+if (typeof loadCloudCoins === "function") {
+  await loadCloudCoins();
+}
   } catch (error) {
     console.error("Profil xatosi:", error);
     box.textContent = "Profilni yuklashda xatolik: " + error.message;
