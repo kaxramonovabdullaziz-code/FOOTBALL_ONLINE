@@ -1863,6 +1863,29 @@ loadSettings();
 setFormation(formation);
 updateCoins();
 
+// SUPABASEDAN TANGALARNI YUKLASH
+async function loadCloudCoins() {
+  const { data: userData } = await supabaseClient.auth.getUser();
+  if (!userData.user) return;
+
+  const { data: profile, error } = await supabaseClient
+    .from("profiles")
+    .select("coins")
+    .eq("id", userData.user.id)
+    .maybeSingle();
+
+  if (error) {
+    console.error("Tangalarni yuklash xatosi:", error);
+    return;
+  }
+
+  if (!profile) return;
+
+  coins = Number(profile.coins || 0);
+
+  localStorage.setItem("fo_coins", String(coins));
+  updateCoins();
+}
 // SUPABASE BULUTLI KARTALAR
 async function loadCloudCards() {
   const { data: userData } = await supabaseClient.auth.getUser();
