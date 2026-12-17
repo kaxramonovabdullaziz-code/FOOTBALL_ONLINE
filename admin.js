@@ -177,21 +177,6 @@ function selectGiftTarget(index) {
     " (" + giftTarget.club_name + ")";
 }
 
-  result.innerHTML = data.map((p, index) => `
-    <button onclick="selectGiftTarget(${index})">
-      ${escapeHTML(p.club_name)}
-    </button>
-  `).join("");
-
-  window.giftSearchResults = data;
-}
-
-function selectGiftTarget(index) {
-  giftTarget = window.giftSearchResults[index];
-
-  document.getElementById("giftSearchResult").textContent =
-    "Tanlandi: " + giftTarget.club_name;
-}
 
 async function sendGift() {
   const status = document.getElementById("giftStatus");
