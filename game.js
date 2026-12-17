@@ -106,8 +106,7 @@ function saveSettings(){
 function toggleSound(){soundOn=!soundOn;saveSettings();refreshSettingsUI();}
 function cycleDiff(){difficulty=(difficulty+1)%3;saveSettings();refreshSettingsUI();}
 function updateCoins(){
-  const pc=document.getElementById('packCoins');
-  if(pc)pc.textContent='Tangalar: '+coins+' 🪙';
+
   const el=document.querySelector('.coins');
   if(el)el.textContent='🪙 '+String(coins).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
 }
