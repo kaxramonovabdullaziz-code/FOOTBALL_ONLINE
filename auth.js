@@ -37,7 +37,7 @@ function escapeProfileText(value) {
 }
 
 async function loadProfile(session) {
-  const box = document.getElementById("profile");
+  const box = document.getElementById("authBox");
   if (!box || authLoading) return;
 
   if (!session?.user) {
@@ -162,7 +162,7 @@ async function checkLogin() {
   await loadProfile(data.session);
 }
 
-if (window.supabaseClient) {
+if (typeof supabaseClient !== "undefined") {
   checkLogin();
 
   supabaseClient.auth.onAuthStateChange((event, session) => {
