@@ -1373,22 +1373,42 @@ function swapSquadPlayer(benchId, position) {
 
   manualLineup[formation][position] = benchId;
   renderSquad();
-}
-function buildLineup(f){
-  const roles=ROLES[f], P={gk:'GK',def:'DEF',mid:'MID',fwd:'FWD'}, used={}, res=[];
-  roles.forEach(rl=>{
-    let best=-1;
-    owned.forEach(id=>{
-      if(used[id]||POOL[id][1]!==P[rl])return;
-      if(best<0||POOL[id][2]>POOL[best][2])best=id;
+function buildLineup(f) {
+  const roles = ROLES[f];
+  const P = {gk:'GK', def:'DEF', mid:'MID', fwd:'FWD'};
+  const used = {};
+  const res = [];
+  const saved = manualLineup[f] || {};
+
+  roles.forEach((rl, index) => {
+    let best = saved[index];
+
+    if (best !== undefined && owned.includes(best) && !used[best]) {
+      used[best] = 1;
+      res.push(POOL[best]);
+      return;
+    }
+
+    best = -1;
+
+    owned.forEach(id => {
+      if (used[id] || !POOL[id] || POOL[id][1] !== P[rl]) return;
+      if (best < 0 || POOL[id][2] > POOL[best][2]) best = id;
     });
-    if(best<0)owned.forEach(id=>{
-      if(used[id])return;
-      if(best<0||POOL[id][2]>POOL[best][2])best=id;
-    });
-    used[best]=1;
-    res.push(POOL[best]);
+
+    if (best < 0) {
+      owned.forEach(id => {
+        if (used[id] || !POOL[id]) return;
+        if (best < 0 || POOL[id][2] > POOL[best][2]) best = id;
+      });
+    }
+
+    if (best >= 0) {
+      used[best] = 1;
+      res.push(POOL[best]);
+    }
   });
+
   return res;
 }
 
