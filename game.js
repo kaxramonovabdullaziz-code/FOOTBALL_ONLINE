@@ -1493,21 +1493,27 @@ function renderSquad(){
   `;
 
 bench.forEach(id=>{
-    const c=POOL[id];
+  const c=POOL[id];
 
-    html+=`
-      <div class="player-card"
-           onclick="chooseSwapPlayer(${id})"
-           style="cursor:pointer">
-        <div class="card-rating">${c[2]}</div>
-        <div class="card-icon">⚽</div>
-        <div class="card-name">${c[0]}</div>
-        <div class="card-club">${c[1]}</div>
-        <div class="card-rarity">${RAR_ICON[rarityOf(c[2])]}</div>
-        <p>🔄 ALMASHTIRISH</p>
-      </div>
-    `;
-  });
+  html+=`
+    <div class="player-card"
+         onclick="chooseSwapPlayer(${id})"
+         style="cursor:pointer">
+      <div class="card-rating">${c[2]}</div>
+      <div class="card-icon">⚽</div>
+      <div class="card-name">${c[0]}</div>
+      <div class="card-club">${c[1]}</div>
+      <div class="card-rarity">${RAR_ICON[rarityOf(c[2])]}</div>
+      <p>🔄 ALMASHTIRISH</p>
+    </div>
+  `;
+});
+
+html+='</div>';
+
+const squad=document.getElementById('squadContent');
+if(squad) squad.innerHTML=html;
+}
 
 
 // ---------- 8-YANGILANISH: FC Mobile HUD ----------
