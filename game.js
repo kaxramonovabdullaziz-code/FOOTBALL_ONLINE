@@ -1446,25 +1446,6 @@ function saveCards(){
   }
 }
 
-function openPack(k){
-  const pk=PACKS[k], msg=document.getElementById('packMsg');
-  if(coins<pk.p){msg.textContent='TANGA YETARLI EMAS';return;}
-  msg.textContent='';
-  coins-=pk.p;
-  let refund=0;
-  const res=[];
-  for(let i=0;i<3;i++){
-    const r=Math.random()*100;
-    let tier=0,acc=0;
-    for(let t=0;t<4;t++){acc+=pk.w[t];if(r<acc){tier=t;break;}}
-    const cand=[];
-    POOL.forEach((c,id)=>{if(rarityOf(c[2])===tier)cand.push(id);});
-    const id=cand[(Math.random()*cand.length)|0];
-    const dup=owned.indexOf(id)>=0;
-    if(dup)refund+=SELL[tier];
-    else owned.push(id);
-    res.push({id:id,dup:dup,tier:tier});
-  }
   coins+=refund;
   saveCards();
   updateCoins();
@@ -1475,9 +1456,6 @@ function openPack(k){
   }).join('');
   document.getElementById('packInfo').textContent=refund?'Takror kartalar tangaga almashtirildi: +'+refund+' 🪙':'';
   document.getElementById('packOverlay').classList.add('show');
-}
-function closePack(){
-  document.getElementById('packOverlay').classList.remove('show');
 }
 
 
