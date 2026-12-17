@@ -1446,19 +1446,6 @@ function saveCards(){
   }
 }
 
-  coins+=refund;
-  saveCards();
-  updateCoins();
-  const box=document.getElementById('packCards');
-  box.innerHTML=res.map((x,i)=>{
-    const c=POOL[x.id];
-    return '<div class="pcard" style="--c:'+RAR_COL[x.tier]+';animation-delay:'+(i*.55)+'s"><b>'+c[2]+'</b><span>'+c[1]+' • '+RAR_NAMES[x.tier]+'</span><em>'+c[0]+'</em><small>'+(x.dup?'TAKROR +'+SELL[x.tier]+' 🪙':'YANGI! ✨')+'</small></div>';
-  }).join('');
-  document.getElementById('packInfo').textContent=refund?'Takror kartalar tangaga almashtirildi: +'+refund+' 🪙':'';
-  document.getElementById('packOverlay').classList.add('show');
-}
-
-
 function renderSquad(){
   const lu=buildLineup(formation);
   const roles=ROLES[formation];
