@@ -126,14 +126,17 @@ async function showGiftPage() {
   `;
 }
 
+
 async function searchGiftPlayer() {
-  const club = document.getElementById("giftClub").value.trim();
+  const input = document.getElementById("giftClub");
   const result = document.getElementById("giftSearchResult");
+
+  const query = input.value.trim();
 
   giftTarget = null;
 
-  if (!club) {
-    result.textContent = "Klub nomini kiriting.";
+  if (!query) {
+    result.textContent = "Ism yoki klub nomini kiriting.";
     return;
   }
 
@@ -141,12 +144,13 @@ async function searchGiftPlayer() {
 
   const { data, error } = await supabaseClient
     .from("profiles")
-    .select("id,club_name")
-    .ilike("club_name", `%${club}%`)
-    .limit(10);
+    .select("id, username, club_name")
+    .or(`username.ilike.%${query}%,club_name.ilike.%${query}%`)
+    .limit(20);
 
   if (error) {
     result.textContent = "Xatolik: " + error.message;
+    console.error(error);
     return;
   }
 
@@ -154,6 +158,24 @@ async function searchGiftPlayer() {
     result.textContent = "O‘yinchi topilmadi.";
     return;
   }
+
+  window.giftSearchResults = data;
+
+  result.innerHTML = data.map((p, index) => `
+    <button onclick="selectGiftTarget(${index})">
+      👤 ${escapeHTML(p.username || "Nomsiz")}
+      — 🏟️ ${escapeHTML(p.club_name || "Klubsiz")}
+    </button>
+  `).join("");
+}
+
+function selectGiftTarget(index) {
+  giftTarget = window.giftSearchResults[index];
+
+  document.getElementById("giftSearchResult").textContent =
+    "Tanlandi: " + giftTarget.username +
+    " (" + giftTarget.club_name + ")";
+}
 
   result.innerHTML = data.map((p, index) => `
     <button onclick="selectGiftTarget(${index})">
