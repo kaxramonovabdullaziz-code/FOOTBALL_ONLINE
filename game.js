@@ -1531,25 +1531,22 @@ function renderSquad(){
     <div class="player-card-grid">
   `;
 
-  bench.forEach(id=>{
+bench.forEach(id=>{
     const c=POOL[id];
+
     html+=`
-      <div class="player-card">
+      <div class="player-card"
+           onclick="chooseSwapPlayer(${id})"
+           style="cursor:pointer">
         <div class="card-rating">${c[2]}</div>
         <div class="card-icon">⚽</div>
         <div class="card-name">${c[0]}</div>
         <div class="card-club">${c[1]}</div>
         <div class="card-rarity">${RAR_ICON[rarityOf(c[2])]}</div>
+        <p>🔄 ALMASHTIRISH</p>
       </div>
     `;
   });
-
-  html+=`</div>
-    <p>KARTALAR: ${owned.length} / ${POOL.length}</p>
-  `;
-
-  document.getElementById('squadInfo').innerHTML=html;
-}
 
 
 // ---------- 8-YANGILANISH: FC Mobile HUD ----------
