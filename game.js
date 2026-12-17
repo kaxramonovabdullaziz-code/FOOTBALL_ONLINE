@@ -1343,7 +1343,6 @@ const POOL=[
  ['Mbappé','FWD',91],['Haaland','FWD',91],['Vinícius Jr','FWD',90],['Yamal','FWD',89],['Bellingham','MID',90],['Rodri','MID',89],['Pedri','MID',88],
  ['Van Dijk','DEF',89],['Saliba','DEF',88],['Courtois','GK',89]
 ];
-const RAR_NAMES=['BRONZE','SILVER','GOLD','LEGEND'];
 const RAR_COL=['#b07a3c','#c0c6d0','#edc45c','#b46bff'];
 const RAR_ICON=['🥉','🥈','🥇','💎'];
 
