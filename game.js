@@ -1364,7 +1364,16 @@ function statsOf(c){
   const cl=x=>Math.max(30,Math.min(99,x));
   return {pace:cl(r+t[0]+v),shoot:cl(r+t[1]-v),pass:cl(r+t[2]+v),def:cl(r+t[3]-v)};
 }
+let manualLineup = {};
 
+function swapSquadPlayer(benchId, position) {
+  if (!manualLineup[formation]) {
+    manualLineup[formation] = {};
+  }
+
+  manualLineup[formation][position] = benchId;
+  renderSquad();
+}
 function buildLineup(f){
   const roles=ROLES[f], P={gk:'GK',def:'DEF',mid:'MID',fwd:'FWD'}, used={}, res=[];
   roles.forEach(rl=>{
