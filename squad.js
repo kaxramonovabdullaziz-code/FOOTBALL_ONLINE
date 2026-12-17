@@ -85,7 +85,7 @@ function renderSquad(){
   // zaxira
   const bench=owned.filter(id=>!inXI[id]).sort((a,b)=>POOL[b][2]-POOL[a][2]);
   h+='<div class="sq-h">🪑 ZAXIRA ('+bench.length+')</div><div class="sq-bench">';
-  if(!bench.length)h+='<span style="color:#aaa">Zaxira bo‘sh. Pack oching!</span>';
+  if(!bench.length)h+='<span style="color:#aaa">Zaxira bo‘sh.</span>';
   bench.forEach(id=>{
     const c=POOL[id], col=RAR_COL[rarityOf(c[2])];
     h+='<div class="sq-bn" style="--c:'+col+'"><b>'+c[2]+'</b><i>'+c[1]+'</i>'+
