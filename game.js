@@ -1347,10 +1347,7 @@ const POOL=[
 const RAR_NAMES=['BRONZE','SILVER','GOLD','LEGEND'];
 const RAR_COL=['#b07a3c','#c0c6d0','#edc45c','#b46bff'];
 const RAR_ICON=['🥉','🥈','🥇','💎'];
-const SELL=[50,150,500,2000];
-const PACKS=[
- {p:500,w:[80,18,2,0]},{p:1500,w:[30,58,11,1]},{p:4000,w:[0,40,52,8]},{p:10000,w:[0,10,55,35]}
-];
+
 let owned=[0,1,2,3,4,5,6,7,8,9,10];
 
 function rarityOf(r){return r>=88?3:(r>=80?2:(r>=70?1:0));}
