@@ -3,6 +3,8 @@
 // FOOTBALL ONLINE — AUTH SYSTEM
 // ==================================
 
+let authLoading = false;
+
 async function signInWithGoogle() {
   const status = document.getElementById("authStatus");
 
@@ -17,18 +19,28 @@ async function signInWithGoogle() {
     });
 
     if (error) throw error;
+
   } catch (error) {
     console.error("Google login:", error);
-    if (status) status.textContent = "Kirishda xatolik: " + error.message;
+    if (status) status.textContent = "Xatolik: " + error.message;
   }
+}
+
+function escapeProfileText(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
 }
 
 async function loadProfile(session) {
   const box = document.getElementById("profile");
+  if (!box || authLoading) return;
 
-  if (!box) return;
-
-  if (!session || !session.user) {
+  if (!session?.user) {
     box.innerHTML = `
       <h2>FOOTBALL ONLINE</h2>
       <p>O‘yinga Google orqali kiring.</p>
@@ -38,14 +50,17 @@ async function loadProfile(session) {
     return;
   }
 
-  const user = session.user;
-  const username =
-    user.user_metadata?.full_name ||
-    user.user_metadata?.name ||
-    user.email?.split("@")[0] ||
-    "Futbolchi";
+  authLoading = true;
+  box.innerHTML = "<p>Profil yuklanmoqda...</p>";
 
   try {
+    const user = session.user;
+    const username =
+      user.user_metadata?.full_name ||
+      user.user_metadata?.name ||
+      user.email?.split("@")[0] ||
+      "Futbolchi";
+
     let { data: profile, error } = await supabaseClient
       .from("profiles")
       .select("*")
@@ -55,11 +70,11 @@ async function loadProfile(session) {
     if (error) throw error;
 
     if (!profile) {
-      const { data, error: createError } = await supabaseClient
+      const result = await supabaseClient
         .from("profiles")
         .insert({
           id: user.id,
-          username: username,
+          username,
           club_name: username + " FC",
           level: 1,
           coins: 0
@@ -67,8 +82,8 @@ async function loadProfile(session) {
         .select()
         .single();
 
-      if (createError) throw createError;
-      profile = data;
+      if (result.error) throw result.error;
+      profile = result.data;
     }
 
     box.innerHTML = `
@@ -86,23 +101,17 @@ async function loadProfile(session) {
     if (typeof loadCloudCards === "function") {
       await loadCloudCards();
     }
-if (typeof loadCloudCoins === "function") {
-  await loadCloudCoins();
-}
+
+    if (typeof loadCloudCoins === "function") {
+      await loadCloudCoins();
+    }
+
   } catch (error) {
     console.error("Profil xatosi:", error);
-    box.textContent = "Profilni yuklashda xatolik: " + error.message;
+    box.textContent = "Profil xatosi: " + error.message;
+  } finally {
+    authLoading = false;
   }
-}
-
-function escapeProfileText(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
 }
 
 async function changeClubName() {
@@ -146,7 +155,7 @@ async function checkLogin() {
   const { data, error } = await supabaseClient.auth.getSession();
 
   if (error) {
-    console.error(error);
+    console.error("Sessiya xatosi:", error);
     return;
   }
 
@@ -157,7 +166,7 @@ if (window.supabaseClient) {
   checkLogin();
 
   supabaseClient.auth.onAuthStateChange((event, session) => {
-    if (event !== "INITIAL_SESSION") {
+    if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED" || event === "INITIAL_SESSION") {
       setTimeout(() => loadProfile(session), 0);
     }
   });
