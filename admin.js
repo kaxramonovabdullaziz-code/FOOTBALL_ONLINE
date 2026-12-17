@@ -103,7 +103,7 @@ async function showGiftPage() {
   content.innerHTML = `
     <h2>🎁 O‘yinchiga sovg‘a yuborish</h2>
 
-    <input id="giftClub" placeholder="O‘yinchi klub nomi">
+    <input id="giftClub" placeholder="O‘yinchi ismi yoki klub nomi">
     <button onclick="searchGiftPlayer()">🔎 Qidirish</button>
 
     <div id="giftSearchResult"></div>
