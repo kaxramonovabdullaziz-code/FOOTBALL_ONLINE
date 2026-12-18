@@ -29,7 +29,6 @@ applyFootballerModels();
     }
   );
 }
-// HAQIQIY MODELNI FUTBOLCHILARGA ULASH
 
 // ---------- YORDAMCHI: egri profilli shakllar va teksturalar ----------
 function hx(c){return '#'+('000000'+c.toString(16)).slice(-6);}
