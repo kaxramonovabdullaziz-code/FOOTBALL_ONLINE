@@ -50,9 +50,23 @@
 
 <!-- 1) BOSH SAHIFA: faqat O'YNASH tugmasi -->
 <section id="home" class="screen active">
-  <button class="playMain" onclick="goLandscape();show('teams')">▶ O‘YNASH</button>
+  <button class="playMain" onclick="goLandscape();show('leagues')">▶ O‘YNASH</button>
 </section>
-
+  
+<!-- LIGA TANLASH -->
+<section id="leagues" class="screen">
+  <h2>LIGANI TANLANG</h2>
+  <div class="panel">
+    <button class="team" onclick="selectLeague('APL')">
+      🏴 APL — ANGLIYA
+    </button>
+    <button class="team" onclick="selectLeague('LA LIGA')">
+      🇪🇸 LA LIGA — ISPANIYA
+    </button>
+    <button class="back" onclick="show('home')">ORTGA</button>
+  </div>
+</section>
+  
 <!-- 2) JAMOANI TANLASH -->
 <section id="teams" class="screen">
   <h2>JAMOANI TANLA</h2>
