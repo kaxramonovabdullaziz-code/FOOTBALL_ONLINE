@@ -272,25 +272,86 @@ const LEAGUE_TEAMS = {
 };
 
 /* LIGA TANLANGANDA JAMOALARNI CHIQARISH */
+
 function selectLeague(league){
   selectedLeague = league;
 
   const title = document.getElementById('leagueTitle');
   const list = document.getElementById('teamList');
+  const count = document.getElementById('clubCount');
 
   title.textContent = league + ' — JAMOANI TANLA';
 
   const clubs = LEAGUE_TEAMS[league] || [];
 
-  list.innerHTML = clubs.map(name => `
-    <button class="team"
-      onclick="pickTeam('${name.toUpperCase()}')">
-      ⚽ ${name.toUpperCase()}
-    </button>
-  `).join('');
+  const clubColors = {
+    'Arsenal':'#db0007',
+    'Aston Villa':'#670e36',
+    'Bournemouth':'#da291c',
+    'Brentford':'#e30613',
+    'Brighton':'#0057b8',
+    'Chelsea':'#034694',
+    'Coventry City':'#75b5e8',
+    'Crystal Palace':'#1b458f',
+    'Everton':'#003399',
+    'Fulham':'#ffffff',
+    'Hull City':'#f5a623',
+    'Ipswich Town':'#0054a6',
+    'Leeds United':'#ffcd00',
+    'Liverpool':'#c8102e',
+    'Manchester City':'#6cabdd',
+    'Manchester United':'#da291c',
+    'Newcastle United':'#eeeeee',
+    'Nottingham Forest':'#dd0000',
+    'Sunderland':'#eb172b',
+    'Tottenham':'#ffffff',
+    'Alaves':'#00529f',
+    'Athletic Bilbao':'#ee2523',
+    'Atletico Madrid':'#cb3524',
+    'Barcelona':'#a50044',
+    'Celta Vigo':'#8ac3e6',
+    'Deportivo':'#0077c8',
+    'Elche':'#008b48',
+    'Espanyol':'#007fc8',
+    'Getafe':'#005999',
+    'Levante':'#d71920',
+    'Malaga':'#168bd1',
+    'Osasuna':'#d71920',
+    'Racing Santander':'#008c45',
+    'Rayo Vallecano':'#e32636',
+    'Real Betis':'#00954c',
+    'Real Madrid':'#ffffff',
+    'Real Sociedad':'#0067a5',
+    'Sevilla':'#d71920',
+    'Valencia':'#ffffff',
+    'Villarreal':'#ffdf00'
+  };
+
+  list.innerHTML = clubs.map(name => {
+    const color = clubColors[name] || '#c9a13a';
+    const initials = name.split(' ')
+      .map(part => part[0])
+      .join('')
+      .slice(0,3);
+
+    return `
+      <button class="team club-card"
+        style="--club-color:${color}"
+        onclick="pickTeam('${name.toUpperCase()}')">
+
+        <span class="club-radio"></span>
+        <span class="club-crest">${initials}</span>
+        <b>${name}</b>
+        <small>KLUBNI TANLASH</small>
+      </button>
+    `;
+  }).join('');
+
+  if(count) count.textContent = clubs.length + ' TA KLUB';
 
   show('teams');
 }
+
 
 /* EKRANNI YONBOSH HOLATGA O‘TKAZISH */
 function goLandscape(){
