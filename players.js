@@ -271,7 +271,7 @@ function createPlayer(x,z,o){
 // ---------- KIYIM USLUBI ----------
 const NUMS=[1,2,4,5,3,7,8,10,6,9,11];
 
-function styleFor(i,team){
+function styleFor(i,team,shirtNumber){
   const gk=i===0, isHome=team==='home';
   const kit=gk?(isHome?0x2fb34a:0xf5a623):(isHome?homeColor:awayColor);
   let accent,shorts,socks,boot;
@@ -286,7 +286,7 @@ function styleFor(i,team){
     kit:kit,accent:accent,shorts:shorts,socks:socks,boot:boot,
     skin:[0xf1c27d,0xe0ac69,0xc68642,0x8d5524,0x6b4423][(i*3+(isHome?0:2))%5],
     hair:[0x111111,0x2b1b10,0x4a2f1b,0x9c7a3c,0x1a1a1a][(i*2+(isHome?1:3))%5],
-    num:NUMS[i],
+    num:shirtNumber ?? NUMS[i],
     numColor:lum(kit)>.55?0x14161c:0xffffff,
     stripe:(isHome&&!gk&&selectedTeam==='BARCELONA')?0x004d98:0,
     pattern:'v',
