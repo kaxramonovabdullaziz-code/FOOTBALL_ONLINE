@@ -1365,21 +1365,39 @@ function statsOf(c){
   return {pace:cl(r+t[0]+v),shoot:cl(r+t[1]-v),pass:cl(r+t[2]+v),def:cl(r+t[3]-v)};
 }
 
+function getClubRoster(){
+  const key=String(selectedTeam||'').toUpperCase();
+  return CLUB_ROSTERS[key] || owned.map(id=>POOL[id]);
+}
+
 function buildLineup(f){
-  const roles=ROLES[f], P={gk:'GK',def:'DEF',mid:'MID',fwd:'FWD'}, used={}, res=[];
+  const roster=getClubRoster();
+  const roles=ROLES[f];
+  const P={gk:'GK',def:'DEF',mid:'MID',fwd:'FWD'};
+  const used={};
+  const res=[];
+
   roles.forEach(rl=>{
     let best=-1;
-    owned.forEach(id=>{
-      if(used[id]||POOL[id][1]!==P[rl])return;
-      if(best<0||POOL[id][2]>POOL[best][2])best=id;
+
+    roster.forEach((p,i)=>{
+      if(used[i] || p[1]!==P[rl]) return;
+      if(best<0 || p[2]>roster[best][2]) best=i;
     });
-    if(best<0)owned.forEach(id=>{
-      if(used[id])return;
-      if(best<0||POOL[id][2]>POOL[best][2])best=id;
-    });
-    used[best]=1;
-    res.push(POOL[best]);
+
+    if(best<0){
+      roster.forEach((p,i)=>{
+        if(used[i]) return;
+        if(best<0 || p[2]>roster[best][2]) best=i;
+      });
+    }
+
+    if(best>=0){
+      used[best]=1;
+      res.push(roster[best]);
+    }
   });
+
   return res;
 }
 
