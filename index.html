@@ -301,49 +301,61 @@ async function selectLeague(league){
       window.clubLogoData = await response.json();
     }
 
-    const aliases = {
-      'Alaves':'Deportivo Alavés',
-      'Athletic Bilbao':'Athletic Club Bilbao',
-      'Deportivo':'Deportivo La Coruña',
-      'Ipswich Town':'Ipswich'
-    };
+    
+const aliases = {
+  'Alaves':['Alaves','Deportivo Alaves'],
+  'Athletic Bilbao':['Athletic Bilbao','Athletic Club Bilbao','Athletic Club'],
+  'Deportivo':['Deportivo','Deportivo La Coruna'],
+  'Ipswich Town':['Ipswich Town','Ipswich'],
+  'Liverpool':['Liverpool','Liverpool FC','Liverpool Football Club','LFC'],
+  'Celta Vigo':['Celta Vigo','Celta de Vigo','RC Celta','RC Celta de Vigo'],
+  'Levante':['Levante','Levante UD','Levante Union Deportiva'],
+  'Newcastle United':['Newcastle United','Newcastle United FC','Newcastle'],
+  'Atletico Madrid':['Atletico Madrid','Atletico de Madrid'],
+  'Real Betis':['Real Betis','Real Betis Balompie'],
+  'Real Madrid':['Real Madrid','Real Madrid CF'],
+  'Barcelona':['Barcelona','FC Barcelona']
+};
 
-    const normalize = value =>
-      value.toLowerCase().normalize('NFD')
-        .replace(/[\u0300-\u036f]/g,'')
-        .replace(/[^a-z0-9]/g,'');
+const normalize = value =>
+  String(value || '').toLowerCase().normalize('NFD')
+    .replace(/[\u0300-\u036f]/g,'')
+    .replace(/[^a-z0-9]/g,'');
 
-    list.innerHTML = clubs.map(name => {
-      const searchName = aliases[name] || name;
+list.innerHTML = clubs.map(name => {
+  const names = aliases[name] || [name];
 
-      const club = window.clubLogoData.find(item =>
-        normalize(item.name) === normalize(searchName)
-      );
+  const club = window.clubLogoData.find(item =>
+    names.some(alias =>
+      normalize(item.name) === normalize(alias)
+    )
+  );
 
-      const logo = club ? `
-        <img class="club-real-logo"
-             src="${club.logo}"
-             alt="${name}"
-             loading="lazy"
-             onerror="this.style.display='none'">
-      ` : '<span class="club-crest">⚽</span>';
+  const logo = club ? `
+    <img class="club-real-logo"
+         src="${club.logo}"
+         alt="${name}"
+         loading="lazy"
+         onerror="this.style.display='none'">
+  ` : '<span class="club-crest">⚽</span>';
 
-      return `
-        <button class="team club-card"
-          onclick="pickTeam('${name.toUpperCase()}')">
-          ${logo}
-          <b>${name}</b>
-          <small>KLUBNI TANLASH</small>
-        </button>
-      `;
-    }).join('');
+  return `
+    <button class="team club-card"
+      onclick="pickTeam('${name.toUpperCase()}')">
+      ${logo}
+      <b>${name}</b>
+      <small>KLUBNI TANLASH</small>
+    </button>
+  `;
+}).join('');
 
-    if(count) count.textContent = clubs.length + ' TA KLUB';
+if(count) count.textContent = clubs.length + ' TA KLUB';
 
-  } catch(error) {
-    list.innerHTML = '<p>Logotiplarni yuklashda xatolik. Internetni tekshiring.</p>';
-  }
+} catch(error) {
+  list.innerHTML = '<p>Logotiplarni yuklashda xatolik. Internetni tekshiring.</p>';
 }
+}
+
 
 
 
