@@ -1,12 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FOOTBALL ONLINE</title>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
+
 <style>
-/* ===== Sodda bosh sahifa: fon rasm + o'rtada bitta tugma ===== */
 #home{
   background:#05080f url("fon.jpg") center center / cover no-repeat !important;
   padding:0 !important;
@@ -32,26 +33,55 @@
 }
 #home .playMain:active{transform:scale(.96)}
 
-/* ===== Telefon tik turganda: "yonboshlating" yozuvi ===== */
 #rotateAll{
-  display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:99999;
-  background:#05080f;color:#edc45c;text-align:center;
-  flex-direction:column;align-items:center;justify-content:center;
-  font-family:Arial,sans-serif;font-weight:bold;font-size:20px;padding:20px;
+  display:none;
+  position:fixed;
+  top:0;left:0;right:0;bottom:0;
+  z-index:99999;
+  background:#05080f;
+  color:#edc45c;
+  text-align:center;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  font-family:Arial,sans-serif;
+  font-weight:bold;
+  font-size:20px;
+  padding:20px;
 }
-#rotateAll i{font-style:normal;font-size:72px;display:block;margin-bottom:14px;animation:rotPhone 2s ease-in-out infinite}
-@keyframes rotPhone{0%,25%{transform:rotate(0)}65%,100%{transform:rotate(90deg)}}
-@media (orientation:portrait){#rotateAll{display:flex}}
+#rotateAll i{
+  font-style:normal;
+  font-size:72px;
+  display:block;
+  margin-bottom:14px;
+  animation:rotPhone 2s ease-in-out infinite;
+}
+@keyframes rotPhone{
+  0%,25%{transform:rotate(0)}
+  65%,100%{transform:rotate(90deg)}
+}
+@media (orientation:portrait){
+  #rotateAll{display:flex}
+}
 </style>
 </head>
+
 <body>
 
-<div id="rotateAll"><i>📱</i>Telefonni yonboshlating<br><small style="font-weight:normal;color:#aaa;font-size:14px">O‘yin faqat yonbosh holatda ishlaydi</small></div>
-
+<div id="rotateAll">
+  <i>📱</i>
+  Telefonni yonboshlating
+  <br>
+  <small style="font-weight:normal;color:#aaa;font-size:14px">
+    O‘yin faqat yonbosh holatda ishlaydi
+  </small>
+</div>
 
 <!-- 1) BOSH SAHIFA -->
 <section id="home" class="screen active">
-  <button class="playMain" onclick="goLandscape();show('leagues')">▶ O‘YNASH</button>
+  <button class="playMain" onclick="goLandscape();show('leagues')">
+    ▶ O‘YNASH
+  </button>
 </section>
 
 <!-- 2) LIGA TANLASH -->
@@ -61,9 +91,11 @@
     <button class="team" onclick="selectLeague('APL')">
       🏴 APL — ANGLIYA
     </button>
+
     <button class="team" onclick="selectLeague('LA LIGA')">
       🇪🇸 LA LIGA — ISPANIYA
     </button>
+
     <button class="back" onclick="show('home')">ORTGA</button>
   </div>
 </section>
@@ -77,28 +109,20 @@
   </div>
 </section>
 
-  
-<!-- 2) JAMOANI TANLASH -->
-<section id="teams" class="screen">
-  <h2 id="leagueTitle">JAMOANI TANLA</h2>
-  <div class="panel">
-    <div id="teamList"></div>
-    <button class="back" onclick="show('leagues')">ORTGA</button>
-  </div>
-</section>
-
-<!-- 3) STADION KO'RINISHI (AI jamoaga qarshi) -->
+<!-- 4) STADION -->
 <section id="lineup" class="screen">
   <h2>STADION</h2>
   <div id="matchInfo">REAL MADRID VS AI JAMOA</div>
   <div id="stadium"></div>
   <div class="panel">
     <button onclick="beginMatch()">O‘YINNI BOSHLASH</button>
-    <button class="back" onclick="matchActive=false;stop3D();show('teams')">ORTGA</button>
+    <button class="back" onclick="matchActive=false;stop3D();show('teams')">
+      ORTGA
+    </button>
   </div>
 </section>
 
-<!-- 4) O'YIN -->
+<!-- 5) O‘YIN -->
 <section id="playing" class="screen">
   <div id="matchView">
     <div id="hud">
@@ -112,19 +136,25 @@
         <div class="crest" id="crestA"></div>
         <div class="timer">00:00</div>
       </div>
+
       <div class="hudR">
         <div class="fmchip" id="hudForm">4-4-2 Attack ▾</div>
         <button class="hud-btn" onclick="manualSwitch()">⇆</button>
         <button class="hud-btn" onclick="leaveMatch('lineup')">☰</button>
       </div>
     </div>
+
     <canvas id="radar" width="170" height="100"></canvas>
     <div id="banner"></div>
     <div id="rotateHint">📱↻ Telefonni yonboshlating</div>
     <button id="skipIntro" onclick="skipIntro()">O‘TKAZISH ▸▸</button>
     <div id="plName"></div>
+
     <div id="controls">
-      <div id="joyBase"><div id="joyKnob">FO</div></div>
+      <div id="joyBase">
+        <div id="joyKnob">FO</div>
+      </div>
+
       <div id="actionBtns">
         <div id="powerBar"><i id="powerFill"></i></div>
         <button class="act a-zarba" data-act="zarba">ZARBA</button>
@@ -134,10 +164,16 @@
         <button class="act a-fint" data-act="fint">FINT</button>
       </div>
     </div>
+
     <div id="plTri">▼</div>
-    <div id="plTag"><span id="plTagName"></span><div class="stamTrack"><i id="stamFill"></i></div></div>
+    <div id="plTag">
+      <span id="plTagName"></span>
+      <div class="stamTrack"><i id="stamFill"></i></div>
+    </div>
+
     <div id="goalCard"></div>
     <div id="goalBar"></div>
+
     <div id="endPanel">
       <h2 id="endTitle">O‘YIN TUGADI</h2>
       <p id="endScore"></p>
@@ -152,36 +188,121 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js"></script>
+
 <script src="players.js?v=3"></script>
 <script src="stadium.js?v=3"></script>
 <script src="game.js?v=3"></script>
+
 <script>
-/* Butun ekranga chiqib, yonbosh holatga qulflash (tugma bosilganda ishlaydi) */
+/* TANLANGAN LIGA */
+let selectedLeague = '';
+
+/* 2026/27 MAVSUMI KLUBLARI */
+const LEAGUE_TEAMS = {
+  'APL': [
+    'Arsenal',
+    'Aston Villa',
+    'Bournemouth',
+    'Brentford',
+    'Brighton',
+    'Chelsea',
+    'Coventry City',
+    'Crystal Palace',
+    'Everton',
+    'Fulham',
+    'Hull City',
+    'Ipswich Town',
+    'Leeds United',
+    'Liverpool',
+    'Manchester City',
+    'Manchester United',
+    'Newcastle United',
+    'Nottingham Forest',
+    'Sunderland',
+    'Tottenham'
+  ],
+
+  'LA LIGA': [
+    'Alaves',
+    'Athletic Bilbao',
+    'Atletico Madrid',
+    'Barcelona',
+    'Celta Vigo',
+    'Deportivo',
+    'Elche',
+    'Espanyol',
+    'Getafe',
+    'Levante',
+    'Malaga',
+    'Osasuna',
+    'Racing Santander',
+    'Rayo Vallecano',
+    'Real Betis',
+    'Real Madrid',
+    'Real Sociedad',
+    'Sevilla',
+    'Valencia',
+    'Villarreal'
+  ]
+};
+
+/* LIGA TANLANGANDA JAMOALARNI CHIQARISH */
+function selectLeague(league){
+  selectedLeague = league;
+
+  const title = document.getElementById('leagueTitle');
+  const list = document.getElementById('teamList');
+
+  title.textContent = league + ' — JAMOANI TANLA';
+
+  const clubs = LEAGUE_TEAMS[league] || [];
+
+  list.innerHTML = clubs.map(name => `
+    <button class="team"
+      onclick="pickTeam('${name.toUpperCase()}')">
+      ⚽ ${name.toUpperCase()}
+    </button>
+  `).join('');
+
+  show('teams');
+}
+
+/* EKRANNI YONBOSH HOLATGA O‘TKAZISH */
 function goLandscape(){
   try{
     var d=document.documentElement;
-    var lock=function(){try{screen.orientation.lock('landscape').catch(function(){});}catch(e){}};
+    var lock=function(){
+      try{
+        if(screen.orientation && screen.orientation.lock){
+          screen.orientation.lock('landscape').catch(function(){});
+        }
+      }catch(e){}
+    };
+
     var f=d.requestFullscreen||d.webkitRequestFullscreen;
+
     if(f&&!document.fullscreenElement){
       var r=f.call(d);
       if(r&&r.then)r.then(lock).catch(function(){});
-    }else lock();
+    }else{
+      lock();
+    }
   }catch(e){}
 }
-  function selectLeague(league){
-  selectedLeague = league;
-  show('teams');
-  }
 
-/* Jamoa tanlangach: darrov AI jamoaga qarshi stadion ochiladi */
+/* JAMOA TANLANGANDA STADIONNI OCHISH */
 function pickTeam(team){
   selectedTeam=team;
+
   homeColor=TEAM_COLORS[team]||0xc9a13a;
   awayColor=(homeColor===0xf4f4f4)?0x1f2f55:0xf1f1f1;
+
   mode='quick';
   oppName='AI JAMOA';
+
   start3D();
 }
 </script>
+
 </body>
 </html>
