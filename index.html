@@ -53,19 +53,72 @@
   <button class="playMain" onclick="goLandscape();show('leagues')">▶ O‘YNASH</button>
 </section>
   
-<!-- LIGA TANLASH -->
-<section id="leagues" class="screen">
-  <h2>LIGANI TANLANG</h2>
-  <div class="panel">
-    <button class="team" onclick="selectLeague('APL')">
-      🏴 APL — ANGLIYA
+const LEAGUE_TEAMS = {
+  'APL': [
+    'Arsenal',
+    'Manchester City',
+    'Brighton',
+    'Liverpool',
+    'Brentford',
+    'Hull City',
+    'Leeds United',
+    'Chelsea',
+    'Aston Villa',
+    'Newcastle United',
+    'Bournemouth',
+    'Tottenham',
+    'Everton',
+    'Nottingham Forest',
+    'Coventry City',
+    'Fulham',
+    'Sunderland',
+    'Ipswich Town',
+    'Manchester United',
+    'Crystal Palace'
+  ],
+
+  'LA LIGA': [
+    'Barcelona',
+    'Real Madrid',
+    'Atletico Madrid',
+    'Real Betis',
+    'Sevilla',
+    'Real Sociedad',
+    'Athletic Bilbao',
+    'Villarreal',
+    'Alaves',
+    'Racing Santander',
+    'Deportivo',
+    'Osasuna',
+    'Espanyol',
+    'Rayo Vallecano',
+    'Valencia',
+    'Celta Vigo',
+    'Levante',
+    'Getafe',
+    'Elche',
+    'Malaga'
+  ]
+};
+
+function selectLeague(league){
+  selectedLeague = league;
+
+  document.getElementById('leagueTitle').textContent =
+    league + ' — JAMOANI TANLA';
+
+  const list = document.getElementById('teamList');
+  const clubs = LEAGUE_TEAMS[league] || [];
+
+  list.innerHTML = clubs.map(name => `
+    <button class="team"
+      onclick="pickTeam('${name.toUpperCase()}')">
+      ⚽ ${name.toUpperCase()}
     </button>
-    <button class="team" onclick="selectLeague('LA LIGA')">
-      🇪🇸 LA LIGA — ISPANIYA
-    </button>
-    <button class="back" onclick="show('home')">ORTGA</button>
-  </div>
-</section>
+  `).join('');
+
+  show('teams');
+}
   
 <!-- 2) JAMOANI TANLASH -->
 <section id="teams" class="screen">
