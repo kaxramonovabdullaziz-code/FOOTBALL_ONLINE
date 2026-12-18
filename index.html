@@ -4,63 +4,43 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FOOTBALL ONLINE</title>
- <link rel="stylesheet" href="style.css?v=2">
-
+<link rel="stylesheet" href="style.css?v=2">
+<style>
+/* ===== Sodda bosh sahifa: fon rasm + o'rtada bitta tugma ===== */
+#home{
+  background:#05080f url("background.jpg") center center / cover no-repeat !important;
+  padding:0 !important;
+  min-height:100vh;
+  min-height:100dvh;
+}
+#home.active{
+  display:flex !important;
+  align-items:center;
+  justify-content:center;
+}
+#home .playMain{
+  padding:18px 54px;
+  font-size:24px;
+  font-weight:bold;
+  letter-spacing:2px;
+  color:#111;
+  background:linear-gradient(180deg,#edc45c,#c9a13a);
+  border:2px solid #fff3c4;
+  border-radius:40px;
+  box-shadow:0 0 28px rgba(237,196,92,.6),0 8px 22px rgba(0,0,0,.7);
+  cursor:pointer;
+}
+#home .playMain:active{transform:scale(.96)}
+</style>
 </head>
 <body>
+
+<!-- 1) BOSH SAHIFA: faqat O'YNASH tugmasi -->
 <section id="home" class="screen active">
- <div id="authBox" class="panel">
-  <h3>⚽ FUTBOL ONLINE</h3>
-  <p>O‘yinga kirish uchun Google hisobingizdan foydalaning.</p>
-  <button onclick="signInWithGoogle()">
-    🌐 GOOGLE ORQALI KIRISH
-  </button>
-  <p id="authStatus"></p>
- </div>
-
- <div class="topbar2">
-  <div class="crestBig">⚽</div>
-  <div class="clubInfo">
-   <b>FOOTBALL ONLINE FC</b>
-   <div class="xpTrack"><i style="width:35%"></i></div>
-   <small>LVL 1</small>
-  </div>
-  <div class="cur"><span class="coins">🪙 10 000</span><span>💎 0</span></div>
- </div>
-
- <div class="homeGrid">
-  <div class="heroCard">
-   <img class="hero-image" src="football_online_players.png" alt="Football players">
-   <h1>FOOTBALL ONLINE</h1>
-   <span class="tag">BLACK • GOLD • FOOTBALL</span>
-   <button class="playBtn" onclick="show('modes')">▶ O‘YNASH</button>
-  </div>
-  <div class="tileCol">
-   <button class="tile2" onclick="mode='tour';show('teams')"><i>🏆</i><b>TURNIR</b><small>Kubok uchun kurash</small></button>
-   <button class="tile2" onclick="show('club')"><i>🏟</i><b>KLUB</b><small>Stadion va tarkib</small></button>
-   <button class="tile2" onclick="soon('TOPSHIRIQLAR')"><i>🎯</i><b>TOPSHIRIQ</b><small>Tez orada</small></button>
-  </div>
- </div>
-
- <nav class="bottomNav">
-  <button class="on" onclick="show('home')"><i>🏠</i>ASOSIY</button>
-  <button onclick="renderSquad();show('squad')"><i>📋</i>TARKIB</button>
-  <button onclick="mode='tour';show('teams')"><i>🏆</i>LIGA</button>
-  <button onclick="show('settings')"><i>⚙️</i>SOZLAMA</button>
- </nav>
-
+  <button class="playMain" onclick="show('teams')">▶ O‘YNASH</button>
 </section>
 
-<section id="modes" class="screen">
-  <h2>O‘YIN REJIMI</h2>
-  <div class="panel">
-    <button class="modeBtn" onclick="mode='quick';show('teams')"><strong>⚡ TEZKOR O‘YIN</strong><small>Bitta uchrashuv, AI raqibga qarshi</small></button>
-    <button class="modeBtn" onclick="mode='tour';show('teams')"><strong>🏆 TURNIR</strong><small>Kubok yo‘li: bosqichma-bosqich</small></button>
-    <button class="modeBtn" onclick="mode='quick';show('teams')"><strong>🎯 MASHG‘ULOT</strong><small>Erkin o‘ynab ko‘nikish</small></button>
-    <button class="back" onclick="show('home')">ORTGA</button>
-  </div>
-</section>
-
+<!-- 2) JAMOANI TANLASH -->
 <section id="teams" class="screen">
   <h2>JAMOANI TANLA</h2>
   <div class="panel">
@@ -70,35 +50,22 @@
     <button class="team" style="--tc:#c8102e" onclick="pickTeam('LIVERPOOL')">🔴 LIVERPOOL</button>
     <button class="team" style="--tc:#ef0107" onclick="pickTeam('ARSENAL')">🔴 ARSENAL</button>
     <button class="team" style="--tc:#dc052d" onclick="pickTeam('BAYERN MUNICH')">🔴 BAYERN MUNICH</button>
-    <button class="back" onclick="show('modes')">ORTGA</button>
+    <button class="back" onclick="show('home')">ORTGA</button>
   </div>
 </section>
 
-<section id="opponents" class="screen">
-  <h2>RAQIBNI TANLA</h2>
-  <div class="panel">
-    <p id="chosenTeam">JAMOA</p>
-    <p>FORMATSIYA:</p>
-    <button id="fm0" onclick="setFormation('4-4-2')">4-4-2</button>
-    <button id="fm1" onclick="setFormation('4-3-3')">4-3-3</button>
-    <button id="fm2" onclick="setFormation('3-5-2')">3-5-2</button>
-    <button onclick="renderSquad();show('squad')">📋 TARKIB</button>
-    <button id="goBtn" onclick="goStart()">🤖 AI JAMOA</button>
-    <button class="back" onclick="show('teams')">ORTGA</button>
-  </div>
-</section>
-
+<!-- 3) STADION KO'RINISHI (AI jamoaga qarshi) -->
 <section id="lineup" class="screen">
-  <h2>STADION VA TARKIBLAR</h2>
+  <h2>STADION</h2>
   <div id="matchInfo">REAL MADRID VS AI JAMOA</div>
   <div id="stadium"></div>
   <div class="panel">
-    <p>11 ASOSIY FUTBOLCHI VS 11 RAQIB</p>
     <button onclick="beginMatch()">O‘YINNI BOSHLASH</button>
-    <button class="back" onclick="matchActive=false;stop3D();show(mode==='tour'?'tour':'opponents')">ORTGA</button>
+    <button class="back" onclick="matchActive=false;stop3D();show('teams')">ORTGA</button>
   </div>
 </section>
 
+<!-- 4) O'YIN -->
 <section id="playing" class="screen">
   <div id="matchView">
     <div id="hud">
@@ -143,61 +110,26 @@
       <p id="endScore"></p>
       <p id="endReward" style="color:#edc45c;font-weight:bold"></p>
       <button id="endAgain" onclick="beginMatch()">QAYTA O‘YNASH</button>
-      <button id="endNext" style="display:none" onclick="tourContinue()">DAVOM ETISH</button>
+      <button id="endNext" style="display:none">DAVOM ETISH</button>
       <button onclick="leaveMatch('home')">ASOSIY MENYU</button>
     </div>
   </div>
 </section>
 
-<section id="tour" class="screen">
-  <h2 id="tourTitle">TURNIR</h2>
-  <div class="panel">
-    <pre id="tourInfo" style="white-space:pre-wrap;font-family:inherit;margin:0;line-height:1.5"></pre>
-    <button id="tourBtn" onclick="tourPlayNext()">O'YNASH</button>
-    <button class="back" onclick="mode='quick';show('home')">MENYUGA QAYTISH</button>
-  </div>
-</section>
-
-<section id="club" class="screen">
-  <h2>KLUB</h2>
-  <div class="panel">
-    <p>FOOTBALL ONLINE KLUBI</p>
-    <p>Klub darajasi: 1</p>
-    <p>Stadion: SANTIAGO BERNABÉU</p>
-    <button onclick="renderSquad();show('squad')">📋 TARKIB</button>
-    <button class="back" onclick="show('home')">ORTGA</button>
-  </div>
-</section>
-
-
-<section id="settings" class="screen">
-  <h2>SOZLAMALAR</h2>
-  <div class="panel">
-    <p>Til: O‘zbekcha</p>
-    <p>Grafika: 3D sinov</p>
-    <button id="btnSound" onclick="toggleSound()">OVOZ: YOQIQ</button>
-    <button id="btnDiff" onclick="cycleDiff()">QIYINLIK: O‘RTA</button>
-    <button class="back" onclick="show('home')">ORTGA</button>
-  </div>
-</section>
-
-<section id="soon" class="screen">
-  <h2 id="soonTitle">TEZ ORADA</h2>
-  <div class="panel">
-    <p style="text-align:center;font-size:56px;margin:24px 0 0">🚧</p>
-    <p style="text-align:center;color:#ccc;margin:0 0 12px">Bu bo‘lim tez orada qo‘shiladi.</p>
-    <button class="back" onclick="show('home')">ORTGA</button>
-  </div>
-</section>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js"></script>
-<script src="players.js"></script>
-<script src="stadium.js"></script>
-<script src="game.js?v=23"></script>
-<script src="squad.js?v=3"></script>
-<script src="online.js"></script>
-<script src="auth.js?v=10"></script>
+<script src="players.js?v=2"></script>
+<script src="stadium.js?v=2"></script>
+<script src="game.js?v=2"></script>
+<script>
+/* Jamoa tanlangach: darrov AI jamoaga qarshi stadion ochiladi */
+function pickTeam(team){
+  selectedTeam=team;
+  homeColor=TEAM_COLORS[team]||0xc9a13a;
+  awayColor=(homeColor===0xf4f4f4)?0x1f2f55:0xf1f1f1;
+  mode='quick';
+  oppName='AI JAMOA';
+  start3D();
+}
+</script>
 </body>
 </html>
