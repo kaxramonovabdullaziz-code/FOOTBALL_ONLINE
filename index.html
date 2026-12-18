@@ -48,77 +48,35 @@
 
 <div id="rotateAll"><i>📱</i>Telefonni yonboshlating<br><small style="font-weight:normal;color:#aaa;font-size:14px">O‘yin faqat yonbosh holatda ishlaydi</small></div>
 
-<!-- 1) BOSH SAHIFA: faqat O'YNASH tugmasi -->
+
+<!-- 1) BOSH SAHIFA -->
 <section id="home" class="screen active">
   <button class="playMain" onclick="goLandscape();show('leagues')">▶ O‘YNASH</button>
 </section>
-  
-const LEAGUE_TEAMS = {
-  'APL': [
-    'Arsenal',
-    'Manchester City',
-    'Brighton',
-    'Liverpool',
-    'Brentford',
-    'Hull City',
-    'Leeds United',
-    'Chelsea',
-    'Aston Villa',
-    'Newcastle United',
-    'Bournemouth',
-    'Tottenham',
-    'Everton',
-    'Nottingham Forest',
-    'Coventry City',
-    'Fulham',
-    'Sunderland',
-    'Ipswich Town',
-    'Manchester United',
-    'Crystal Palace'
-  ],
 
-  'LA LIGA': [
-    'Barcelona',
-    'Real Madrid',
-    'Atletico Madrid',
-    'Real Betis',
-    'Sevilla',
-    'Real Sociedad',
-    'Athletic Bilbao',
-    'Villarreal',
-    'Alaves',
-    'Racing Santander',
-    'Deportivo',
-    'Osasuna',
-    'Espanyol',
-    'Rayo Vallecano',
-    'Valencia',
-    'Celta Vigo',
-    'Levante',
-    'Getafe',
-    'Elche',
-    'Malaga'
-  ]
-};
-
-function selectLeague(league){
-  selectedLeague = league;
-
-  document.getElementById('leagueTitle').textContent =
-    league + ' — JAMOANI TANLA';
-
-  const list = document.getElementById('teamList');
-  const clubs = LEAGUE_TEAMS[league] || [];
-
-  list.innerHTML = clubs.map(name => `
-    <button class="team"
-      onclick="pickTeam('${name.toUpperCase()}')">
-      ⚽ ${name.toUpperCase()}
+<!-- 2) LIGA TANLASH -->
+<section id="leagues" class="screen">
+  <h2>LIGANI TANLANG</h2>
+  <div class="panel">
+    <button class="team" onclick="selectLeague('APL')">
+      🏴 APL — ANGLIYA
     </button>
-  `).join('');
+    <button class="team" onclick="selectLeague('LA LIGA')">
+      🇪🇸 LA LIGA — ISPANIYA
+    </button>
+    <button class="back" onclick="show('home')">ORTGA</button>
+  </div>
+</section>
 
-  show('teams');
-}
+<!-- 3) JAMOANI TANLASH -->
+<section id="teams" class="screen">
+  <h2 id="leagueTitle">JAMOANI TANLA</h2>
+  <div class="panel">
+    <div id="teamList"></div>
+    <button class="back" onclick="show('leagues')">ORTGA</button>
+  </div>
+</section>
+
   
 <!-- 2) JAMOANI TANLASH -->
 <section id="teams" class="screen">
