@@ -106,7 +106,8 @@ function saveSettings(){
 function toggleSound(){soundOn=!soundOn;saveSettings();refreshSettingsUI();}
 function cycleDiff(){difficulty=(difficulty+1)%3;saveSettings();refreshSettingsUI();}
 function updateCoins(){
-
+  const pc=document.getElementById('packCoins');
+  if(pc)pc.textContent='Tangalar: '+coins+' 🪙';
   const el=document.querySelector('.coins');
   if(el)el.textContent='🪙 '+String(coins).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
 }
@@ -1343,9 +1344,13 @@ const POOL=[
  ['Mbappé','FWD',91],['Haaland','FWD',91],['Vinícius Jr','FWD',90],['Yamal','FWD',89],['Bellingham','MID',90],['Rodri','MID',89],['Pedri','MID',88],
  ['Van Dijk','DEF',89],['Saliba','DEF',88],['Courtois','GK',89]
 ];
+const RAR_NAMES=['BRONZE','SILVER','GOLD','LEGEND'];
 const RAR_COL=['#b07a3c','#c0c6d0','#edc45c','#b46bff'];
 const RAR_ICON=['🥉','🥈','🥇','💎'];
-
+const SELL=[50,150,500,2000];
+const PACKS=[
+ {p:500,w:[80,18,2,0]},{p:1500,w:[30,58,11,1]},{p:4000,w:[0,40,52,8]},{p:10000,w:[0,10,55,35]}
+];
 let owned=[0,1,2,3,4,5,6,7,8,9,10];
 
 function rarityOf(r){return r>=88?3:(r>=80?2:(r>=70?1:0));}
@@ -1359,52 +1364,22 @@ function statsOf(c){
   const cl=x=>Math.max(30,Math.min(99,x));
   return {pace:cl(r+t[0]+v),shoot:cl(r+t[1]-v),pass:cl(r+t[2]+v),def:cl(r+t[3]-v)};
 }
-let manualLineup = {};
 
-function swapSquadPlayer(benchId, position) {
-  if (!manualLineup[formation]) {
-    manualLineup[formation] = {};
-  }
-
-  manualLineup[formation][position] = benchId;
-  renderSquad();
-    } 
-function buildLineup(f) {
-  const roles = ROLES[f];
-  const P = {gk:'GK', def:'DEF', mid:'MID', fwd:'FWD'};
-  const used = {};
-  const res = [];
-  const saved = manualLineup[f] || {};
-
-  roles.forEach((rl, index) => {
-    let best = saved[index];
-
-    if (best !== undefined && owned.includes(best) && !used[best]) {
-      used[best] = 1;
-      res.push(POOL[best]);
-      return;
-    }
-
-    best = -1;
-
-    owned.forEach(id => {
-      if (used[id] || !POOL[id] || POOL[id][1] !== P[rl]) return;
-      if (best < 0 || POOL[id][2] > POOL[best][2]) best = id;
+function buildLineup(f){
+  const roles=ROLES[f], P={gk:'GK',def:'DEF',mid:'MID',fwd:'FWD'}, used={}, res=[];
+  roles.forEach(rl=>{
+    let best=-1;
+    owned.forEach(id=>{
+      if(used[id]||POOL[id][1]!==P[rl])return;
+      if(best<0||POOL[id][2]>POOL[best][2])best=id;
     });
-
-    if (best < 0) {
-      owned.forEach(id => {
-        if (used[id] || !POOL[id]) return;
-        if (best < 0 || POOL[id][2] > POOL[best][2]) best = id;
-      });
-    }
-
-    if (best >= 0) {
-      used[best] = 1;
-      res.push(POOL[best]);
-    }
+    if(best<0)owned.forEach(id=>{
+      if(used[id])return;
+      if(best<0||POOL[id][2]>POOL[best][2])best=id;
+    });
+    used[best]=1;
+    res.push(POOL[best]);
   });
-
   return res;
 }
 
@@ -1432,15 +1407,46 @@ function updatePlName(){
 }
 
 function saveCards(){
-  try {
-    localStorage.setItem("fo_cards", JSON.stringify(owned));
-    localStorage.setItem("fo_coins", String(coins));
-  } catch(e) {}
-
-  if (typeof syncCardsToCloud === "function") {
-    syncCardsToCloud();
-  }
+  try{
+    localStorage.setItem('fo_cards',JSON.stringify(owned));
+    localStorage.setItem('fo_coins',String(coins));
+  }catch(e){}
 }
+
+function openPack(k){
+  const pk=PACKS[k], msg=document.getElementById('packMsg');
+  if(coins<pk.p){msg.textContent='TANGA YETARLI EMAS';return;}
+  msg.textContent='';
+  coins-=pk.p;
+  let refund=0;
+  const res=[];
+  for(let i=0;i<3;i++){
+    const r=Math.random()*100;
+    let tier=0,acc=0;
+    for(let t=0;t<4;t++){acc+=pk.w[t];if(r<acc){tier=t;break;}}
+    const cand=[];
+    POOL.forEach((c,id)=>{if(rarityOf(c[2])===tier)cand.push(id);});
+    const id=cand[(Math.random()*cand.length)|0];
+    const dup=owned.indexOf(id)>=0;
+    if(dup)refund+=SELL[tier];
+    else owned.push(id);
+    res.push({id:id,dup:dup,tier:tier});
+  }
+  coins+=refund;
+  saveCards();
+  updateCoins();
+  const box=document.getElementById('packCards');
+  box.innerHTML=res.map((x,i)=>{
+    const c=POOL[x.id];
+    return '<div class="pcard" style="--c:'+RAR_COL[x.tier]+';animation-delay:'+(i*.55)+'s"><b>'+c[2]+'</b><span>'+c[1]+' • '+RAR_NAMES[x.tier]+'</span><em>'+c[0]+'</em><small>'+(x.dup?'TAKROR +'+SELL[x.tier]+' 🪙':'YANGI! ✨')+'</small></div>';
+  }).join('');
+  document.getElementById('packInfo').textContent=refund?'Takror kartalar tangaga almashtirildi: +'+refund+' 🪙':'';
+  document.getElementById('packOverlay').classList.add('show');
+}
+function closePack(){
+  document.getElementById('packOverlay').classList.remove('show');
+}
+
 
 function renderSquad(){
   const lu=buildLineup(formation);
@@ -1492,27 +1498,24 @@ function renderSquad(){
     <div class="player-card-grid">
   `;
 
-bench.forEach(id=>{
-  const c=POOL[id];
+  bench.forEach(id=>{
+    const c=POOL[id];
+    html+=`
+      <div class="player-card">
+        <div class="card-rating">${c[2]}</div>
+        <div class="card-icon">⚽</div>
+        <div class="card-name">${c[0]}</div>
+        <div class="card-club">${c[1]}</div>
+        <div class="card-rarity">${RAR_ICON[rarityOf(c[2])]}</div>
+      </div>
+    `;
+  });
 
-  html+=`
-    <div class="player-card"
-         onclick="chooseSwapPlayer(${id})"
-         style="cursor:pointer">
-      <div class="card-rating">${c[2]}</div>
-      <div class="card-icon">⚽</div>
-      <div class="card-name">${c[0]}</div>
-      <div class="card-club">${c[1]}</div>
-      <div class="card-rarity">${RAR_ICON[rarityOf(c[2])]}</div>
-      <p>🔄 ALMASHTIRISH</p>
-    </div>
+  html+=`</div>
+    <p>KARTALAR: ${owned.length} / ${POOL.length}</p>
   `;
-});
 
-html+='</div>';
-
-const squad=document.getElementById('squadContent');
-if(squad) squad.innerHTML=html;
+  document.getElementById('squadInfo').innerHTML=html;
 }
 
 
@@ -1699,264 +1702,6 @@ function resetScores(){
   if(board) board.textContent = '0 ▾ 0';
 }
 
-// ===== Gol nishonlash va futbolchi animatsiyalari =====
-
-const SIG_EMO={'Mbappe':'cross','Haaland':'meditate','Vinicius Jr':'samba','Bellingham':'wide','Salah':'wide','Kane':'knee','Yamal':'flip','Rodrygo':'samba','Lautaro':'knee','Gakpo':'siu','Nico Williams':'flip','Musiala':'flip','Saka':'shush','Foden':'cross','Raphinha':'samba','Lewandowski':'shush','Havertz':'run','Modric':'wide','Shomurodov':'siu','Masharipov':'knee','Fayzullaev':'flip'};
-
-const EMO_LIST=['siu','cross','knee','meditate','flip','samba','wide','run','shush'];
-
-function animatePlayers(dt){
-  if(dt<=0)return;
-  homePlayers.concat(awayPlayers).concat(referee?[referee]:[]).forEach(p=>{
-    const u=p.userData;
-    if(!u.legL)return;
-    if(u.lx===undefined){u.lx=p.position.x;u.lz=p.position.z;}
-    const dx=p.position.x-u.lx, dz=p.position.z-u.lz;
-    u.lx=p.position.x;u.lz=p.position.z;
-    const sp=Math.min(22,Math.hypot(dx,dz)/dt);
-    u.sw+=(Math.min(1,sp/9)-u.sw)*Math.min(1,dt*10);
-    u.ph+=sp*dt*1.15;
-    const s=Math.sin(u.ph)*u.sw*.95;
-    u.legL.rotation.x=s;
-    u.legR.rotation.x=-s;
-    u.armL.rotation.x=-s*.9;
-    u.armR.rotation.x=s*.9;
-    u.upper.rotation.x=-u.sw*.12;
-    if(u.throwing){u.armL.rotation.x=u.armR.rotation.x=2.9;u.upper.rotation.x=-.25;}
-    else if(u.throwT>0){u.throwT=Math.max(0,u.throwT-dt);const k=1-u.throwT/.3;u.armL.rotation.x=u.armR.rotation.x=2.9-k*2.4;u.upper.rotation.x=.2*k;}
-    if(u.kickT>0){
-      u.kickT=Math.max(0,u.kickT-dt);
-      const t=1-u.kickT/.28;
-      u.legR.rotation.x=Math.sin(t*Math.PI)*1.3;
-      u.upper.rotation.x=.1;
-    }
-    if(celeb&&state==='goal'){try{emotePose(p,u,celeb);}catch(e){}}
-  });
-}
-
-function plain(s){return s.normalize?s.normalize('NFD').replace(/[̀-ͯ]/g,''):s;}
-
-function turnTo(p,tg,dt,r){
-  let d=tg-p.rotation.y;
-  d=Math.atan2(Math.sin(d),Math.cos(d));
-  p.rotation.y+=d*Math.min(1,dt*r);
-}
-
-function emoteFor(p){
-  const u=p.userData, c=u.card;
-  const k=plain(c?c[0]:(u.team+'#'+u.idx));
-  if(SIG_EMO[k])return SIG_EMO[k];
-  let h=0;
-  for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))%997;
-  return EMO_LIST[h%EMO_LIST.length];
-}
-
-function resetPose(p){
-  const u=p.userData;
-  if(!u||!u.legL)return;
-  p.rotation.order='XYZ';
-  p.position.y=0;p.rotation.x=0;p.rotation.z=0;
-  u.upper.rotation.set(0,0,0);
-  u.legL.rotation.set(0,0,0);u.legR.rotation.set(0,0,0);
-  u.armL.rotation.set(0,0,-.1);u.armR.rotation.set(0,0,.1);
-  u.cheer=false;
-}
-
-function emotePose(p,u,C){
-  const t=C.t;
-  if(p!==C.p){
-    if(u.cheer){
-      u.armL.rotation.z=-2.5;u.armR.rotation.z=2.5;
-      u.upper.rotation.x=-.12;
-      const d=Math.hypot(p.position.x-C.p.position.x,p.position.z-C.p.position.z);
-      p.position.y=d<4?Math.abs(Math.sin(t*10+u.idx*1.7))*.35:0;
-    }
-    return;
-  }
-  const RUN=1.3, s=t-RUN, k=C.kind;
-  u.armL.rotation.z=-.1;u.armR.rotation.z=.1;
-  u.legL.rotation.z=0;u.legR.rotation.z=0;u.upper.rotation.z=0;
-  if(s<0){
-    u.armL.rotation.z=-2.6;u.armR.rotation.z=2.6;
-    u.upper.rotation.x=-.18;
-    return;
-  }
-  const ps=Math.max(0,s-.4);
-  p.position.y=0;p.rotation.x=0;
-  if(k==='siu'){
-    const j=Math.min(1,ps/.8);
-    if(j<1){
-      p.position.y=Math.sin(Math.PI*j)*1.7;
-      p.rotation.y=Math.PI/2+j*Math.PI*2;
-      u.legL.rotation.x=.5;u.legR.rotation.x=.5;
-      u.armL.rotation.z=-2.7;u.armR.rotation.z=2.7;
-    }else{
-      p.rotation.y=Math.PI/2;
-      u.armL.rotation.z=-1.35;u.armR.rotation.z=1.35;
-      u.upper.rotation.x=-.22;
-      u.legL.rotation.z=-.25;u.legR.rotation.z=.25;
-    }
-  }else if(k==='cross'){
-    u.armL.rotation.x=1.25;u.armL.rotation.z=.85;
-    u.armR.rotation.x=1.25;u.armR.rotation.z=-.85;
-    u.upper.rotation.x=-.14;
-    u.legL.rotation.z=-.12;u.legR.rotation.z=.12;
-  }else if(k==='meditate'){
-    const d=Math.min(1,ps/.5);
-    p.position.y=-.95*d;
-    u.legL.rotation.x=1.45*d;u.legR.rotation.x=1.45*d;
-    u.legL.rotation.z=-.5*d;u.legR.rotation.z=.5*d;
-    u.armL.rotation.x=.9*d;u.armR.rotation.x=.9*d;
-    u.armL.rotation.z=-.3;u.armR.rotation.z=.3;
-    u.upper.rotation.x=0;
-  }else if(k==='knee'){
-    p.position.y=-.6*Math.min(1,s/.2);
-    u.legL.rotation.x=1.1;u.legR.rotation.x=1.1;
-    u.upper.rotation.x=-.35;
-    u.armL.rotation.z=-2.6+Math.sin(ps*8)*.2;
-    u.armR.rotation.z=2.6-Math.sin(ps*8)*.2;
-  }else if(k==='flip'){
-    p.rotation.order='YXZ';
-    const j=Math.min(1,ps/1.1);
-    if(j<1){
-      p.position.y=Math.sin(Math.PI*j)*4.2;
-      p.rotation.x=j*Math.PI*2;
-      u.legL.rotation.x=1.3;u.legR.rotation.x=1.3;
-      u.armL.rotation.z=-1.2;u.armR.rotation.z=1.2;
-    }else{
-      p.rotation.x=0;
-      u.armL.rotation.z=-2.6;u.armR.rotation.z=2.6;
-      u.upper.rotation.x=-.2;
-    }
-  }else if(k==='samba'){
-    const w=Math.sin(ps*11);
-    p.rotation.y=Math.PI/2+Math.sin(ps*2)*.8;
-    p.position.y=Math.abs(w)*.18;
-    u.upper.rotation.z=w*.2;
-    u.legL.rotation.x=w*.7;u.legR.rotation.x=-w*.7;
-    u.armL.rotation.x=1.3+w*.5;u.armR.rotation.x=1.3-w*.5;
-    u.armL.rotation.z=-.5;u.armR.rotation.z=.5;
-  }else if(k==='wide'){
-    p.rotation.y=Math.PI/2+Math.sin(ps*1.6)*.6;
-    u.armL.rotation.z=-1.55;u.armR.rotation.z=1.55;
-    u.upper.rotation.x=-.2;
-    p.position.y=Math.abs(Math.sin(ps*5))*.12;
-  }else if(k==='run'){
-    u.armL.rotation.z=-2.6+Math.sin(t*9)*.25;
-    u.armR.rotation.z=2.6-Math.sin(t*9)*.25;
-    p.position.y=Math.abs(Math.sin(t*9))*.2;
-  }else if(k==='shush'){
-    u.armR.rotation.x=2.55;u.armR.rotation.z=.15;
-    u.armL.rotation.x=.2;u.armL.rotation.z=-.6;
-    u.upper.rotation.x=-.05;
-  }
-}
-
 loadSettings();
 setFormation(formation);
 updateCoins();
-
-// SUPABASEDAN TANGALARNI YUKLASH
-async function loadCloudCoins() {
-  const { data: userData } = await supabaseClient.auth.getUser();
-  if (!userData.user) return;
-
-  const { data: profile, error } = await supabaseClient
-    .from("profiles")
-    .select("coins")
-    .eq("id", userData.user.id)
-    .maybeSingle();
-
-  if (error) {
-    console.error("Tangalarni yuklash xatosi:", error);
-    return;
-  }
-
-  if (!profile) return;
-
-  coins = Number(profile.coins || 0);
-
-  localStorage.setItem("fo_coins", String(coins));
-  updateCoins();
-}
-// SUPABASE BULUTLI KARTALAR
-async function loadCloudCards() {
-  const { data: userData } = await supabaseClient.auth.getUser();
-  if (!userData.user) return;
-
-  const { data: players, error: pError } = await supabaseClient
-    .from("players")
-    .select("id,name");
-
-  if (pError) {
-    console.error(pError);
-    return;
-  }
-
-  const { data: rows, error } = await supabaseClient
-    .from("player_inventory")
-    .select("player_id")
-    .eq("user_id", userData.user.id);
-
-  if (error) {
-    console.error(error);
-    return;
-  }
-
-  const nameToIndex = new Map(
-    POOL.map((player, index) => [player[0], index])
-  );
-
-  if (rows.length > 0) {
-    const cloudOwned = rows
-      .map(row => {
-        const player = players.find(p => p.id === row.player_id);
-        return player ? nameToIndex.get(player.name) : undefined;
-      })
-      .filter(Number.isInteger);
-
-    if (cloudOwned.length) {
-      owned = [...new Set(cloudOwned)];
-      saveCards();
-      if (typeof renderSquad === "function") renderSquad();
-    }
-  } else {
-    await syncCardsToCloud();
-  }
-}
-
-// KARTALARNI BAZAGA SAQLASH
-async function syncCardsToCloud() {
-  const { data: userData } = await supabaseClient.auth.getUser();
-  if (!userData.user) return;
-
-  const { data: players, error } = await supabaseClient
-    .from("players")
-    .select("id,name");
-
-  if (error) {
-    console.error(error);
-    return;
-  }
-
-  const records = owned
-    .map(index => {
-      const player = players.find(p => p.name === POOL[index]?.[0]);
-      return player
-        ? { user_id: userData.user.id, player_id: player.id }
-        : null;
-    })
-    .filter(Boolean);
-
-  if (!records.length) return;
-
-  const { error: saveError } = await supabaseClient
-    .from("player_inventory")
-    .upsert(records, {
-      onConflict: "user_id,player_id",
-      ignoreDuplicates: true
-    });
-
-  if (saveError) console.error(saveError);
-}
-
