@@ -84,30 +84,55 @@
   </button>
 </section>
 
+
 <!-- 2) LIGA TANLASH -->
-<section id="leagues" class="screen">
-  <h2>LIGANI TANLANG</h2>
-  <div class="panel">
-    <button class="team" onclick="selectLeague('APL')">
-      🏴 APL — ANGLIYA
-    </button>
-
-    <button class="team" onclick="selectLeague('LA LIGA')">
-      🇪🇸 LA LIGA — ISPANIYA
-    </button>
-
-    <button class="back" onclick="show('home')">ORTGA</button>
+<section id="leagues" class="screen league-screen">
+  <div class="league-heading">
+    <div class="league-kicker">FOOTBALL ONLINE • CAREER MODE</div>
+    <h2>LIGANI TANLANG</h2>
+    <p>Qaysi chempionatda o‘ynashni xohlaysiz?</p>
   </div>
+
+  <div class="league-grid">
+    <button class="league-card league-apl" onclick="selectLeague('APL')">
+      <span class="league-flag">🏴</span>
+      <span class="league-symbol">♛</span>
+      <b>PREMIER LEAGUE</b>
+      <small>ANGLIYA • 20 KLUB</small>
+      <span class="league-select">TANLASH</span>
+    </button>
+
+    <button class="league-card league-laliga" onclick="selectLeague('LA LIGA')">
+      <span class="league-flag">🇪🇸</span>
+      <span class="league-symbol">◉</span>
+      <b>LALIGA</b>
+      <small>ISPANIYA • 20 KLUB</small>
+      <span class="league-select">TANLASH</span>
+    </button>
+  </div>
+
+  <button class="back league-back" onclick="show('home')">← ORTGA</button>
 </section>
 
 <!-- 3) JAMOANI TANLASH -->
-<section id="teams" class="screen">
-  <h2 id="leagueTitle">JAMOANI TANLA</h2>
-  <div class="panel">
-    <div id="teamList"></div>
-    <button class="back" onclick="show('leagues')">ORTGA</button>
+<section id="teams" class="screen clubs-screen">
+  <div class="clubs-top">
+    <div class="league-kicker">FOOTBALL ONLINE • CLUB SELECTION</div>
+    <h2 id="leagueTitle">JAMOANI TANLA</h2>
+    <p>Klubni tanlang va mavsumni boshlang</p>
   </div>
+
+  <div class="clubs-label">
+    ⚽ KLUBLAR <span id="clubCount">20 TA KLUB</span>
+  </div>
+
+  <div id="teamList"></div>
+
+  <button class="back clubs-back" onclick="show('leagues')">
+    ← LIGALARGA QAYTISH
+  </button>
 </section>
+
 
 <!-- 4) STADION -->
 <section id="lineup" class="screen">
