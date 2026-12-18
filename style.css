@@ -691,3 +691,10 @@ body {
     gap:9px;
   }
 }
+.league-logo{
+  width:110px;
+  height:100px;
+  object-fit:contain;
+  display:block;
+  margin:12px auto;
+}
