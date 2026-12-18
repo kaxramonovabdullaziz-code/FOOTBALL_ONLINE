@@ -406,6 +406,8 @@ function buildTeams(){
   // Hakam
   referee=createPlayer(0,6,{kit:0xf2e600,accent:0x111111,skin:0xe0ac69,hair:0x2b1b10,shorts:0x111111,socks:0x111111,boot:0x111111,num:'',numColor:0x000000});
   referee.userData.idx=20;
+   loadFootballerModel();
+applyFootballerModels();
 }
 
 // ---------- FUTBOLCHI ANIMATSIYASI ----------
