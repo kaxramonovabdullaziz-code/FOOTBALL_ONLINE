@@ -275,7 +275,8 @@ const LEAGUE_TEAMS = {
 
 /* LIGA TANLANGANDA JAMOALARNI CHIQARISH */
 
-function selectLeague(league){
+
+async function selectLeague(league){
   selectedLeague = league;
 
   const title = document.getElementById('leagueTitle');
@@ -286,73 +287,64 @@ function selectLeague(league){
 
   const clubs = LEAGUE_TEAMS[league] || [];
 
-  const clubColors = {
-    'Arsenal':'#db0007',
-    'Aston Villa':'#670e36',
-    'Bournemouth':'#da291c',
-    'Brentford':'#e30613',
-    'Brighton':'#0057b8',
-    'Chelsea':'#034694',
-    'Coventry City':'#75b5e8',
-    'Crystal Palace':'#1b458f',
-    'Everton':'#003399',
-    'Fulham':'#ffffff',
-    'Hull City':'#f5a623',
-    'Ipswich Town':'#0054a6',
-    'Leeds United':'#ffcd00',
-    'Liverpool':'#c8102e',
-    'Manchester City':'#6cabdd',
-    'Manchester United':'#da291c',
-    'Newcastle United':'#eeeeee',
-    'Nottingham Forest':'#dd0000',
-    'Sunderland':'#eb172b',
-    'Tottenham':'#ffffff',
-    'Alaves':'#00529f',
-    'Athletic Bilbao':'#ee2523',
-    'Atletico Madrid':'#cb3524',
-    'Barcelona':'#a50044',
-    'Celta Vigo':'#8ac3e6',
-    'Deportivo':'#0077c8',
-    'Elche':'#008b48',
-    'Espanyol':'#007fc8',
-    'Getafe':'#005999',
-    'Levante':'#d71920',
-    'Malaga':'#168bd1',
-    'Osasuna':'#d71920',
-    'Racing Santander':'#008c45',
-    'Rayo Vallecano':'#e32636',
-    'Real Betis':'#00954c',
-    'Real Madrid':'#ffffff',
-    'Real Sociedad':'#0067a5',
-    'Sevilla':'#d71920',
-    'Valencia':'#ffffff',
-    'Villarreal':'#ffdf00'
-  };
-
-  list.innerHTML = clubs.map(name => {
-    const color = clubColors[name] || '#c9a13a';
-    const initials = name.split(' ')
-      .map(part => part[0])
-      .join('')
-      .slice(0,3);
-
-    return `
-      <button class="team club-card"
-        style="--club-color:${color}"
-        onclick="pickTeam('${name.toUpperCase()}')">
-
-        <span class="club-radio"></span>
-        <span class="club-crest">${initials}</span>
-        <b>${name}</b>
-        <small>KLUBNI TANLASH</small>
-      </button>
-    `;
-  }).join('');
-
-  if(count) count.textContent = clubs.length + ' TA KLUB';
-
+  list.innerHTML = '<p>Klub logotiplari yuklanmoqda...</p>';
   show('teams');
+
+  try {
+    if(!window.clubLogoData){
+      const response = await fetch(
+        'https://gist.githubusercontent.com/BabaProMessi/5865807334d8d3e9b6b7dfe9c08e9a04/raw/gistfile1.txt'
+      );
+
+      if(!response.ok) throw new Error('Logotiplar yuklanmadi');
+
+      window.clubLogoData = await response.json();
+    }
+
+    const aliases = {
+      'Alaves':'Deportivo Alavés',
+      'Athletic Bilbao':'Athletic Club Bilbao',
+      'Deportivo':'Deportivo La Coruña',
+      'Ipswich Town':'Ipswich'
+    };
+
+    const normalize = value =>
+      value.toLowerCase().normalize('NFD')
+        .replace(/[\u0300-\u036f]/g,'')
+        .replace(/[^a-z0-9]/g,'');
+
+    list.innerHTML = clubs.map(name => {
+      const searchName = aliases[name] || name;
+
+      const club = window.clubLogoData.find(item =>
+        normalize(item.name) === normalize(searchName)
+      );
+
+      const logo = club ? `
+        <img class="club-real-logo"
+             src="${club.logo}"
+             alt="${name}"
+             loading="lazy"
+             onerror="this.style.display='none'">
+      ` : '<span class="club-crest">⚽</span>';
+
+      return `
+        <button class="team club-card"
+          onclick="pickTeam('${name.toUpperCase()}')">
+          ${logo}
+          <b>${name}</b>
+          <small>KLUBNI TANLASH</small>
+        </button>
+      `;
+    }).join('');
+
+    if(count) count.textContent = clubs.length + ' TA KLUB';
+
+  } catch(error) {
+    list.innerHTML = '<p>Logotiplarni yuklashda xatolik. Internetni tekshiring.</p>';
+  }
 }
+
 
 
 /* EKRANNI YONBOSH HOLATGA O‘TKAZISH */
