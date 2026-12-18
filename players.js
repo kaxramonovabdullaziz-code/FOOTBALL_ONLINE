@@ -436,15 +436,31 @@ function animatePlayers(dt){
   if(dt<=0)return;
   homePlayers.concat(awayPlayers).concat(referee?[referee]:[]).forEach(p=>{
     const u=p.userData;
-     if(u.modelMixer){
-  u.modelMixer.update(dt);
-  return;
+     
      }
     if(!u.legL)return;
     if(u.lx===undefined){u.lx=p.position.x;u.lz=p.position.z;}
     const dx=p.position.x-u.lx, dz=p.position.z-u.lz;
     u.lx=p.position.x;u.lz=p.position.z;
     const sp=Math.min(22,Math.hypot(dx,dz)/dt);
+   // HAQIQIY FUTBOLCHI: YURISH VA YUGURISH
+if(u.modelMixer){
+  const actions=u.modelActions;
+  let next = sp < 0.35 ? 'idle' : sp < 4.5 ? 'walk' : 'run';
+
+  if(!actions[next]) next='idle';
+
+  if(actions[next] && u.currentAction !== next){
+    if(u.currentAction && actions[u.currentAction]){
+      actions[u.currentAction].fadeOut(0.2);
+    }
+    actions[next].reset().fadeIn(0.2).play();
+    u.currentAction=next;
+  }
+
+  u.modelMixer.update(dt);
+  return;
+}
     u.sw+=(Math.min(1,sp/9)-u.sw)*Math.min(1,dt*10);
     u.ph+=sp*dt*1.15;
     const s=Math.sin(u.ph)*u.sw*.95;
