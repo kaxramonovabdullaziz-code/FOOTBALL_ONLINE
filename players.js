@@ -303,7 +303,8 @@ function roleOf(i,f){return ROLES[f][i];}
 function buildTeams(){
   _matCache={};_geoCache={};_texCache={};_blobMat=null;
 
-   const lu=buildLineup(formation);
+   const
+      lu=buildLineup(formation);
  
    homePlayers=[];
   awayPlayers=[];
