@@ -8,7 +8,7 @@
 <style>
 /* ===== Sodda bosh sahifa: fon rasm + o'rtada bitta tugma ===== */
 #home{
-  background:#05080f url("background.jpg") center center / cover no-repeat !important;
+  background:#05080f url("fon.jpg") center center / cover no-repeat !important;
   padding:0 !important;
   min-height:100vh;
   min-height:100dvh;
@@ -31,13 +31,26 @@
   cursor:pointer;
 }
 #home .playMain:active{transform:scale(.96)}
+
+/* ===== Telefon tik turganda: "yonboshlating" yozuvi ===== */
+#rotateAll{
+  display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:99999;
+  background:#05080f;color:#edc45c;text-align:center;
+  flex-direction:column;align-items:center;justify-content:center;
+  font-family:Arial,sans-serif;font-weight:bold;font-size:20px;padding:20px;
+}
+#rotateAll i{font-style:normal;font-size:72px;display:block;margin-bottom:14px;animation:rotPhone 2s ease-in-out infinite}
+@keyframes rotPhone{0%,25%{transform:rotate(0)}65%,100%{transform:rotate(90deg)}}
+@media (orientation:portrait){#rotateAll{display:flex}}
 </style>
 </head>
 <body>
 
+<div id="rotateAll"><i>📱</i>Telefonni yonboshlating<br><small style="font-weight:normal;color:#aaa;font-size:14px">O‘yin faqat yonbosh holatda ishlaydi</small></div>
+
 <!-- 1) BOSH SAHIFA: faqat O'YNASH tugmasi -->
 <section id="home" class="screen active">
-  <button class="playMain" onclick="show('teams')">▶ O‘YNASH</button>
+  <button class="playMain" onclick="goLandscape();show('teams')">▶ O‘YNASH</button>
 </section>
 
 <!-- 2) JAMOANI TANLASH -->
@@ -121,6 +134,19 @@
 <script src="stadium.js?v=2"></script>
 <script src="game.js?v=2"></script>
 <script>
+/* Butun ekranga chiqib, yonbosh holatga qulflash (tugma bosilganda ishlaydi) */
+function goLandscape(){
+  try{
+    var d=document.documentElement;
+    var lock=function(){try{screen.orientation.lock('landscape').catch(function(){});}catch(e){}};
+    var f=d.requestFullscreen||d.webkitRequestFullscreen;
+    if(f&&!document.fullscreenElement){
+      var r=f.call(d);
+      if(r&&r.then)r.then(lock).catch(function(){});
+    }else lock();
+  }catch(e){}
+}
+
 /* Jamoa tanlangach: darrov AI jamoaga qarshi stadion ochiladi */
 function pickTeam(team){
   selectedTeam=team;
