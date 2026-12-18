@@ -122,15 +122,10 @@ function selectLeague(league){
   
 <!-- 2) JAMOANI TANLASH -->
 <section id="teams" class="screen">
-  <h2>JAMOANI TANLA</h2>
+  <h2 id="leagueTitle">JAMOANI TANLA</h2>
   <div class="panel">
-    <button class="team" style="--tc:#f4f4f4" onclick="pickTeam('REAL MADRID')">⚪ REAL MADRID</button>
-    <button class="team" style="--tc:#a50044" onclick="pickTeam('BARCELONA')">🔵 BARCELONA</button>
-    <button class="team" style="--tc:#6cabdd" onclick="pickTeam('MANCHESTER CITY')">🔷 MANCHESTER CITY</button>
-    <button class="team" style="--tc:#c8102e" onclick="pickTeam('LIVERPOOL')">🔴 LIVERPOOL</button>
-    <button class="team" style="--tc:#ef0107" onclick="pickTeam('ARSENAL')">🔴 ARSENAL</button>
-    <button class="team" style="--tc:#dc052d" onclick="pickTeam('BAYERN MUNICH')">🔴 BAYERN MUNICH</button>
-    <button class="back" onclick="show('home')">ORTGA</button>
+    <div id="teamList"></div>
+    <button class="back" onclick="show('leagues')">ORTGA</button>
   </div>
 </section>
 
