@@ -415,6 +415,10 @@ function animatePlayers(dt){
   if(dt<=0)return;
   homePlayers.concat(awayPlayers).concat(referee?[referee]:[]).forEach(p=>{
     const u=p.userData;
+     if(u.modelMixer){
+  u.modelMixer.update(dt);
+  return;
+     }
     if(!u.legL)return;
     if(u.lx===undefined){u.lx=p.position.x;u.lz=p.position.z;}
     const dx=p.position.x-u.lx, dz=p.position.z-u.lz;
