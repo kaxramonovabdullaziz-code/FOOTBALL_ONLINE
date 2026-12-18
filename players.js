@@ -20,6 +20,7 @@ function loadFootballerModel(){
     gltf => {
       footballerGLB = gltf;
       console.log('Haqiqiy futbolchi modeli yuklandi!');
+applyFootballerModels();
     },
     undefined,
     error => {
@@ -27,6 +28,51 @@ function loadFootballerModel(){
       console.error('Futbolchi modeli yuklanmadi:', error);
     }
   );
+}
+// HAQIQIY MODELNI FUTBOLCHILARGA ULASH
+function applyFootballerModels(){
+  if(!footballerGLB) return;
+
+  const allPlayers = homePlayers.concat(awayPlayers);
+  if(referee) allPlayers.push(referee);
+
+  allPlayers.forEach(player=>{
+    const u = player.userData;
+    if(u.realModel) return;
+
+    const model = THREE.SkeletonUtils
+      ? THREE.SkeletonUtils.clone(footballerGLB.scene)
+      : footballerGLB.scene.clone(true);
+
+    const box = new THREE.Box3().setFromObject(model);
+    const size = box.getSize(new THREE.Vector3());
+    const center = box.getCenter(new THREE.Vector3());
+
+    const scale = 3.3 / Math.max(size.y, 0.01);
+    model.scale.setScalar(scale);
+    model.position.set(
+      -center.x * scale,
+      -box.min.y * scale,
+      -center.z * scale
+    );
+
+    player.add(model);
+    u.realModel = model;
+
+    // Eski odam shaklidagi qismlarni yashirish
+    ['legL','legR','upper'].forEach(key=>{
+      if(u[key]) u[key].visible = false;
+    });
+
+    player.children.forEach(child=>{
+      if(child !== model && child.geometry &&
+         child.geometry.type !== 'CircleGeometry'){
+        child.visible = false;
+      }
+    });
+  });
+
+  console.log('Haqiqiy futbolchilar maydonga joylandi!');
 }
 function mat(c,r){
   const k=c+'_'+(r||.75);
