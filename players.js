@@ -303,7 +303,9 @@ function roleOf(i,f){return ROLES[f][i];}
 function buildTeams(){
   _matCache={};_geoCache={};_texCache={};_blobMat=null;
 
-  homePlayers=[];
+   const lu=buildLineup(formation);
+ 
+   homePlayers=[];
   awayPlayers=[];
   FORMS[formation].forEach((p,i)=>{
     const g=createPlayer(p[0],p[1],styleFor(i,'home',lu[i]&&lu[i][3]));
@@ -317,7 +319,7 @@ function buildTeams(){
     awayPlayers.push(g);
   });
 
-  const lu=buildLineup(formation);
+  
   homePlayers.forEach((g,i)=>{
     g.userData.card=lu[i];
     g.userData.st=statsOf(lu[i]);
