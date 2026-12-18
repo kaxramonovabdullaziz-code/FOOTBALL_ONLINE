@@ -43,24 +43,6 @@
 @keyframes rotPhone{0%,25%{transform:rotate(0)}65%,100%{transform:rotate(90deg)}}
 @media (orientation:portrait){#rotateAll{display:flex}}
 </style>
-<script>
-/* VAQTINCHALIK TEKSHIRUV: xatolarni ekranda ko'rsatadi (keyin olib tashlaymiz) */
-window.__e=[];
-window.addEventListener('error',function(e){
-  var t=e.target;
-  if(t&&t!==window&&(t.src||t.href))window.__e.push('YUKLANMADI: '+(t.src||t.href));
-  else window.__e.push('XATO: '+e.message+' ('+String(e.filename||'').split('/').pop()+':'+e.lineno+')');
-},true);
-window.addEventListener('load',function(){
-  var chk=[['THREE',typeof THREE],['show (game.js)',typeof show],['createPlayer (players.js)',typeof createPlayer],['buildStadium (stadium.js)',typeof buildStadium],['goLandscape (index)',typeof goLandscape]];
-  var bad=chk.filter(function(c){return c[1]==='undefined';});
-  var b=document.createElement('div');
-  b.style.cssText='position:fixed;left:6px;bottom:6px;z-index:100000;max-width:90%;background:rgba(0,0,0,.85);color:#fff;font:11px/1.4 monospace;padding:6px 8px;border:1px solid '+(bad.length||window.__e.length?'#f55':'#4c4')+';border-radius:6px;white-space:pre-wrap';
-  b.textContent=(bad.length||window.__e.length?'MUAMMO BOR\n':'HAMMASI YUKLANDI\n')+bad.map(function(c){return 'YO‘Q: '+c[0];}).concat(window.__e).join('\n');
-  b.onclick=function(){b.remove();};
-  document.body.appendChild(b);
-});
-</script>
 </head>
 <body>
 
