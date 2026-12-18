@@ -1465,8 +1465,8 @@ function closePack(){
   document.getElementById('packOverlay').classList.remove('show');
 }
 
-
 function renderSquad(){
+  const roster=getClubRoster();
   const lu=buildLineup(formation);
   const roles=ROLES[formation];
   let sum=0;
@@ -1482,19 +1482,17 @@ function renderSquad(){
 
   lu.forEach((c,i)=>{
     sum+=c[2];
-    inXI[POOL.indexOf(c)]=1;
+    inXI[roster.indexOf(c)]=1;
     const st=statsOf(c);
-    const rating=c[2];
-    const rarity=RAR_ICON[rarityOf(rating)];
 
     html+=`
       <div class="player-card">
-        <div class="card-rating">${rating}</div>
+        <div class="card-rating">${c[2]}</div>
         <div class="card-position">${roles[i]}</div>
         <div class="card-icon">⚽</div>
         <div class="card-name">${c[0]}</div>
         <div class="card-club">${c[1]}</div>
-        <div class="card-rarity">${rarity}</div>
+        <div class="card-rarity">${RAR_ICON[rarityOf(c[2])]}</div>
         <div class="card-stats">
           <span>TEZ ${st.pace}</span>
           <span>ZAR ${st.shoot}</span>
@@ -1504,11 +1502,12 @@ function renderSquad(){
     `;
   });
 
-  const bench=owned
-    .filter(id=>!inXI[id])
-    .sort((a,b)=>POOL[b][2]-POOL[a][2]);
+  const bench=roster
+    .filter((c,i)=>!inXI[i])
+    .sort((a,b)=>b[2]-a[2]);
 
-  html+=`</div>
+  html+=`
+    </div>
     <div class="squad-rating">
       JAMOA REYTINGI: ${Math.round(sum/11)}
     </div>
@@ -1516,8 +1515,7 @@ function renderSquad(){
     <div class="player-card-grid">
   `;
 
-  bench.forEach(id=>{
-    const c=POOL[id];
+  bench.forEach(c=>{
     html+=`
       <div class="player-card">
         <div class="card-rating">${c[2]}</div>
@@ -1529,8 +1527,9 @@ function renderSquad(){
     `;
   });
 
-  html+=`</div>
-    <p>KARTALAR: ${owned.length} / ${POOL.length}</p>
+  html+=`
+    </div>
+    <p>FUTBOLCHILAR: ${roster.length}</p>
   `;
 
   document.getElementById('squadInfo').innerHTML=html;
