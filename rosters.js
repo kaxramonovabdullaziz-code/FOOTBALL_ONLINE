@@ -1,6 +1,6 @@
 const CLUB_ROSTERS = {
   "ARSENAL": [
-    ["David Raya","GK",88],
+    ["David Raya","GK",88,22],
     ["Kepa Arrizabalaga","GK",82],
     ["Illan Meslier","GK",79],
     ["Jack Porter","GK",65],
