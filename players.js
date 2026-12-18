@@ -5,7 +5,29 @@
    ============================================================ */
 
 let _matCache={}, _geoCache={}, _texCache={}, _blobMat=null;
+// HAQIQIY FUTBOLCHI MODELI
+let footballerGLB = null;
+let footballerLoading = false;
 
+function loadFootballerModel(){
+  if(footballerGLB || footballerLoading) return;
+  footballerLoading = true;
+
+  const loader = new THREE.GLTFLoader();
+
+  loader.load(
+    'https://raw.githubusercontent.com/kaxramonovabdullaziz-code/FOOTBALL_ONLINE/main/footballer.glb',
+    gltf => {
+      footballerGLB = gltf;
+      console.log('Haqiqiy futbolchi modeli yuklandi!');
+    },
+    undefined,
+    error => {
+      footballerLoading = false;
+      console.error('Futbolchi modeli yuklanmadi:', error);
+    }
+  );
+}
 function mat(c,r){
   const k=c+'_'+(r||.75);
   return _matCache[k]||(_matCache[k]=new THREE.MeshStandardMaterial({color:c,roughness:r||.75}));
