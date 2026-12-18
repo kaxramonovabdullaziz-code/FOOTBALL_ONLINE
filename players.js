@@ -58,6 +58,27 @@ function applyFootballerModels(){
 
     player.add(model);
     u.realModel = model;
+     // 3D FUTBOLCHI ANIMATSIYASI
+const mixer = new THREE.AnimationMixer(model);
+u.modelMixer = mixer;
+u.modelActions = {};
+
+footballerGLB.animations.forEach(clip=>{
+  const name = clip.name.toLowerCase();
+  const action = mixer.clipAction(clip);
+
+  if(name.includes('idle')){
+    u.modelActions.idle = action;
+  }else if(name.includes('walk')){
+    u.modelActions.walk = action;
+  }else if(name.includes('run')){
+    u.modelActions.run = action;
+  }
+});
+
+if(u.modelActions.idle){
+  u.modelActions.idle.play();
+}
 
     // Eski odam shaklidagi qismlarni yashirish
     ['legL','legR','upper'].forEach(key=>{
