@@ -306,7 +306,7 @@ function buildTeams(){
   homePlayers=[];
   awayPlayers=[];
   FORMS[formation].forEach((p,i)=>{
-    const g=createPlayer(p[0],p[1],styleFor(i,'home'));
+    const g=createPlayer(p[0],p[1],styleFor(i,'home',lu[i]&&lu[i][3]));
     g.rotation.y=Math.PI;
     Object.assign(g.userData,{team:'home',idx:i,role:roleOf(i,formation),bx:p[0],bz:p[1],lock:0});
     homePlayers.push(g);
