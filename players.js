@@ -5,29 +5,69 @@
    ============================================================ */
 
 let _matCache={}, _geoCache={}, _texCache={}, _blobMat=null;
-// HAQIQIY FUTBOLCHI MODELI
-let footballerGLB = null;
-let footballerLoading = false;
 
-function loadFootballerModel(){
-  if(footballerGLB || footballerLoading) return;
-  footballerLoading = true;
-
-  const loader = new THREE.GLTFLoader();
-
-  loader.load(
-    'https://raw.githubusercontent.com/kaxramonovabdullaziz-code/FOOTBALL_ONLINE/main/footballer.glb',
-    gltf => {
-      footballerGLB = gltf;
-      console.log('Haqiqiy futbolchi modeli yuklandi!');
-applyFootballerModels();
-    },
-    undefined,
-    error => {
-      footballerLoading = false;
-      console.error('Futbolchi modeli yuklanmadi:', error);
-    }
-  );
+function mat(c,r){
+  const k=c+'_'+(r||.75);
+  return _matCache[k]||(_matCache[k]=new THREE.MeshStandardMaterial({color:c,roughness:r||.75}));
+}
+function geo(k,f){return _geoCache[k]||(_geoCache[k]=f());}
+function lum(c){return (((c>>16)&255)*299+((c>>8)&255)*587+(c&255)*114)/255000;}
+function darken(c,f){
+  return (Math.floor(((c>>16)&255)*f)<<16)|(Math.floor(((c>>8)&255)*f)<<8)|Math.floor((c&255)*f);
+}
+function numMat(n,col){
+  const k=n+'_'+col;
+  if(_texCache[k])return _texCache[k];
+  const cv=document.createElement('canvas');
+  cv.width=64;cv.height=64;
+  const g=cv.getContext&&cv.getContext('2d');
+  if(!g)return null;
+  g.clearRect(0,0,64,64);
+  g.fillStyle='#'+('000000'+col.toString(16)).slice(-6);
+  g.font='bold 46px Arial';
+  g.textAlign='center';
+  g.textBaseline='middle';
+  g.fillText(String(n),32,36);
+  const m=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true});
+  _texCache[k]=m;
+  return m;
+}
+function stripeMat(c1,c2,pat){
+  const k='st_'+c1+'_'+c2+'_'+pat;
+  if(_matCache[k])return _matCache[k];
+  const cv=document.createElement('canvas');
+  cv.width=128;cv.height=64;
+  const g=cv.getContext('2d');
+  const h6=c=>'#'+('000000'+c.toString(16)).slice(-6);
+  g.fillStyle=h6(c1);g.fillRect(0,0,128,64);
+  g.fillStyle=h6(c2);
+  if(pat==='v'){for(let i=0;i<128;i+=32)g.fillRect(i,0,16,64);}
+  else{for(let j=0;j<64;j+=16)g.fillRect(0,j,128,8);}
+  return _matCache[k]=new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(cv),roughness:.75});
+}
+function nameMat(txt,col){
+  const k='nm_'+txt+'_'+col;
+  if(_texCache[k])return _texCache[k];
+  const cv=document.createElement('canvas');
+  cv.width=256;cv.height=48;
+  const g=cv.getContext('2d');
+  g.fillStyle='#'+('000000'+col.toString(16)).slice(-6);
+  g.textAlign='center';g.textBaseline='middle';
+  let fs=34;
+  g.font='bold '+fs+'px Arial';
+  while(g.measureText(txt).width>240&&fs>12){fs-=2;g.font='bold '+fs+'px Arial';}
+  g.fillText(txt,128,26);
+  return _texCache[k]=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true});
+}
+function addName(g,txt){
+  const u=g.userData;
+  if(!u.upper||!txt)return;
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(.95,.18),nameMat(txt.toUpperCase(),u.numColor));
+  m.position.set(0,1.22,.385);
+  u.upper.add(m);
+}
+function getBlobMat(){
+  return _blobMat||(_blobMat=new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.28}));
 }
 
 // ---------- YORDAMCHI: egri profilli shakllar va teksturalar ----------
@@ -298,8 +338,6 @@ function buildTeams(){
   // Hakam
   referee=createPlayer(0,6,{kit:0xf2e600,accent:0x111111,skin:0xe0ac69,hair:0x2b1b10,shorts:0x111111,socks:0x111111,boot:0x111111,num:'',numColor:0x000000});
   referee.userData.idx=20;
-   loadFootballerModel();
-applyFootballerModels();
 }
 
 // ---------- FUTBOLCHI ANIMATSIYASI ----------
@@ -307,31 +345,11 @@ function animatePlayers(dt){
   if(dt<=0)return;
   homePlayers.concat(awayPlayers).concat(referee?[referee]:[]).forEach(p=>{
     const u=p.userData;
-     
-     }
     if(!u.legL)return;
     if(u.lx===undefined){u.lx=p.position.x;u.lz=p.position.z;}
     const dx=p.position.x-u.lx, dz=p.position.z-u.lz;
     u.lx=p.position.x;u.lz=p.position.z;
     const sp=Math.min(22,Math.hypot(dx,dz)/dt);
-   // HAQIQIY FUTBOLCHI: YURISH VA YUGURISH
-if(u.modelMixer){
-  const actions=u.modelActions;
-  let next = sp < 0.35 ? 'idle' : sp < 4.5 ? 'walk' : 'run';
-
-  if(!actions[next]) next='idle';
-
-  if(actions[next] && u.currentAction !== next){
-    if(u.currentAction && actions[u.currentAction]){
-      actions[u.currentAction].fadeOut(0.2);
-    }
-    actions[next].reset().fadeIn(0.2).play();
-    u.currentAction=next;
-  }
-
-  u.modelMixer.update(dt);
-  return;
-}
     u.sw+=(Math.min(1,sp/9)-u.sw)*Math.min(1,dt*10);
     u.ph+=sp*dt*1.15;
     const s=Math.sin(u.ph)*u.sw*.95;
