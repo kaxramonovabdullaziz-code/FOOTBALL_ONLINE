@@ -698,3 +698,10 @@ body {
   display:block;
   margin:12px auto;
 }
+.club-real-logo{
+  width:72px;
+  height:72px;
+  object-fit:contain;
+  display:block;
+  margin:5px auto 10px;
+}
