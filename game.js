@@ -1039,22 +1039,6 @@ function updateTeams(dt){
     }
   }
 
-  // To'p uchun kurash (qisib olish)
-  const nA=nearestTo(awayPlayers,bx,bz,null);
-  if(nA.p && nA.d<2.2 && ballDist()<2.2 && kickLock===0 && aiTackleCD<=0 && ball.position.y<1.6){
-    aiTackleCD=1.2;
-    if(Math.random()<[.3,.45,.6][difficulty]*tackM()){
-      kickLock=.5;
-      aiLock=0;
-      bv.x=(nA.p.position.x-ball.position.x)*6;
-      bv.z=(nA.p.position.z-ball.position.z)*6;
-      sfx('save');
-      if(Math.random()<.22){foulCall('away',ball.position.x,ball.position.z,controlled);return;}
-    }else{
-      aiLock=.8;
-    }
-  }
-
   const aiCan = nA.p && nA.d<2.2 && ball.position.y<1.6 && aiLock<=0 && (ballDist()>=2.2 || kickLock>0);
   const chase1=nA.p;
   const chase2=nearestTo(awayPlayers,bx,bz,chase1).p;
