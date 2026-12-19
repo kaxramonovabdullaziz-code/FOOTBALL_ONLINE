@@ -1798,3 +1798,15 @@ function resetScores(){
 loadSettings();
 setFormation(formation);
 updateCoins();
+function pauseMatch(){
+  if(!matchActive || matchPaused) return;
+  matchPaused = true;
+  document.getElementById('pausePanel').classList.add('show');
+}
+
+function resumeMatch(){
+  if(!matchActive || !matchPaused) return;
+  matchPaused = false;
+  document.getElementById('pausePanel').classList.remove('show');
+  lastTime = 0;
+}
