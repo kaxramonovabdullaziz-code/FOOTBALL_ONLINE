@@ -1476,4 +1476,39 @@ const CLUB_ROSTERS = {
     ["Kike Garcia","FWD",82,19],
     ["Tyrhys Dolan","FWD",83,24]
   ],
+    "RAYO VALLECANO": [
+    // Darvozabonlar
+    ["Dani Cardenas","GK",82,1],
+    ["Augusto Batalla","GK",85,13],
+    ["Emil Audero","GK",83,25],
+
+    // Himoyachilar
+    ["Andrei Ratiu","DEF",85,2],
+    ["Marash Kumbulla","DEF",83,3],
+    ["Luiz Felipe","DEF",84,5],
+    ["Mujaid Sadick","DEF",80,15],
+    ["Adrian Embarba","DEF",81,17],
+    ["Ivan Balliu","DEF",82,20],
+    ["Pelayo Fernandez","DEF",78,22],
+    ["Florian Lejeune","DEF",85,24],
+    ["Jozhua Vertrouwd","DEF",78,33],
+
+    // Yarim himoyachilar
+    ["Pedro Diaz","MID",83,4],
+    ["Pathe Ciss","MID",84,6],
+    ["Isi Palazon","MID",86,7],
+    ["Unai Lopez","MID",83,8],
+    ["Giorgi Tsitaishvili","MID",83,14],
+    ["Alvaro Garcia","MID",85,18],
+    ["Oscar Valentin","MID",82,23],
+    ["Gonzalo Bouare","MID",76,36],
+
+    // Hujumchilar
+    ["Alemao","FWD",85,9],
+    ["Sergio Camello","FWD",83,10],
+    ["Randy Nteka","FWD",81,11],
+    ["Jorge de Frutos","FWD",86,19],
+    ["Fran Perez","FWD",84,21],
+    ["Rayane Belaid","FWD",78,37]
+  ],
 };
