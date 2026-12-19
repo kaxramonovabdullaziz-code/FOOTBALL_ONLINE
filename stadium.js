@@ -198,8 +198,8 @@ grassTex.colorSpace=THREE.SRGBColorSpace;
     g.fillStyle='#0e2a6b';g.font='bold 40px Arial';g.textAlign='center';g.textBaseline='middle';
     g.fillText('SANTIAGO BERNABÉU  •  HALA MADRID  •  SANTIAGO BERNABÉU',w/2,h/2+2);
   });
-  const wallMat=new THREE.MeshStandardMaterial({color:0xe9ecf2,roughness:.7});
-  const roofMat=new THREE.MeshStandardMaterial({color:0xdfe3ea,roughness:.5});
+  const wallMat=new THREE.MeshBasicMaterial({color:0x0b1220});
+  const roofMat=new THREE.MeshBasicMaterial({color:0x0e1626});
 
   function slope(par,len,y0,z0,D,H){
     const L=Math.hypot(D,H);
