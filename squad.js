@@ -6,7 +6,6 @@
    Stillar shu fayl ichida (alohida CSS kerak emas).
    ============================================================ */
 
-};
 (function(){
   if(document.getElementById('sqStyle'))return;
   const st=document.createElement('style');
