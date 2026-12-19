@@ -190,7 +190,7 @@ function createStadium(){
     });
   });
   ball=new THREE.Mesh(
-    new THREE.SphereGeometry(.7,20,16),
+    new THREE.SphereGeometry(.5,20,16)
     new THREE.MeshStandardMaterial({map:ballTex,roughness:.5})
   );
   ball.position.set(0,.8,0);
