@@ -145,15 +145,45 @@ grassTex.colorSpace=THREE.SRGBColorSpace;
   const FAN_COLS=['#ffffff','#ffffff','#e8ecff','#2f4aa8','#6f86d6','#edc45c','#c9a13a','#e53935','#101a3c'];
   const FAN_SKIN=['#f1c27d','#e0ac69','#c68642','#8d5524'];
   function drawFans(g,w,h,dens,bg){
-    if(bg){g.fillStyle=bg;g.fillRect(0,0,w,h);}
-    for(let y=0;y<h;y+=16)for(let x=0;x<w;x+=16){
+  if(bg){
+    g.fillStyle=bg;
+    g.fillRect(0,0,w,h);
+  }
+
+  for(let y=0;y<h;y+=12){
+    for(let x=0;x<w;x+=11){
       if(Math.random()>dens)continue;
-      const cx=x+8+(Math.random()*4-2);
-      g.fillStyle=FAN_SKIN[(Math.random()*4)|0];
-      g.beginPath();g.arc(cx,y+4,3,0,6.3);g.fill();
+
+      const cx=x+5+(Math.random()*3-1.5);
+      const cy=y+4;
+
+      // Bosh
+      g.fillStyle=FAN_SKIN[(Math.random()*FAN_SKIN.length)|0];
+      g.beginPath();
+      g.arc(cx,cy,3.5,0,Math.PI*2);
+      g.fill();
+
+      // Soch
+      g.fillStyle='#24202a';
+      g.beginPath();
+      g.arc(cx,cy-2.5,3,Math.PI,Math.PI*2);
+      g.fill();
+
+      // Futbolka
       g.fillStyle=FAN_COLS[(Math.random()*FAN_COLS.length)|0];
-      g.fillRect(cx-4,y+7,8,8);
-      if(Math.random()<.25){g.fillStyle='#ffffff';g.fillRect(cx-7,y+2,2,6);}
+      g.beginPath();
+      g.roundRect(cx-5,cy+4,10,9,2);
+      g.fill();
+
+      // Qo'llar
+      g.strokeStyle=g.fillStyle;
+      g.lineWidth=2;
+      g.beginPath();
+      g.moveTo(cx-4,cy+5);
+      g.lineTo(cx-7,cy-1);
+      g.moveTo(cx+4,cy+5);
+      g.lineTo(cx+7,cy-1);
+      g.stroke();
     }
   }
   const crowdTex=cvs(256,128,(g,w,h)=>drawFans(g,w,h,.95,'#101a3c'));
