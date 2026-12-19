@@ -495,9 +495,48 @@ function renderSeasonTable(){
   body.innerHTML = rows.map((name,i)=>{
     const s=seasonData[name];
     const logoId = {
-      'Arsenal':359,'Liverpool':364,
-      'Manchester City':382,'Chelsea':363,
-      'Real Madrid':86,'Barcelona':83
+  'Arsenal':359,
+  'Aston Villa':362,
+  'Bournemouth':349,
+  'Brentford':337,
+  'Brighton':331,
+  'Chelsea':363,
+  'Coventry City':388,
+  'Crystal Palace':384,
+  'Everton':368,
+  'Fulham':370,
+  'Hull City':306,
+  'Ipswich Town':373,
+  'Leeds United':357,
+  'Liverpool':364,
+  'Manchester City':382,
+  'Manchester United':360,
+  'Newcastle United':361,
+  'Nottingham Forest':393,
+  'Sunderland':366,
+  'Tottenham':367,
+
+  'Alaves':96,
+  'Athletic Bilbao':93,
+  'Atletico Madrid':1068,
+  'Barcelona':83,
+  'Celta Vigo':85,
+  'Deportivo':90,
+  'Elche':3751,
+  'Espanyol':88,
+  'Getafe':2922,
+  'Levante':1538,
+  'Malaga':99,
+  'Osasuna':97,
+  'Racing Santander':87,
+  'Rayo Vallecano':101,
+  'Real Betis':244,
+  'Real Madrid':86,
+  'Real Sociedad':89,
+  'Sevilla':243,
+  'Valencia':94,
+  'Villarreal':102
+}[name];
     }[name];
 
     const logo=logoId
