@@ -222,6 +222,7 @@ grassTex.colorSpace=THREE.SRGBColorSpace;
     g.position.set(px,0,pz);
     g.rotation.y=Math.atan2(-px,-pz);
     scene.add(g);
+     g.scale.set(1.15,1.15,1.15);
     slope(g,len,0,0,tall?14:10,tall?10:6);
     if(tall){
       slope(g,len,12,-16,12,13);
