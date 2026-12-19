@@ -44,7 +44,7 @@ grassTex.colorSpace=THREE.SRGBColorSpace;
   apron.position.y=-.03;
   scene.add(apron);
   const field=new THREE.Mesh(
-    new THREE.PlaneGeometry(80,120),
+    new THREE.PlaneGeometry(68,105),
     new THREE.MeshBasicMaterial({map:grassTex})
   );
   field.rotation.x=-Math.PI/2;
