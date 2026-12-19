@@ -330,13 +330,12 @@ function buildTeams(){
   awayAll=awayPlayers.slice();
 
   controlled=homePlayers[9];
-  mark=new THREE.Mesh(
-    new THREE.RingGeometry(1.1,1.4,32),
-    new THREE.MeshBasicMaterial({color:0xedc45c,side:THREE.DoubleSide})
-  );
-  mark.rotation.x=-Math.PI/2;
-  mark.position.y=.12;
-  controlled.add(mark);
+mark=new THREE.Mesh(
+  new THREE.ConeGeometry(.38,.65,3),
+  new THREE.MeshBasicMaterial({color:0xffd600})
+);
+mark.position.set(0,3.1,0);
+controlled.add(mark);
 
   // Hakam
   referee=createPlayer(0,6,{kit:0xf2e600,accent:0x111111,skin:0xe0ac69,hair:0x2b1b10,shorts:0x111111,socks:0x111111,boot:0x111111,num:'',numColor:0x000000});
