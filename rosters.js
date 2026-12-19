@@ -107,5 +107,44 @@ const CLUB_ROSTERS = {
     ["Lewis Koumas","FWD",76,67],
     ["Rio Ngumoha","FWD",78,73],
     ["Jayden Danns","FWD",75,76]
+  ],
+    "CHELSEA": [
+    // Darvozabonlar
+    ["Emiliano Martinez","GK",89,1],
+    ["Teddy Sharman-Lowe","GK",72,28],
+    ["Mike Penders","GK",80,39],
+    ["Gabriel Slonina","GK",75,44],
+
+    // Himoyachilar
+    ["Marco Palestra","DEF",84,2],
+    ["Wesley Fofana","DEF",86,3],
+    ["Maxence Lacroix","DEF",86,5],
+    ["Levi Colwill","DEF",87,6],
+    ["Jorrel Hato","DEF",85,21],
+    ["Reece James","DEF",89,24],
+    ["Malo Gusto","DEF",85,27],
+    ["Pep Chavarria","DEF",78,29],
+    ["Aaron Anselmino","DEF",80,30],
+    ["Josh Acheampong","DEF",79,34],
+    ["Olutayo Subuloye","DEF",72,37],
+
+    // Yarim himoyachilar
+    ["Valentin Barco","MID",84,4],
+    ["Cole Palmer","MID",93,10],
+    ["Jordan Henderson","MID",82,14],
+    ["Morgan Rogers","MID",87,17],
+    ["Geovany Quenda","MID",82,23],
+    ["Moises Caicedo","MID",90,25],
+    ["Reggie Watson","MID",72,31],
+    ["Mahdi Nicoll-Jazuli","MID",73,32],
+    ["Romeo Lavia","MID",83,45],
+
+    // Hujumchilar
+    ["Pedro Neto","FWD",88,7],
+    ["Joao Pedro","FWD",89,9],
+    ["Jamie Gittens","FWD",85,11],
+    ["Danny Welbeck","FWD",82,18],
+    ["Emmanuel Emegha","FWD",84,22],
+    ["Estevao Willian","FWD",86,41]
   ]
 };
