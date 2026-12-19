@@ -74,11 +74,34 @@
     r=Math.round(r+(255-r)*.62);g=Math.round(g+(255-g)*.62);b=Math.round(b+(255-b)*.62);
     return hx((r<<16)|(g<<8)|b);
   }
-  function ab(n){
-    n=String(n||'').toUpperCase();
-    try{if(typeof abbr==='function')return abbr(n);}catch(e){}
-    return n.slice(0,3);
-  }
+  function logoUrl(name){
+  var ids={
+    'REAL MADRID':86,
+    'BARCELONA':83,
+    'ALAVES':96,
+    'ATLETICO MADRID':1068,
+    'ARSENAL':359,
+    'LIVERPOOL':364,
+    'MANCHESTER CITY':382,
+    'CHELSEA':363,
+    'MANCHESTER UNITED':360,
+    'BAYERN MUNICH':132,
+    'TOTTENHAM':367
+  };
+  var id=ids[String(name||'').toUpperCase()];
+  return id?'https://a.espncdn.com/i/teamlogos/soccer/500/'+id+'.png':'';
+}
+function ab(n){
+  n=String(n||'').toUpperCase();
+  try{if(typeof abbr==='function')return abbr(n);}catch(e){}
+  return n.slice(0,3);
+}
+function crest(name,color){
+  var url=logoUrl(name);
+  return url
+    ? '<span class="tv-crest" style="--c:'+hx(color)+';--t:'+txt(color)+'"><img src="'+url+'" style="width:78%;height:78%;object-fit:contain" onerror="this.style.display=\'none\'"></span>'
+    : '<span class="tv-crest" style="--c:'+hx(color)+';--t:'+txt(color)+'">'+esc(ab(name))+'</span>';
+}
   function sur(n){
     var p=String(n).trim().split(/\s+/), l=p[p.length-1];
     if(p.length>1&&(/^(jr\.?|sr\.?|ii|iii)$/i.test(l)||l.length<=2))l=p[p.length-2]+' '+l;
