@@ -20,9 +20,24 @@ function buildStadium(){
   crowdTexs=[];crowdTexs2=[];flagList=[];flashList=[];
 
   // ---------- MAYDON ----------
-  const grassTex=cvs(64,512,(g,w,h)=>{
-    for(let i=0;i<10;i++){g.fillStyle=i%2?'#3e9b2b':'#358d25';g.fillRect(0,i*h/10,w,h/10+1);}
-  });
+  const grassTex=cvs(256,1024,(g,w,h)=>{
+  for(let i=0;i<12;i++){
+    g.fillStyle=i%2?'#247c28':'#319b32';
+    g.fillRect(0,i*h/12,w,h/12+1);
+  }
+
+  for(let i=0;i<18000;i++){
+    const x=Math.random()*w;
+    const y=Math.random()*h;
+    g.fillStyle=Math.random()>.5
+      ?'rgba(180,230,120,.10)'
+      :'rgba(0,35,0,.12)';
+    g.fillRect(x,y,1,Math.random()*5+1);
+  }
+});
+grassTex.wrapS=grassTex.wrapT=THREE.RepeatWrapping;
+grassTex.anisotropy=8;
+grassTex.colorSpace=THREE.SRGBColorSpace;
   grassTex.wrapS=grassTex.wrapT=THREE.ClampToEdgeWrapping;
   const apron=new THREE.Mesh(new THREE.PlaneGeometry(130,180),new THREE.MeshBasicMaterial({color:0x2c7a22}));
   apron.rotation.x=-Math.PI/2;
