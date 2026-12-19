@@ -1751,6 +1751,8 @@ function beginMatch(){
   camLook=null;
   lastTime=0;
   matchActive=true;
+matchPaused=false;
+document.getElementById('pausePanel').classList.remove('show');
   show('playing');
   try{if(document.documentElement.requestFullscreen&&!document.fullscreenElement){document.documentElement.requestFullscreen().then(()=>{try{screen.orientation.lock('landscape').catch(()=>{});}catch(e){}}).catch(()=>{});}}catch(e){}
   updatePlName();
@@ -1766,6 +1768,8 @@ function leaveMatch(target){
   const st=document.getElementById('stadium');
   lineup.insertBefore(st,lineup.querySelector('.panel'));
   matchActive=false;
+   matchPaused=false;
+document.getElementById('pausePanel').classList.remove('show');
   hideBanner();
   document.getElementById('endPanel').classList.remove('show');
   if(camera)previewCam();
