@@ -1030,16 +1030,6 @@ function updateTeams(dt){
   const spA=[5.2,6.3,7.4][difficulty];
    const nA=nearestTo(awayPlayers,bx,bz,null);
 
-  // Yugurib raqibga urilsangiz: faul
-  if(foulCD<=0 && actions.yugurish && (Math.abs(joy.x)+Math.abs(joy.y))>.3){
-    const o=nearestTo(awayPlayers,controlled.position.x,controlled.position.z,null);
-    if(o.p && o.d<1.5 && Math.random()<dt*1.5){
-      foulCD=5;
-      foulCall('home',o.p.position.x,o.p.position.z,o.p);
-      return;
-    }
-  }
-
   const aiCan = nA.p && nA.d<2.2 && ball.position.y<1.6 && aiLock<=0 && (ballDist()>=2.2 || kickLock>0);
   const chase1=nA.p;
   const chase2=nearestTo(awayPlayers,bx,bz,chase1).p;
