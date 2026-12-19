@@ -650,12 +650,9 @@ function introStep(dt){
   }
 }
 
-function introCam(dt){
-  const I=intro;
-  if(!I||!camera)return;
-  const s=Math.min(1,I.t/12);
-  camera.position.set(8+6*s,11-2*s,-26+8*s);
-  camera.lookAt(28,1.5,0);
+function previewCam(){
+  camera.position.set(-115,82,0);
+  camera.lookAt(0,0,0);
 }
 
 function finishIntro(){
