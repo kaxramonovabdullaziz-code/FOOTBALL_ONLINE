@@ -962,4 +962,83 @@ const CLUB_ROSTERS = {
     ["Jonathan Dubasin","FWD",82,21],
     ["Raul Garcia","FWD",84,9]
   ],
+    "BURNLEY": [
+    // Darvozabonlar
+    ["Max Weiss","GK",84,1],
+    ["Ben Amos","GK",75,13],
+    ["Gregoire Coudert","GK",78,37],
+
+    // Himoyachilar
+    ["Kyle Walker","DEF",86,2],
+    ["Max Alleyne","DEF",80,3],
+    ["Bashir Humphreys","DEF",81,6],
+    ["Connor Roberts","DEF",81,14],
+    ["Anel Ahmedhodzic","DEF",84,15],
+    ["Hjalmar Ekdal","DEF",82,18],
+    ["Shurandy Sambo","DEF",78,20],
+    ["Oliver Sonne","DEF",81,22],
+    ["Lucas Pires","DEF",82,23],
+    ["Igor Julio","DEF",83,44],
+
+    // Yarim himoyachilar
+    ["Reo Hatate","MID",86,5],
+    ["Ugo Raghouber","MID",80,8],
+    ["Aaron Ramsey","MID",82,21],
+    ["Josh Cullen","MID",83,24],
+    ["Hannibal Mejbri","MID",82,28],
+    ["Josh Laurent","MID",81,29],
+    ["Mike Tresor","MID",82,31],
+
+    // Hujumchilar
+    ["Jacob Bruun Larsen","FWD",83,7],
+    ["Jamie Vardy","FWD",85,9],
+    ["Marcus Edwards","FWD",84,10],
+    ["Zeki Amdouni","FWD",84,11],
+    ["Dastan Satpayev","FWD",78,12],
+    ["Andreas Hountondji","FWD",80,17],
+    ["Largie Ramazani","FWD",83,19],
+    ["Armando Broja","FWD",82,27],
+    ["Lluc Castell","FWD",76,30],
+    ["Jaydon Banel","FWD",78,34],
+    ["Ashley Barnes","FWD",76,35],
+    ["Michael Obafemi","FWD",78,45],
+    ["Enock Agyei","FWD",76,48]
+  ],
+    "MALLORCA": [
+    // Darvozabonlar
+    ["Arnau Tenas","GK",84,1],
+    ["Lucas Bergstrom","GK",78,13],
+    ["Ivan Cuellar","GK",75,25],
+
+    // Himoyachilar
+    ["Toni Lato","DEF",82,3],
+    ["David Lopez","DEF",81,4],
+    ["Alberto Moreno","DEF",82,5],
+    ["John Chetauya Donald","DEF",78,15],
+    ["Arnau Puigmal","DEF",80,17],
+    ["Antonio Raillo","DEF",85,21],
+    ["Aboubaka Soumahoro","DEF",79,22],
+    ["Martin Valjent","DEF",84,24],
+    ["Miguel Calatayud","DEF",74,34],
+
+    // Yarim himoyachilar
+    ["Guillermo Fernandez","MID",77,2],
+    ["Antonio Sanchez","MID",82,6],
+    ["Alex Sala","MID",80,7],
+    ["Manu Morlanes","MID",83,8],
+    ["Sergi Darder","MID",86,10],
+    ["Pablo Torre","MID",85,20],
+    ["Jan Salas","MID",78,28],
+
+    // Hujumchilar
+    ["Abdon Prats","FWD",80,9],
+    ["Zito Luvumbo","FWD",83,11],
+    ["Dani Luna","FWD",79,14],
+    ["Adam Buksa","FWD",84,16],
+    ["Adrian Fuentes","FWD",79,18],
+    ["Josep Cerda","FWD",80,19],
+    ["Antoniu Roca","FWD",79,23],
+    ["Justin Kalumba","FWD",80,30],
+    ["Adrian Liso","FWD",81,33]
+  ],
 };
