@@ -813,4 +813,82 @@ const CLUB_ROSTERS = {
     ["Enes Unal","FWD",85,19],
     ["Ivan Azon","FWD",82,20]
   ],
+    "COVENTRY CITY": [
+    // Darvozabonlar
+    ["Ben Wilson","GK",80,13],
+    ["Carl Rushworth","GK",83,19],
+    ["Dan Bentley","GK",78,25],
+
+    // Himoyachilar
+    ["Ethan Pinnock","DEF",84,2],
+    ["Jay Dasilva","DEF",81,3],
+    ["Bobby Thomas","DEF",82,4],
+    ["Stephen Mfuni","DEF",76,12],
+    ["Kaine Kesler-Hayden","DEF",81,20],
+    ["Jake Bidwell","DEF",79,21],
+    ["Joel Latibeaudiere","DEF",82,22],
+    ["Aurele Amenda","DEF",83,24],
+    ["Luke Woolfenden","DEF",80,26],
+    ["Milan van Ewijk","DEF",85,27],
+
+    // Yarim himoyachilar
+    ["Jack Rudoni","MID",84,5],
+    ["Matt Grimes","MID",84,6],
+    ["Tatsuhiro Sakamoto","MID",83,7],
+    ["Caleb Yirenkyi","MID",79,8],
+    ["Ephron Mason-Clark","MID",83,10],
+    ["Frank Onyeka","MID",85,16],
+    ["Josh Eccles","MID",81,28],
+    ["Victor Torp","MID",84,29],
+    ["Gustavo Hamer","MID",87,38],
+
+    // Hujumchilar
+    ["Ellis Simms","FWD",84,9],
+    ["Haji Wright","FWD",85,11],
+    ["Taiwo Awoniyi","FWD",85,14],
+    ["Loum Tchaouna","FWD",83,17],
+    ["Brandon Thomas-Asante","FWD",82,23],
+    ["Yann Gboho","FWD",84,34],
+    ["Sidiki Cherif","FWD",79,49]
+  ],
+    "DEPORTIVO ALAVES": [
+    // Darvozabonlar
+    ["Antonio Sivera","GK",85,1],
+    ["A. Rodriguez","GK",80,13],
+    ["G. Swiderski","GK",76,31],
+    ["Ruben Montero","GK",74,33],
+
+    // Himoyachilar
+    ["Nicolas Valentini","DEF",82,2],
+    ["Youssef Enriquez","DEF",79,3],
+    ["Facundo Garces","DEF",83,5],
+    ["Angel Perez","DEF",80,7],
+    ["Nahuel Tenaglia","DEF",84,14],
+    ["Ville Koski","DEF",79,16],
+    ["Jonny Otto","DEF",83,17],
+    ["Mamadou Diarra","DEF",80,24],
+    ["Xanet Olaiz","DEF",76,27],
+    ["Carlos Ballestero","DEF",77,30],
+    ["Ibon Martinez","DEF",76,32],
+
+    // Yarim himoyachilar
+    ["Denis Suarez","MID",84,4],
+    ["Ander Guevara","MID",83,6],
+    ["Antonio Blanco","MID",85,8],
+    ["Carles Alena","MID",85,10],
+    ["Mikel Rodriguez","MID",79,18],
+    ["Pablo Ibanez","MID",81,19],
+    ["Carlos Protesoni","MID",82,23],
+    ["Selu Diallo","MID",79,24],
+
+    // Hujumchilar
+    ["Mariano Diaz","FWD",81,9],
+    ["Toni Martinez","FWD",84,11],
+    ["Hugo Novoa","FWD",80,12],
+    ["Lucas Boye","FWD",84,15],
+    ["Aitor Manas","FWD",78,20],
+    ["Abderrahmane Rebbach","FWD",82,21],
+    ["Miguel Rodriguez","FWD",82,22],
+    ["Izei Hernandez","FWD",76,29]
+  ],
 };
