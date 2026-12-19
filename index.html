@@ -313,14 +313,65 @@ function selectLeague(league){
     count.textContent = clubs.length + ' TA KLUB';
   }
 
-  list.innerHTML = clubs.map(name => `
+  const CLUB_LOGOS = {
+  'Arsenal':359,
+  'Aston Villa':362,
+  'Bournemouth':349,
+  'Brentford':337,
+  'Brighton':331,
+  'Chelsea':363,
+  'Crystal Palace':384,
+  'Everton':368,
+  'Fulham':370,
+  'Leeds United':357,
+  'Liverpool':364,
+  'Manchester City':382,
+  'Manchester United':360,
+  'Newcastle United':361,
+  'Nottingham Forest':393,
+  'Tottenham':367,
+
+  'Alaves':96,
+  'Athletic Bilbao':93,
+  'Atletico Madrid':1068,
+  'Barcelona':83,
+  'Celta Vigo':85,
+  'Deportivo':87,
+  'Elche':3751,
+  'Espanyol':88,
+  'Getafe':2922,
+  'Levante':1530,
+  'Malaga':84,
+  'Osasuna':97,
+  'Rayo Vallecano':95,
+  'Real Betis':244,
+  'Real Madrid':86,
+  'Real Sociedad':89,
+  'Sevilla':243,
+  'Valencia':94,
+  'Villarreal':102
+};
+
+list.innerHTML = clubs.map(name => {
+  const id = CLUB_LOGOS[name];
+  const logo = id
+    ? `https://a.espncdn.com/i/teamlogos/soccer/500/${id}.png`
+    : '';
+
+  return `
     <button type="button" class="team club-card"
       onclick="pickTeam('${name.toUpperCase()}')">
-      <span class="club-crest">⚽</span>
+      <span class="club-crest">
+        ${logo
+          ? `<img src="${logo}" alt="${name}"
+              onerror="this.style.display='none';this.parentElement.textContent='⚽'">`
+          : '⚽'}
+      </span>
       <b>${name}</b>
       <small>KLUBNI TANLASH</small>
     </button>
-  `).join('');
+  `;
+}).join('');
 
   document.querySelectorAll('.screen').forEach(s => {
     s.classList.remove('active');
