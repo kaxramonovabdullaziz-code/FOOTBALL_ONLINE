@@ -1186,3 +1186,24 @@ body:has(#playing.active){
   overflow:hidden;
   touch-action:none;
 }
+/* O‘YIN ICHIDAGI BOSHQARUVLARNI ASLIGA QAYTARISH */
+#controls{height:200px}
+#joyBase{width:130px;height:130px;left:22px;bottom:26px}
+#joyKnob{width:56px;height:56px;left:37px;top:37px;transform:none}
+#actionBtns{width:250px;height:200px}
+.a-zarba{width:84px;height:84px;right:20px;bottom:30px;font-size:14px}
+.a-pas{width:64px;height:64px;right:116px;bottom:22px}
+.a-uzatma{width:64px;height:64px;right:104px;bottom:96px}
+.a-fint{width:56px;height:56px;right:22px;bottom:128px}
+.a-yugurish{width:56px;height:56px;right:178px;bottom:104px;font-size:9px}
+#powerBar{right:20px;bottom:120px;width:84px}
+#radar{width:170px;height:100px;margin-left:-85px;bottom:6px}
+.hud-btn{width:42px;height:42px;font-size:18px}
+
+/* O‘YINDAN TASHQARIDAGI TUGMALAR */
+.screen:not(#playing) button{
+  padding:8px 9px;
+  font-size:12px;
+  min-height:36px;
+  height:auto;
+}
