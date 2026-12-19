@@ -321,40 +321,93 @@ for(let y=.2;y<2.44;y+=.35){
   makeGoal(52.5);
 
   // ---------- FUTBOLCHILAR TUNELI ----------
-  (function(){
-    const tg=new THREE.Group();
-    tg.position.set(39.2,0,0);
-    scene.add(tg);
-    const W=7,H=3.6,D=3.6;
-    const dk=new THREE.MeshStandardMaterial({color:0x0c0f1c,roughness:.9,side:THREE.DoubleSide});
-    const fl=new THREE.Mesh(new THREE.PlaneGeometry(D,W),new THREE.MeshStandardMaterial({color:0x1b2036,roughness:.8}));
-    fl.rotation.x=-Math.PI/2;fl.position.set(0,.06,0);tg.add(fl);
-    const ce=new THREE.Mesh(new THREE.PlaneGeometry(D,W),dk);
-    ce.rotation.x=Math.PI/2;ce.position.set(0,H,0);tg.add(ce);
-    [-1,1].forEach(sd=>{
-      const w=new THREE.Mesh(new THREE.PlaneGeometry(D,H),dk);
-      w.position.set(0,H/2,sd*W/2);tg.add(w);
-    });
-    const bw=new THREE.Mesh(new THREE.PlaneGeometry(W,H),new THREE.MeshBasicMaterial({color:0x23356e,side:THREE.DoubleSide}));
-    bw.rotation.y=-Math.PI/2;bw.position.set(D/2,H/2,0);tg.add(bw);
-    const white=new THREE.MeshStandardMaterial({color:0xe9ecf2,roughness:.6});
-    const gold=new THREE.MeshStandardMaterial({color:0xc9a13a,roughness:.4});
-    [-1,1].forEach(sd=>{
-      const po=new THREE.Mesh(new THREE.BoxGeometry(.5,H+.4,.5),white);
-      po.position.set(-D/2,(H+.4)/2,sd*(W/2+.2));tg.add(po);
-    });
-    const beam=new THREE.Mesh(new THREE.BoxGeometry(.5,.5,W+.9),gold);
-    beam.position.set(-D/2,H+.15,0);tg.add(beam);
-    const roof=new THREE.Mesh(new THREE.BoxGeometry(D+.6,.4,W+.9),white);
-    roof.position.set(0,H+.4,0);tg.add(roof);
-    const lightM=new THREE.MeshBasicMaterial({color:0xfff2c8});
-    [-D/2+.5,0].forEach(lx=>{
-      const ls=new THREE.Mesh(new THREE.BoxGeometry(.25,.1,W-.6),lightM);
-      ls.position.set(lx,H-.1,0);tg.add(ls);
-    });
-  })();
-}
+  // ---------- HAQIQIY FUTBOLCHILAR TUNELI ----------
+(function(){
+  const tg=new THREE.Group();
+  tg.position.set(39.2,0,0);
+  scene.add(tg);
 
+  const W=7,H=4,D=9;
+
+  const dark=new THREE.MeshStandardMaterial({
+    color:0x101522,roughness:.85
+  });
+  const floorMat=new THREE.MeshStandardMaterial({
+    color:0x30343d,roughness:.9
+  });
+  const white=new THREE.MeshStandardMaterial({
+    color:0xe9ecf2,roughness:.5
+  });
+  const blue=new THREE.MeshBasicMaterial({
+    color:0x173b9b
+  });
+
+  // Pol
+  const floor=new THREE.Mesh(
+    new THREE.PlaneGeometry(D,W),floorMat
+  );
+  floor.rotation.x=-Math.PI/2;
+  floor.position.y=.04;
+  tg.add(floor);
+
+  // Shift va tom
+  const roof=new THREE.Mesh(
+    new THREE.BoxGeometry(D,.35,W),dark
+  );
+  roof.position.y=H;
+  tg.add(roof);
+
+  [-1,1].forEach(side=>{
+    const wall=new THREE.Mesh(
+      new THREE.BoxGeometry(D,H,.25),dark
+    );
+    wall.position.set(0,H/2,side*W/2);
+    tg.add(wall);
+
+    // Yorug'lik chiziqlari
+    const led=new THREE.Mesh(
+      new THREE.BoxGeometry(D-.5,.08,.12),
+      new THREE.MeshBasicMaterial({color:0xffffff})
+    );
+    led.position.set(0,H-.3,side*(W/2-.2));
+    tg.add(led);
+  });
+
+  // Orqa devor
+  const back=new THREE.Mesh(
+    new THREE.BoxGeometry(.25,H,W),blue
+  );
+  back.position.x=-D/2;
+  tg.add(back);
+
+  // Tunnel yozuvi
+  const signTex=cvs(512,128,(g,w,h)=>{
+    g.fillStyle='#102c75';
+    g.fillRect(0,0,w,h);
+    g.fillStyle='#ffffff';
+    g.font='bold 48px Arial';
+    g.textAlign='center';
+    g.textBaseline='middle';
+    g.fillText('WELCOME TO THE PITCH',w/2,h/2);
+  });
+
+  const sign=new THREE.Mesh(
+    new THREE.PlaneGeometry(6,1.5),
+    new THREE.MeshBasicMaterial({map:signTex})
+  );
+  sign.position.set(0,2.8,-W/2+.16);
+  tg.add(sign);
+
+  // Yon chiroqlar
+  for(let i=0;i<5;i++){
+    const light=new THREE.Mesh(
+      new THREE.BoxGeometry(.12,.12,W-1),
+      new THREE.MeshBasicMaterial({color:0xfff0c0})
+    );
+    light.position.set(-3.5+i*1.7,H-.15,0);
+    tg.add(light);
+  }
+})();
 // ---------- MUXLISLAR ANIMATSIYASI (har kadrda chaqiriladi) ----------
 // crowdE va ambG o'zgaruvchilari game.js da e'lon qilingan
 function crowdUpdate(now,dt){
