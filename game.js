@@ -1484,22 +1484,31 @@ function closePack(){
 }
 
 
+let squadSelected=null;
+
 function renderSquad(){
   const roster=getClubRoster();
-  const lu=buildLineup(formation);
+  const indices=getLineupIndices(formation);
   const positions=FORMS[formation]||FORMS['4-4-2'];
   const inXI={};
 
   let players='';
 
-  lu.forEach((p,i)=>{
+  indices.forEach((id,i)=>{
+    const p=roster[id];
+    if(!p)return;
+
     const pos=positions[i]||[0,-20];
     const x=Math.max(8,Math.min(92,50+pos[0]*1.25));
     const y=Math.max(9,Math.min(91,90-(48+pos[1])*1.45));
-    inXI[roster.indexOf(p)]=1;
+    inXI[id]=1;
 
     players+=`
-      <div class="pitch-player" style="left:${x}%;top:${y}%">
+      <div class="pitch-player"
+        data-player-index="${id}"
+        onclick="selectSquadPlayer(${id})"
+        style="left:${x}%;top:${y}%;cursor:pointer;
+        ${squadSelected===id?'outline:3px solid gold;':''}">
         <div class="pitch-shirt">${p[3]||i+1}</div>
         <div class="pitch-name">${p[0]}</div>
         <div class="pitch-role">${p[1]}</div>
@@ -1507,8 +1516,9 @@ function renderSquad(){
     `;
   });
 
-  const bench=roster.filter((p,i)=>!inXI[i])
-    .sort((a,b)=>b[2]-a[2]);
+  const bench=roster.map((p,i)=>({p,i}))
+    .filter(v=>!inXI[v.i])
+    .sort((a,b)=>b.p[2]-a.p[2]);
 
   document.getElementById('squadInfo').innerHTML=`
     <div class="squad-top">
@@ -1529,22 +1539,52 @@ function renderSquad(){
       <aside class="bench-area">
         <h3>🪑 ZAXIRA</h3>
         <div class="bench-list">
-          ${bench.map(p=>`
-            <div class="bench-player">
-              <b>${p[3]||'—'}</b>
-              <span>${p[0]}<small>${p[1]}</small></span>
-              <strong>${p[2]}</strong>
+          ${bench.map(v=>`
+            <div class="bench-player"
+              onclick="swapSquadPlayer(${v.i})"
+              style="cursor:pointer">
+              <b>${v.p[3]||'—'}</b>
+              <span>${v.p[0]}<small>${v.p[1]}</small></span>
+              <strong>${v.p[2]}</strong>
             </div>
           `).join('')}
         </div>
       </aside>
     </div>
     <div class="squad-footer">
-      ASOSIY: ${lu.length} · ZAXIRA: ${bench.length} · JAMI: ${roster.length}
+      ASOSIY: ${indices.length} · ZAXIRA: ${bench.length} · JAMI: ${roster.length}
+      <br>${squadSelected!==null?'Endi zaxiradan futbolchini tanlang':'Almashtirish uchun maydondagi futbolchini bosing'}
     </div>
   `;
 }
 
+function selectSquadPlayer(id){
+  squadSelected=id;
+  renderSquad();
+}
+
+function swapSquadPlayer(id){
+  if(squadSelected===null){
+    alert('Avval maydondagi futbolchini tanlang!');
+    return;
+  }
+
+  const indices=getLineupIndices(formation);
+  const slot=indices.indexOf(squadSelected);
+
+  if(slot<0)return;
+
+  indices[slot]=id;
+
+  const key='fo_lineup_'+String(selectedTeam)+'_'+formation;
+
+  try{
+    localStorage.setItem(key,JSON.stringify(indices));
+  }catch(e){}
+
+  squadSelected=null;
+  renderSquad();
+}
 
 
 // ---------- 8-YANGILANISH: FC Mobile HUD ----------
