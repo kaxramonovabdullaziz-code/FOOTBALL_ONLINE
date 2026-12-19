@@ -1214,3 +1214,19 @@ body:has(#playing.active){
   object-fit:contain;
   display:block;
 }
+/* FC MOBILE — SPRINT VA SHOOT JOYLASHUVI */
+#actionBtns .a-yugurish{
+  width:84px;
+  height:84px;
+  right:20px;
+  bottom:30px;
+  font-size:13px;
+}
+
+#actionBtns .a-zarba{
+  width:56px;
+  height:56px;
+  right:178px;
+  bottom:104px;
+  font-size:10px;
+}
