@@ -1214,16 +1214,16 @@ body:has(#playing.active){
   object-fit:contain;
   display:block;
 }
-/* FC MOBILE — SPRINT VA SHOOT JOYLASHUVI */
-#actionBtns .a-yugurish{
+/* FC MOBILE — SHOOT JOYLASHUVI */
+#actionBtns .a-zarba{
   width:84px;
   height:84px;
   right:20px;
   bottom:30px;
-  font-size:13px;
+  font-size:14px;
 }
 
-#actionBtns .a-zarba{
+#actionBtns .a-yugurish{
   width:56px;
   height:56px;
   right:178px;
