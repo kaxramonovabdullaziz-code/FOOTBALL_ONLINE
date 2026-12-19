@@ -271,17 +271,18 @@ stand(-46,0,140,false);
     const postMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.4});
     const netMat=new THREE.MeshStandardMaterial({color:0xdddddd,transparent:true,opacity:0.35,side:THREE.DoubleSide});
 
-    const leftPost=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,2.44,12),postMat);
-    leftPost.position.set(-3.66,1.22,0);
-    goal.add(leftPost);
+    const leftPost=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,3,12),postMat);
+leftPost.position.set(-4.5,1.5,0);
+goal.add(leftPost);
 
-    const rightPost=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,2.44,12),postMat);
-    rightPost.position.set(3.66,1.22,0);
-    goal.add(rightPost);
+const rightPost=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,3,12),postMat);
+rightPost.position.set(4.5,1.5,0);
+goal.add(rightPost);
 
-    const crossbar=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,7.32,12),postMat);
-    crossbar.rotation.z=Math.PI/2;
-    crossbar.position.set(0,2.44,0);
+const crossbar=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,9,12),postMat);
+crossbar.rotation.z=Math.PI/2;
+crossbar.position.set(0,3,0);
+goal.add(crossbar);
     goal.add(crossbar);
 
     const net=new THREE.Mesh(new THREE.PlaneGeometry(7.32,2.44),netMat);
