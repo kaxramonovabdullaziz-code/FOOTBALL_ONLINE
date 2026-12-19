@@ -395,6 +395,7 @@ function drawRadar(){
 
 function updateGame(dt){
   if(!matchActive||!controlled)return;
+if(matchPaused)return;
 
   if(state!=='play'){
     if(state==='intro'){
