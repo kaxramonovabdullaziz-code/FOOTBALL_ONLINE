@@ -368,12 +368,13 @@ u.upper.rotation.z=Math.sin(u.ph)*.025*u.sw;
     if(u.kickT>0){
       u.kickT=Math.max(0,u.kickT-dt);
       const t=1-u.kickT/.28;
-      u.legR.rotation.x=-Math.sin(t*Math.PI)*1.7;
-u.legL.rotation.x=Math.sin(t*Math.PI)*.35;
-u.armL.rotation.x=-.8;
-u.armR.rotation.x=.8;
-u.upper.rotation.x=.22;
-u.upper.rotation.z=.12;
+      const k=Math.sin(t*Math.PI);
+u.legR.rotation.x=-k*1.7;
+u.legL.rotation.x=k*.35;
+u.armL.rotation.x=-k*.8;
+u.armR.rotation.x=k*.8;
+u.upper.rotation.x=k*.22;
+u.upper.rotation.z=k*.12;
     }
     if(celeb&&state==='goal'){try{emotePose(p,u,celeb);}catch(e){}}
   });
