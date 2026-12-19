@@ -107,11 +107,33 @@ grassTex.colorSpace=THREE.SRGBColorSpace;
     g.fillText('FOOTBALL ONLINE  •  HALA MADRID  •',8,17);
   });
   function board(len,x,z,rot){
-    const t=boardTex.clone();t.needsUpdate=true;t.repeat.set(len/14,1);
-    const m=new THREE.Mesh(new THREE.PlaneGeometry(len,1.1),new THREE.MeshBasicMaterial({map:t}));
-    m.position.set(x,.55,z);
-    m.rotation.y=rot;
-    scene.add(m);
+  const t=boardTex.clone();
+  t.needsUpdate=true;
+  t.repeat.set(len/14,1);
+
+  const frame=new THREE.Mesh(
+    new THREE.BoxGeometry(len,1.35,.22),
+    new THREE.MeshStandardMaterial({
+      color:0x151515,
+      metalness:.7,
+      roughness:.3
+    })
+  );
+  frame.position.set(x,.55,z);
+  frame.rotation.y=rot;
+  scene.add(frame);
+
+  const m=new THREE.Mesh(
+    new THREE.PlaneGeometry(len,1.1),
+    new THREE.MeshBasicMaterial({
+      map:t,
+      toneMapped:false
+    })
+  );
+  m.position.set(x,.55,z);
+  m.rotation.y=rot;
+  m.translateZ(.13);
+  scene.add(m);
   }
   board(108,-36.5,0,Math.PI/2);
   board(50,36.5,-29,-Math.PI/2);
@@ -238,6 +260,32 @@ stand(-46,0,140,false);
     const backNet=new THREE.Mesh(new THREE.PlaneGeometry(7.32,2.44),netMat);
     backNet.position.set(0,1.22,z>0?1.8:-1.8);
     goal.add(backNet);
+     // DARVOZA TO'RINING KATAKCHALARI
+const netLineMat=new THREE.MeshBasicMaterial({
+  color:0xffffff,
+  transparent:true,
+  opacity:.75
+});
+
+const backZ=z>0?1.82:-1.82;
+
+for(let x=-3.66;x<=3.66;x+=.4){
+  const v=new THREE.Mesh(
+    new THREE.BoxGeometry(.025,2.44,.025),
+    netLineMat
+  );
+  v.position.set(x,1.22,backZ);
+  goal.add(v);
+}
+
+for(let y=.2;y<2.44;y+=.35){
+  const h=new THREE.Mesh(
+    new THREE.BoxGeometry(7.32,.025,.025),
+    netLineMat
+  );
+  h.position.set(0,y,backZ);
+  goal.add(h);
+}
   }
   makeGoal(-52.5);
   makeGoal(52.5);
