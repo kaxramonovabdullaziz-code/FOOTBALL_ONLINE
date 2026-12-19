@@ -657,7 +657,7 @@ function introStep(dt){
 }
 
 function previewCam(){
-  camera.position.set(-115,82,0);
+  camera.position.set(-95,72,0);
   camera.lookAt(0,0,0);
 }
 
