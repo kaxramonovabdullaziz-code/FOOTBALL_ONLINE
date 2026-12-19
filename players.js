@@ -376,6 +376,17 @@ u.armR.rotation.x=k*.8;
 u.upper.rotation.x=k*.22;
 u.upper.rotation.z=k*.12;
     }
+     if(u.slideT>0){
+  u.slideT=Math.max(0,u.slideT-dt);
+  const k=Math.min(1,u.slideT/.12);
+  p.position.y=-.32*k;
+  p.rotation.x=-1.15*k;
+  u.upper.rotation.x=-.65*k;
+  u.legL.rotation.x=1.1*k;
+  u.legR.rotation.x=-.35*k;
+  u.armL.rotation.z=-1.2*k;
+  u.armR.rotation.z=1.2*k;
+     }
     if(celeb&&state==='goal'){try{emotePose(p,u,celeb);}catch(e){}}
   });
 }
