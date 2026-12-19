@@ -421,5 +421,73 @@ const CLUB_ROSTERS = {
     ["Desire Doue","FWD",91,14],
     ["Mika Godts","FWD",82,22],
     ["Quentin Ndjantou","FWD",76,47]
+  ],
+    "ASTON VILLA": [
+    ["Zion Suzuki","GK",86,1],
+    ["Marco Bizot","GK",80,40],
+    ["James Wright","GK",72,42],
+
+    ["Matty Cash","DEF",85,2],
+    ["Victor Lindelof","DEF",83,3],
+    ["Taylor Harwood-Bellis","DEF",82,4],
+    ["Tyrone Mings","DEF",84,5],
+    ["Matteo Ruggeri","DEF",85,13],
+    ["Pau Torres","DEF",87,14],
+    ["Ian Maatsen","DEF",86,22],
+    ["Aaron Wan-Bissaka","DEF",85,29],
+    ["Modou Keba Cisse","DEF",76,48],
+
+    ["Ross Barkley","MID",82,6],
+    ["John McGinn","MID",87,7],
+    ["Boubacar Kamara","MID",88,8],
+    ["Emiliano Buendia","MID",84,10],
+    ["Amadou Onana","MID",87,24],
+    ["Lamare Bogarde","MID",77,26],
+    ["Leon Goretzka","MID",88,27],
+    ["Joao Gomes","MID",86,35],
+    ["Johan Manzambi","MID",80,44],
+    ["George Hemmings","MID",72,53],
+
+    ["Nicolas Jackson","FWD",87,11],
+    ["Alejandro Garnacho","FWD",87,17],
+    ["Tammy Abraham","FWD",83,18],
+    ["Ibrahim Mbaye","FWD",78,19],
+    ["Brian Madjo","FWD",75,39],
+    ["Alysson","FWD",79,47]
+  ],
+    "ATHLETIC BILBAO": [
+    ["Unai Simon","GK",89,1],
+    ["Alex Padilla","GK",77,13],
+
+    ["Dani Vivian","DEF",87,3],
+    ["Aitor Paredes","DEF",83,4],
+    ["Yeray Alvarez","DEF",82,5],
+    ["Jesus Areso","DEF",83,12],
+    ["Aymeric Laporte","DEF",88,14],
+    ["Hugo Rincon","DEF",77,15],
+    ["Yuri Berchiche","DEF",84,17],
+    ["Johaneko Louis-Jean","DEF",75,31],
+    ["Unai Egiluz","DEF",76,0],
+
+    ["Benat Prados","MID",84,6],
+    ["Oihan Sancet","MID",88,8],
+    ["Inigo Ruiz de Galarreta","MID",84,16],
+    ["Mikel Jauregizar","MID",85,18],
+    ["Alejandro Rego","MID",77,20],
+    ["Benat Gerenabarrena","MID",76,24],
+    ["Peio Canales","MID",78,28],
+    ["Selton Sanchez","MID",75,44],
+
+    ["Alex Berenguer","FWD",85,7],
+    ["Inaki Williams","FWD",88,9],
+    ["Nico Williams","FWD",92,10],
+    ["Gorka Guruzeta","FWD",85,11],
+    ["Maroan Sannadi","FWD",80,21],
+    ["Nico Serrano","FWD",79,22],
+    ["Robert Navarro","FWD",81,23],
+    ["Alvaro Djalo","FWD",82,25],
+    ["Christian Imga","FWD",73,33],
+    ["Jesus Vizcay","FWD",72,34],
+    ["Aritz Conde","FWD",72,35]
   ]
 };
