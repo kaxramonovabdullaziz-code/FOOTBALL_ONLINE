@@ -450,12 +450,10 @@ function pickTeam(team){
   selectedTeam = team;
 
   homeColor = TEAM_COLORS[team] || 0xc9a13a;
-  awayColor = (homeColor === 0xf4f4f4) ? 0x1f2f55 : 0xf1f1f1;
+  awayColor = 0x1f2f55;
 
-  mode = 'quick';
-  oppName = 'AI JAMOA';
-
-  start3D();
+  mode = 'league';
+  startLeagueSeason();
 }
   // ===== LIGA MAVSUMI HISOBLASH =====
 let seasonData = {};
