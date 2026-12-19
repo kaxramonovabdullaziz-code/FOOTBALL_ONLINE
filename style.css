@@ -1014,3 +1014,175 @@ body {
   font-size:11px;
   padding:12px 5px;
 }
+/* ===== TELEFON EKRANIGA MOSLASH ===== */
+#playing{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100vh;
+  height:100dvh;
+  overflow:hidden;
+  padding:0;
+}
+
+#matchView{
+  width:100%;
+  height:100%;
+  height:100dvh;
+  overflow:hidden;
+}
+
+#playing #stadium{
+  width:100%;
+  height:100%;
+  min-height:0;
+}
+
+#controls{
+  height:clamp(125px,38dvh,165px);
+}
+
+#joyBase{
+  width:clamp(88px,26dvh,112px);
+  height:clamp(88px,26dvh,112px);
+  left:12px;
+  bottom:12px;
+}
+
+#joyKnob{
+  width:42px;
+  height:42px;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+}
+
+#actionBtns{
+  width:205px;
+  height:155px;
+  right:0;
+  bottom:0;
+}
+
+.a-zarba{
+  width:64px;
+  height:64px;
+  right:12px;
+  bottom:10px;
+  font-size:11px;
+}
+.a-pas{
+  width:50px;
+  height:50px;
+  right:82px;
+  bottom:10px;
+}
+.a-uzatma{
+  width:50px;
+  height:50px;
+  right:76px;
+  bottom:68px;
+}
+.a-fint{
+  width:46px;
+  height:46px;
+  right:12px;
+  bottom:82px;
+}
+.a-yugurish{
+  width:46px;
+  height:46px;
+  right:136px;
+  bottom:76px;
+  font-size:8px;
+}
+#powerBar{
+  right:12px;
+  bottom:78px;
+  width:64px;
+}
+
+#radar{
+  width:120px;
+  height:70px;
+  margin-left:-60px;
+  bottom:2px;
+}
+
+#hud{
+  padding:3px 6px;
+}
+.hud-btn{
+  width:32px;
+  height:30px;
+  font-size:14px;
+}
+.fmchip{
+  padding:6px;
+  font-size:10px;
+}
+
+#endPanel{
+  gap:8px;
+  padding:10px;
+}
+#endPanel h2{
+  font-size:24px;
+}
+#endPanel p{
+  font-size:14px;
+}
+#endPanel button{
+  min-width:min(200px,75vw);
+  padding:9px;
+  font-size:12px;
+}
+
+/* PAUZA OYNASI */
+#pausePanel{
+  position:absolute;
+  inset:0;
+  z-index:8;
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  background:#000d;
+}
+#pausePanel.show{
+  display:flex;
+}
+#pausePanel h2{
+  font-size:24px;
+}
+#pausePanel button{
+  width:min(220px,75vw);
+  padding:10px;
+  font-size:13px;
+}
+
+@media (orientation:landscape) and (max-height:450px){
+  #hud{padding:2px 5px}
+  #controls{height:130px}
+  #joyBase{
+    width:92px;
+    height:92px;
+    bottom:8px;
+    left:10px;
+  }
+  #joyKnob{width:38px;height:38px}
+  #actionBtns{height:125px;width:180px}
+  .a-zarba{width:58px;height:58px;right:8px;bottom:6px}
+  .a-pas{width:44px;height:44px;right:70px;bottom:6px}
+  .a-uzatma{width:44px;height:44px;right:66px;bottom:56px}
+  .a-fint{width:40px;height:40px;right:8px;bottom:68px}
+  .a-yugurish{width:40px;height:40px;right:118px;bottom:62px}
+  #powerBar{right:8px;bottom:68px;width:58px}
+  #radar{width:100px;height:58px;margin-left:-50px}
+}
+
+body:has(#playing.active){
+  overflow:hidden;
+  touch-action:none;
+}
