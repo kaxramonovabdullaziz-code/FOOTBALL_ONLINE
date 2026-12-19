@@ -213,5 +213,72 @@ const CLUB_ROSTERS = {
     ["Matias Fernandez-Pardo","FWD",83,20],
     ["Kyran Thompson","FWD",72,44],
     ["Vakhtang Salia","FWD",77,49]
+  ],
+    "MANCHESTER UNITED": [
+    ["Senne Lammens","GK",87,1],
+    ["Karl Darlow","GK",80,12],
+    ["Tom Heaton","GK",76,22],
+    ["Dermot Mee","GK",70,45],
+
+    ["Diogo Dalot","DEF",85,2],
+    ["Noussair Mazraoui","DEF",85,3],
+    ["Matthijs de Ligt","DEF",88,4],
+    ["Harry Maguire","DEF",84,5],
+    ["Lisandro Martinez","DEF",87,6],
+    ["Patrick Dorgu","DEF",83,13],
+    ["Leny Yoro","DEF",86,15],
+    ["Luke Shaw","DEF",84,23],
+    ["Ayden Heaven","DEF",78,26],
+    ["Harry Amass","DEF",75,41],
+
+    ["Mason Mount","MID",85,7],
+    ["Bruno Fernandes","MID",92,8],
+    ["Andrey Santos","MID",84,17],
+    ["Youri Tielemans","MID",87,18],
+    ["Carlos Baleba","MID",87,20],
+    ["Manuel Ugarte","MID",84,25],
+    ["Kobbie Mainoo","MID",87,37],
+    ["Jack Fletcher","MID",74,38],
+    ["Tyler Fletcher","MID",73,39],
+
+    ["Marcus Rashford","FWD",88,9],
+    ["Matheus Cunha","FWD",88,10],
+    ["Joshua Zirkzee","FWD",84,11],
+    ["Amad Diallo","FWD",87,16],
+    ["Bryan Mbeumo","FWD",89,19],
+    ["Benjamin Sesko","FWD",89,30],
+    ["Shea Lacey","FWD",76,31]
+  ],
+    "REAL MADRID": [
+    ["Thibaut Courtois","GK",92,1],
+    ["Andriy Lunin","GK",86,13],
+    ["Sergio Mestre","GK",75,26],
+    ["Javi Navarro","GK",72,31],
+
+    ["Raul Asencio","DEF",84,2],
+    ["Eder Militao","DEF",88,3],
+    ["Dean Huijsen","DEF",87,4],
+    ["Trent Alexander-Arnold","DEF",89,12],
+    ["Ibrahima Konate","DEF",88,16],
+    ["Marc Cucurella","DEF",86,17],
+    ["Alvaro Carreras","DEF",85,18],
+    ["Antonio Rudiger","DEF",88,22],
+    ["Denzel Dumfries","DEF",87,24],
+
+    ["Jude Bellingham","MID",93,5],
+    ["Eduardo Camavinga","MID",88,6],
+    ["Federico Valverde","MID",92,8],
+    ["Aurelien Tchouameni","MID",89,14],
+    ["Arda Guler","MID",88,15],
+    ["Bernardo Silva","MID",90,20],
+    ["Thiago Pitarch","MID",77,27],
+
+    ["Vinicius Junior","FWD",94,7],
+    ["Endrick","FWD",86,9],
+    ["Kylian Mbappe","FWD",96,10],
+    ["Rodrygo","FWD",90,11],
+    ["Carlos Espi","FWD",78,19],
+    ["Brahim Diaz","FWD",87,21],
+    ["Yan Diomande","FWD",82,25]
   ]
 };
