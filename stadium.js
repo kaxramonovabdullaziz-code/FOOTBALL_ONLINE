@@ -409,6 +409,7 @@ for(let y=.2;y<2.44;y+=.35){
     tg.add(light);
   }
 })();
+}
 // ---------- MUXLISLAR ANIMATSIYASI (har kadrda chaqiriladi) ----------
 // crowdE va ambG o'zgaruvchilari game.js da e'lon qilingan
 function crowdUpdate(now,dt){
