@@ -416,7 +416,7 @@ if(matchPaused)return;
     if(state==='intro'){
       introStep(dt);
       animatePlayers(dt);
-      if(intro&&intro.phase===2)followCamera(dt);else introCam(dt);
+      if(intro&&intro.phase===2)followCamera(dt);else previewCam();
       drawRadar();
       return;
     }
