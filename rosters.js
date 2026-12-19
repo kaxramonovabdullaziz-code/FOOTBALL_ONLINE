@@ -741,4 +741,76 @@ const CLUB_ROSTERS = {
     ["Yaser Asprilla","FWD",85,22],
     ["Carles Pérez","FWD",83,23]
   ],
+    "CRYSTAL PALACE": [
+    // Darvozabonlar
+    ["Dean Henderson","GK",88,1],
+    ["Remi Matthews","GK",76,31],
+    ["Walter Benitez","GK",84,44],
+
+    // Himoyachilar
+    ["Tyrick Mitchell","DEF",85,3],
+    ["Chadi Riad","DEF",83,4],
+    ["Axel Disasi","DEF",85,5],
+    ["Jaydee Canvot","DEF",79,6],
+    ["Takehiro Tomiyasu","DEF",85,17],
+    ["Honest Ahanor","DEF",80,21],
+    ["Anan Khalaili","DEF",82,25],
+    ["Chris Richards","DEF",85,26],
+    ["Oscar Mingueza","DEF",85,30],
+    ["Ben Chilwell","DEF",84,33],
+
+    // Yarim himoyachilar
+    ["Jefferson Lerma","MID",85,8],
+    ["Yeremy Pino","MID",87,10],
+    ["Daichi Kamada","MID",85,18],
+    ["Will Hughes","MID",82,19],
+    ["Adam Wharton","MID",89,20],
+    ["Quinten Timber","MID",86,23],
+    ["Dario Osorio","MID",83,24],
+    ["Cheick Doucoure","MID",85,28],
+
+    // Hujumchilar
+    ["Ismaila Sarr","FWD",88,7],
+    ["Eddie Nketiah","FWD",84,9],
+    ["Dwight McNeil","FWD",85,11],
+    ["Zavier Gozo","FWD",78,12],
+    ["Jean-Philippe Mateta","FWD",89,14],
+    ["Jorgen Strand Larsen","FWD",87,22],
+    ["Evann Guessand","FWD",85,29],
+    ["Matheus Franca","FWD",82,27]
+  ],
+    "GETAFE": [
+    // Darvozabonlar
+    ["Jiri Letacek","GK",82,1],
+    ["David Soria","GK",86,13],
+
+    // Himoyachilar
+    ["Dj ene","DEF",84,2],
+    ["Davinchi","DEF",77,3],
+    ["Saba Sazonov","DEF",81,4],
+    ["Abdel Abqar","DEF",83,5],
+    ["Dani Carvajal","DEF",88,14],
+    ["Sebastian Boselli","DEF",80,15],
+    ["Kiko Femenia","DEF",82,17],
+    ["Andres Garcia","DEF",82,21],
+    ["Johan Mojica","DEF",84,22],
+    ["Zaid Romero","DEF",82,24],
+    ["Jean Ives Valou","DEF",76,26],
+
+    // Yarim himoyachilar
+    ["Mario Martin","MID",83,6],
+    ["Nemanja Gudelj","MID",85,8],
+    ["Ramon Terrats","MID",82,11],
+    ["Francho Serrano","MID",83,16],
+    ["Christantus Uche","MID",84,18],
+    ["Orel Mangala","MID",85,23],
+    ["Alberto Risco","MID",79,28],
+
+    // Hujumchilar
+    ["Juanmi","FWD",83,7],
+    ["Borja Mayoral","FWD",86,9],
+    ["Martin Satriano","FWD",83,10],
+    ["Enes Unal","FWD",85,19],
+    ["Ivan Azon","FWD",82,20]
+  ],
 };
