@@ -182,7 +182,7 @@ function createPlayer(x,z,o){
     latheGeo('torso2',[[0,.43],[.2,.43],[.45,.52],[.7,.63],[.86,.68],[.95,.58],[1,.25]],-.67,.7,15,24,true),
     jerseyMat(o.kit,o.accent,o.stripe||0,o.skin,gk),0,.82,0);
   torso.scale.set(1.08,1,.68);
-  add(upper,geo('neck2',()=>new THREE.CylinderGeometry(.15,.19,.34,12)),skin,0,1.6,-.01);
+  add(upper,geo('neck2',()=>new THREE.CylinderGeometry(.13,.16,.3,16)),skin,0,1.6,-.01);
 
   // ----- Bosh -----
   const head=add(upper,geo('head2',()=>new THREE.SphereGeometry(.37,24,18)),skin,0,2.06,0);
