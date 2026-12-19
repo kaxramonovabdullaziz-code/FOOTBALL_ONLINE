@@ -748,6 +748,12 @@ function handleActions(dt,moving){
   const f=facingVec();
   const m=Math.hypot(joy.x,joy.y);
   const dir=m>.2?{x:-joy.y/m,z:joy.x/m}:f;
+   if(aimArrow){
+  aimArrow.visible=can && A.zarba;
+  aimArrow.position.set(ball.position.x,0.9,ball.position.z);
+  aimArrow.setDirection(new THREE.Vector3(dir.x,0,dir.z).normalize());
+  aimArrow.setLength(7+charge*8,1.5,0.9);
+   }
 
   if(held){
     if(held===controlled && ((A.pas&&!P.pas)||(A.uzatma&&!P.uzatma)||(A.zarba&&!P.zarba))){
