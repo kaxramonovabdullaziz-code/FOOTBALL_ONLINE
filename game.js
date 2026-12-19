@@ -18,7 +18,8 @@ let lastTeam='home', foulCD=0, spKind='', spTeam='', spTaker=null, referee=null;
 
 // === 2-YANGILANISH: yangi o'zgaruvchilar ===
 let HALF_REAL = 150;          // 1 yarim = 150 soniya (o'yinda 45 daqiqa)
-let state = 'play';             // play | start | goal | break | end | setp let matchPaused = false;
+let state = 'play';          // play | start | goal | break | end | setp 
+let matchPaused = false;
 let freezeT = 0, stamina = 1;
 let aiLock = 0, aiTackleCD = 0, aiDecideT = 0, noSwitchT = 0, switchT = 0;
 let difficulty = 1, soundOn = true, coins = 10000, actx = null;
