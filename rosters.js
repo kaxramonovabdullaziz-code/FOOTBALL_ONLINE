@@ -1186,4 +1186,73 @@ const CLUB_ROSTERS = {
     ["Chidera Ejuke","FWD",83,21],
     ["Miguel Sierra","FWD",78,30]
   ],
+    "WOLVERHAMPTON WANDERERS": [
+    // Darvozabonlar
+    ["Jose Sa","GK",86,1],
+    ["Joao Virginia","GK",78,13],
+    ["John Ruddy","GK",74,26],
+
+    // Himoyachilar
+    ["Kieran Trippier","DEF",85,2],
+    ["Hugo Bueno","DEF",82,3],
+    ["Yerson Mosquera","DEF",84,15],
+    ["Toti","DEF",83,24],
+    ["Ghislain Konan","DEF",80,33],
+    ["Nasser Djiga","DEF",81,34],
+    ["Ladislav Krejci","DEF",85,37],
+    ["Jackson Tchatchoua","DEF",83,38],
+
+    // Yarim himoyachilar
+    ["Marshall Munetsi","MID",83,5],
+    ["Andre","MID",85,7],
+    ["Jordan James","MID",82,8],
+    ["Boubacar Traore","MID",81,12],
+    ["Tommy Doyle","MID",83,20],
+    ["Jean-Ricner Bellegarde","MID",84,27],
+    ["Fer Lopez","MID",82,28],
+
+    // Hujumchilar
+    ["Raul Jimenez","FWD",84,9],
+    ["Adam Armstrong","FWD",85,10],
+    ["Bertrand Traore","FWD",82,11],
+    ["Sean Neave","FWD",76,14],
+    ["Rafiki Said","FWD",81,19],
+    ["Rodrigo Gomes","FWD",83,21],
+    ["Tawanda Chirewa","FWD",77,23],
+    ["Enso Gonzalez","FWD",78,30],
+    ["Mateus Mane","FWD",80,36]
+  ],
+    "REAL SOCIEDAD": [
+    // Darvozabonlar
+    ["Alex Remiro","GK",88,1],
+    ["Unai Marrero","GK",81,13],
+
+    // Himoyachilar
+    ["Jon Aramburu","DEF",85,2],
+    ["Aihen Munoz","DEF",82,3],
+    ["Igor Zubeldia","DEF",85,5],
+    ["Jon Martin","DEF",84,6],
+    ["Jon Pacheco","DEF",83,16],
+    ["Sergio Gomez","DEF",85,17],
+    ["Mamadou Sarr","DEF",84,19],
+    ["Alvaro Odriozola","DEF",81,20],
+    ["Hector Fort","DEF",83,22],
+
+    // Yarim himoyachilar
+    ["Jon Gorrotxategi","MID",84,4],
+    ["Benat Turrientes","MID",84,8],
+    ["Pablo Marin","MID",82,15],
+    ["Carlos Soler","MID",86,18],
+    ["Yangel Herrera","MID",85,21],
+    ["Arsen Zakharyan","MID",84,23],
+    ["Luka Sucic","MID",86,24],
+
+    // Hujumchilar
+    ["Ander Barrenetxea","FWD",85,7],
+    ["Mikel Oyarzabal","FWD",89,10],
+    ["Takefusa Kubo","FWD",89,14],
+    ["Orri Oskarsson","FWD",85,9],
+    ["Goncalo Guedes","FWD",86,11],
+    ["Job Ochieng","FWD",79,12]
+  ],
 };
