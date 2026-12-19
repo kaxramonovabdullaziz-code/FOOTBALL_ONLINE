@@ -1126,4 +1126,64 @@ const CLUB_ROSTERS = {
     ["Joselillo Gaitan","FWD",74,28],
     ["Albert Garcia","FWD",75,29]
   ],
+    "NOTTINGHAM FOREST": [
+    ["John Victor","GK",84,12],
+    ["Matz Sels","GK",86,26],
+    ["Steven Benda","GK",78,33],
+
+    ["Ousmane Diomande","DEF",86,2],
+    ["Neco Williams","DEF",83,3],
+    ["Murillo","DEF",87,5],
+    ["Jair Cunha","DEF",82,23],
+    ["Luca Netz","DEF",82,25],
+    ["Daniel Munoz","DEF",85,27],
+    ["Nikola Milenkovic","DEF",86,31],
+    ["Ola Aina","DEF",84,34],
+    ["Nicolo Savona","DEF",82,37],
+
+    ["Ibrahim Sangare","MID",84,6],
+    ["Nicolas Dominguez","MID",83,8],
+    ["Morgan Gibbs-White","MID",88,10],
+    ["Xaver Schlager","MID",85,21],
+    ["Ryan Yates","MID",82,22],
+    ["James McAtee","MID",84,24],
+
+    ["Callum Hudson-Odoi","FWD",85,7],
+    ["Chris Wood","FWD",85,9],
+    ["Igor Jesus","FWD",84,11],
+    ["Dan Ndoye","FWD",85,14],
+    ["Arnaud Kalimuendo","FWD",84,15],
+    ["Liam Delap","FWD",86,19]
+  ],
+    "SEVILLA": [
+    ["Odysseas Vlachodimos","GK",85,1],
+    ["Fran Gonzalez","GK",78,13],
+    ["Rafa Romero","GK",75,33],
+
+    ["Juan Iglesias","DEF",82,2],
+    ["Julio Diaz","DEF",78,3],
+    ["Kike Salas","DEF",83,4],
+    ["Andres Castrin","DEF",80,5],
+    ["Abdoulaye Sangante","DEF",82,12],
+    ["Fabio Cardoso","DEF",82,15],
+    ["Gabriel Suazo","DEF",83,17],
+    ["Jose Angel Carmona","DEF",84,22],
+    ["Marcao","DEF",82,23],
+
+    ["Lucien Agoume","MID",85,6],
+    ["Giorgi Kochorashvili","MID",83,8],
+    ["Ruben Vargas","MID",85,11],
+    ["Manu Bueno","MID",80,14],
+    ["Jon Guridi","MID",82,18],
+    ["Yvan Fofana","MID",83,24],
+
+    ["Alfon Gonzalez","FWD",82,7],
+    ["Robbie Ure","FWD",80,9],
+    ["Peque Fernandez","FWD",82,10],
+    ["Isaac Romero","FWD",84,16],
+    ["Luka Stassin","FWD",85,19],
+    ["Felix Correia","FWD",84,20],
+    ["Chidera Ejuke","FWD",83,21],
+    ["Miguel Sierra","FWD",78,30]
+  ],
 };
