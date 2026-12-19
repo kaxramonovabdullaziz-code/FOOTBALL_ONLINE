@@ -1220,10 +1220,14 @@ function releaseThrow(p,dx,dz){
 
 function setFormation(f){
   formation=f;
+  squadSelected=null;
+
   ['4-4-2','4-3-3','3-5-2'].forEach((n,i)=>{
     const b=document.getElementById('fm'+i);
     if(b)b.textContent=(n===f?'✔ ':'')+n;
   });
+
+  renderSquad();
 }
 
 function goStart(){
