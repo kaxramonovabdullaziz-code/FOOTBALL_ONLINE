@@ -301,18 +301,18 @@ const netLineMat=new THREE.MeshBasicMaterial({
 
 const backZ=z>0?1.82:-1.82;
 
-for(let x=-3.66;x<=3.66;x+=.4){
+for(let x=-4.5;x<=4.5;x+=.4){
   const v=new THREE.Mesh(
-    new THREE.BoxGeometry(.025,2.44,.025),
+    new THREE.BoxGeometry(.025,3,.025),
     netLineMat
   );
-  v.position.set(x,1.22,backZ);
+  v.position.set(x,1.5,backZ);
   goal.add(v);
 }
 
-for(let y=.2;y<2.44;y+=.35){
+for(let y=.2;y<=3;y+=.35){
   const h=new THREE.Mesh(
-    new THREE.BoxGeometry(7.32,.025,.025),
+    new THREE.BoxGeometry(9,.025,.025),
     netLineMat
   );
   h.position.set(0,y,backZ);
