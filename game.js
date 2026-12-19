@@ -1028,6 +1028,7 @@ function updateTeams(dt){
   noSwitchT=Math.max(0,noSwitchT-dt);
   const bx=ball.position.x, bz=ball.position.z;
   const spA=[5.2,6.3,7.4][difficulty];
+   const nA=nearestTo(awayPlayers,bx,bz,null);
 
   // Yugurib raqibga urilsangiz: faul
   if(foulCD<=0 && actions.yugurish && (Math.abs(joy.x)+Math.abs(joy.y))>.3){
