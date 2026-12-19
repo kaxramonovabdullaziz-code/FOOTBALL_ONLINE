@@ -222,7 +222,7 @@ add(upper,geo('pupil',()=>new THREE.SphereGeometry(.027,10,8)),dark,.13*sd,2.05,
   const slvBase=o.sleeve||o.kit;
   function mkArm(side){
     const g=new THREE.Group();
-    g.position.set(.78*side,1.32,0);
+    g.position.set(.74*side,1.32,0);
     upper.add(g);
     const dl=add(g,geo('delt',()=>new THREE.SphereGeometry(.17,14,10)),sleeveMat(slvBase,o.accent),0,-.02,0);
     dl.scale.set(1,1.05,1);
