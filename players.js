@@ -186,7 +186,7 @@ function createPlayer(x,z,o){
 
   // ----- Bosh -----
   const head=add(upper,geo('head2',()=>new THREE.SphereGeometry(.37,24,18)),skin,0,2.06,0);
-  head.scale.set(.96,1.12,.98);
+  head.scale.set(1.02,1.08,.96);
   const jaw=add(upper,geo('jaw',()=>new THREE.SphereGeometry(.27,16,12)),skin,0,1.9,-.05);
   jaw.scale.set(1,.82,.92);
   const hs=o.hairStyle||0;
