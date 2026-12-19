@@ -363,10 +363,6 @@ function animatePlayers(dt){
     u.upper.rotation.x=-u.sw*.12;
      p.position.y=Math.abs(Math.sin(u.ph*2))*.055*u.sw;
 u.upper.rotation.z=Math.sin(u.ph)*.025*u.sw;
-     p.position.y=Math.abs(Math.sin(u.ph*2))*.055*u.sw;
-u.upper.rotation.z=Math.sin(u.ph)*.025*u.sw;
-     p.position.y=Math.abs(Math.sin(u.ph*2))*.055*u.sw;
-u.upper.rotation.z=Math.sin(u.ph)*.025*u.sw;
     if(u.throwing){u.armL.rotation.x=u.armR.rotation.x=2.9;u.upper.rotation.x=-.25;}
     else if(u.throwT>0){u.throwT=Math.max(0,u.throwT-dt);const k=1-u.throwT/.3;u.armL.rotation.x=u.armR.rotation.x=2.9-k*2.4;u.upper.rotation.x=.2*k;}
     if(u.kickT>0){
