@@ -609,4 +609,78 @@ const CLUB_ROSTERS = {
     ["Charalampos Kostoulas","FWD",83,19],
     ["Evan Ferguson","FWD",85,28]
   ],
+    "BRENTFORD": [
+    // Darvozabonlar
+    ["Caoimhin Kelleher","GK",86,1],
+    ["Hakon Valdimarsson","GK",79,12],
+    ["Ellery Balcombe","GK",73,31],
+
+    // Himoyachilar
+    ["Aaron Hickey","DEF",84,2],
+    ["Rico Henry","DEF",84,3],
+    ["Sepp van den Berg","DEF",85,4],
+    ["Kristoffer Ajer","DEF",84,20],
+    ["Nathan Collins","DEF",86,22],
+    ["Malick Diouf","DEF",83,25],
+    ["Michael Kayode","DEF",82,33],
+    ["Kim Ji-Soo","DEF",78,36],
+    ["Jannik Schuster","DEF",77,44],
+    ["Benjamin Fredrick","DEF",76,48],
+
+    // Yarim himoyachilar
+    ["Yehor Yarmoliuk","MID",83,6],
+    ["Mathias Jensen","MID",84,8],
+    ["Josh Dasilva","MID",82,10],
+    ["Fabio Carvalho","MID",85,14],
+    ["Antoni Milambo","MID",83,17],
+    ["Mamadou Sangare","MID",84,18],
+    ["Mikkel Damsgaard","MID",86,24],
+    ["Vitaly Janelt","MID",84,27],
+
+    // Hujumchilar
+    ["Kevin Schade","FWD",86,7],
+    ["Igor Thiago","FWD",87,9],
+    ["Dango Ouattara","FWD",85,11],
+    ["Callum Wilson","FWD",84,13],
+    ["Jaidon Anthony","FWD",81,19],
+    ["Keane Lewis-Potter","FWD",83,23],
+    ["Gustavo Nunes","FWD",80,39],
+    ["Kaye Furo","FWD",77,47]
+  ],
+    "CELTA VIGO": [
+    // Darvozabonlar
+    ["Altay Bayindir","GK",84,1],
+    ["Andrei Radu","GK",82,13],
+    ["Ivan Villar","GK",78,25],
+
+    // Himoyachilar
+    ["Carl Starfelt","DEF",84,2],
+    ["Marcos Alonso","DEF",85,3],
+    ["Abdoulaye Faye","DEF",80,4],
+    ["Sergio Carreira","DEF",82,5],
+    ["Alvaro Nunez","DEF",81,15],
+    ["Javi Rueda","DEF",80,17],
+    ["Yoel Lago","DEF",78,18],
+    ["Javi Rodriguez","DEF",81,20],
+    ["Sebastian Caceres","DEF",84,21],
+    ["Javi Galan","DEF",83,22],
+
+    // Yarim himoyachilar
+    ["Ilaix Moriba","MID",84,6],
+    ["Miguel Roman","MID",82,8],
+    ["Aleix Febas","MID",83,14],
+    ["Andres Antanon","MID",76,28],
+    ["Sergio Bajcetic","MID",80,29],
+
+    // Hujumchilar
+    ["Borja Iglesias","FWD",86,7],
+    ["Ferran Jutgla","FWD",84,9],
+    ["Iago Aspas","FWD",88,10],
+    ["Pablo Duran","FWD",82,11],
+    ["Hugo Gonzalez","FWD",80,16],
+    ["Williot Swedberg","FWD",84,19],
+    ["Hugo Alvarez","FWD",83,23],
+    ["Couhaib Driouech","FWD",82,24],
+    ["Jones El-Abdellaoui","FWD",79,39]
+  ],
 };
