@@ -153,7 +153,7 @@ function crest(name,color){
     return '<div class="tv-title"><div class="tv-bar">'+
       '<div class="tv-team home">'+crest(h,hc)+'<div><b>'+esc(h)+'</b><span class="ln" style="--c:'+hx(hc)+'"></span></div></div>'+
       '<div class="tv-mid"><small>'+esc(leagueName())+'</small><div class="tv-vs">VS</div><span>'+esc(roundText())+'</span></div>'+
-      '<div class="tv-team away"><span class="tv-crest" style="--c:'+hx(ac)+';--t:'+txt(ac)+'">'+esc(ab(a))+'</span><div><b>'+esc(a)+'</b><span class="ln" style="--c:'+hx(ac)+'"></span></div></div>'+
+      '<div class="tv-team away">'+crest(a,ac)+'<div><b>'+esc(a)+'</b><span class="ln" style="--c:'+hx(ac)+'"></span></div></div>'+
       '</div><div class="tv-venue">'+stadium+'<small>MADRID • ISPANIYA</small></div></div>';
   }
 
