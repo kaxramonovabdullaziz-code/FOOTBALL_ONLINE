@@ -244,7 +244,7 @@ add(upper,geo('pupil',()=>new THREE.SphereGeometry(.027,10,8)),dark,.13*sd,2.05,
   // ----- Oyoqlar (sondan aylanadi) -----
   function mkLeg(side){
     const g=new THREE.Group();
-    g.position.set(.27*side,1.2,0);
+    g.position.set(.29*side,1.2,0);
     group.add(g);
     // shorti oyog'i (yon chiziq bilan)
     add(g,latheGeo('shortLeg2',[[0,.245],[1,.3]],-.46,0,4,16),shortsMat(o.shorts,o.accent,side),0,0,0);
