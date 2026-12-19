@@ -186,6 +186,7 @@ grassTex.colorSpace=THREE.SRGBColorSpace;
       g.stroke();
     }
   }
+  }
   const crowdTex=cvs(256,128,(g,w,h)=>drawFans(g,w,h,.95,'#101a3c'));
   const crowdTex2=cvs(256,128,(g,w,h)=>drawFans(g,w,h,.4,null));
   const poleGeo=new THREE.CylinderGeometry(.05,.05,3,5), poleMat=new THREE.MeshBasicMaterial({color:0xcccccc});
