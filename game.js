@@ -1725,7 +1725,19 @@ function beginMatch(){
   document.getElementById('hudAway').textContent=abbr(oppName);
   document.getElementById('hudForm').textContent=formation+' Attack ▾';
   document.getElementById('crestH').style.background=hex6(homeColor);
-  document.getElementById('crestA').style.background=hex6(awayColor);
+document.getElementById('crestA').style.background=hex6(awayColor);
+
+const hLogo=clubLogoUrl(selectedTeam);
+const aLogo=clubLogoUrl(oppName);
+
+document.getElementById('crestH').innerHTML=hLogo
+  ? '<img src="'+hLogo+'" style="width:100%;height:100%;object-fit:contain">'
+  : '';
+
+document.getElementById('crestA').innerHTML=aLogo
+  ? '<img src="'+aLogo+'" style="width:100%;height:100%;object-fit:contain">'
+  : '';
+  
   document.getElementById('endAgain').style.display=(mode==='tour')?'none':'';
   document.getElementById('endNext').style.display=(mode==='tour')?'':'none';
   resetScores();
