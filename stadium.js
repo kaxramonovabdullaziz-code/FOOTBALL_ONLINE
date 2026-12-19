@@ -172,7 +172,7 @@ grassTex.colorSpace=THREE.SRGBColorSpace;
       // Futbolka
       g.fillStyle=FAN_COLS[(Math.random()*FAN_COLS.length)|0];
       g.beginPath();
-      g.roundRect(cx-5,cy+4,10,9,2);
+      g.fillRect(cx-5,cy+4,10,9);
       g.fill();
 
       // Qo'llar
