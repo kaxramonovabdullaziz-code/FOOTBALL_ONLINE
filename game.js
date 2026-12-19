@@ -1465,7 +1465,6 @@ function closePack(){
   document.getElementById('packOverlay').classList.remove('show');
 }
 
-function renderSquad(){
 
 function renderSquad(){
   const roster=getClubRoster();
