@@ -521,6 +521,46 @@ function playNextRound(){
   awayColor=TEAM_COLORS[oppName]||0x1f2f55;
   start3D();
 }
+  
+function recordLeagueResult(home,away){
+  const homeName=Object.keys(seasonData).find(
+    c=>c.toUpperCase()===selectedTeam.toUpperCase()
+  );
+  const awayName=Object.keys(seasonData).find(
+    c=>c.toUpperCase()===oppName.toUpperCase()
+  );
+
+  if(!homeName || !awayName) return;
+
+  const h=seasonData[homeName];
+  const a=seasonData[awayName];
+
+  h.p++;
+  a.p++;
+
+  h.gf+=home;
+  h.ga+=away;
+  a.gf+=away;
+  a.ga+=home;
+
+  if(home>away){
+    h.w++;
+    h.pts+=3;
+    a.l++;
+  }else if(home<away){
+    a.w++;
+    a.pts+=3;
+    h.l++;
+  }else{
+    h.d++;
+    a.d++;
+    h.pts++;
+    a.pts++;
+  }
+
+  renderSeasonTable();
+}
+
 </script>
 
 </body>
