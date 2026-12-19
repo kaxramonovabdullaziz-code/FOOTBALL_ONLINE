@@ -67,5 +67,45 @@ const CLUB_ROSTERS = {
     ["Allan Elias","FWD",82,37],
     ["Antoine Semenyo","FWD",87,42],
     ["Ryan McAidoo","FWD",73,56]
+  ],
+    "LIVERPOOL": [
+    // Darvozabonlar
+    ["Alisson Becker","GK",91,1],
+    ["Giorgi Mamardashvili","GK",87,25],
+    ["Freddie Woodman","GK",76,28],
+    ["Vitezslav Jaros","GK",75,56],
+    ["Harvey Davies","GK",70,95],
+
+    // Himoyachilar
+    ["Joe Gomez","DEF",84,2],
+    ["Virgil van Dijk","DEF",92,4],
+    ["Jeremy Jacquet","DEF",83,5],
+    ["Milos Kerkez","DEF",86,6],
+    ["Conor Bradley","DEF",83,12],
+    ["Giovanni Leoni","DEF",80,15],
+    ["Kostas Tsimikas","DEF",82,21],
+    ["Jeremie Frimpong","DEF",88,30],
+    ["Ronald Araujo","DEF",88,33],
+    ["Luke Chambers","DEF",74,44],
+
+    // Yarim himoyachilar
+    ["Wataru Endo","MID",82,3],
+    ["Florian Wirtz","MID",92,7],
+    ["Dominik Szoboszlai","MID",90,8],
+    ["Alexis Mac Allister","MID",90,10],
+    ["Ryan Gravenberch","MID",88,38],
+    ["Trey Nyoni","MID",76,42],
+    ["James McConnell","MID",74,53],
+
+    // Hujumchilar
+    ["Alexander Isak","FWD",92,9],
+    ["Federico Chiesa","FWD",84,14],
+    ["Cody Gakpo","FWD",88,18],
+    ["Hugo Ekitike","FWD",88,22],
+    ["Victor Munoz","FWD",80,23],
+    ["Bradley Barcola","FWD",89,29],
+    ["Lewis Koumas","FWD",76,67],
+    ["Rio Ngumoha","FWD",78,73],
+    ["Jayden Danns","FWD",75,76]
   ]
 };
