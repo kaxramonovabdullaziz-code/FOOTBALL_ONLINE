@@ -457,6 +457,72 @@ function pickTeam(team){
 
   start3D();
 }
+  // ===== LIGA MAVSUMI HISOBLASH =====
+let seasonData = {};
+let seasonRound = 0;
+let seasonFixtures = [];
+
+function startLeagueSeason(){
+  const clubs = LEAGUE_TEAMS[selectedLeague] || [];
+  seasonRound = 0;
+  seasonFixtures = clubs.filter(c => c.toUpperCase() !== selectedTeam);
+
+  seasonData = {};
+  clubs.forEach(c => {
+    seasonData[c] = {
+      p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0
+    };
+  });
+
+  renderSeasonTable();
+  show('season');
+}
+
+function renderSeasonTable(){
+  const body = document.getElementById('seasonTableBody');
+  if(!body) return;
+
+  const rows = Object.keys(seasonData).sort((a,b)=>{
+    const x=seasonData[a], y=seasonData[b];
+    return y.pts-x.pts ||
+      (y.gf-y.ga)-(x.gf-x.ga) ||
+      y.gf-x.gf;
+  });
+
+  body.innerHTML = rows.map((name,i)=>{
+    const s=seasonData[name];
+    const logoId = {
+      'Arsenal':359,'Liverpool':364,
+      'Manchester City':382,'Chelsea':363,
+      'Real Madrid':86,'Barcelona':83
+    }[name];
+
+    const logo=logoId
+      ? `<img src="https://a.espncdn.com/i/teamlogos/soccer/500/${logoId}.png" width="22">`
+      : '⚽';
+
+    return `<tr>
+      <td>${i+1}</td>
+      <td>${logo} ${name}</td>
+      <td>${s.p}</td><td>${s.w}</td>
+      <td>${s.d}</td><td>${s.l}</td>
+      <td>${s.gf}</td><td>${s.ga}</td>
+      <td>${s.gf-s.ga}</td><td>${s.pts}</td>
+    </tr>`;
+  }).join('');
+}
+
+function playNextRound(){
+  if(seasonRound>=seasonFixtures.length){
+    alert('MAVSUM TUGADI!');
+    return;
+  }
+
+  oppName=seasonFixtures[seasonRound];
+  seasonRound++;
+  awayColor=TEAM_COLORS[oppName]||0x1f2f55;
+  start3D();
+}
 </script>
 
 </body>
