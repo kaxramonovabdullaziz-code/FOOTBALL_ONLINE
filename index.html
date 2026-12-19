@@ -310,7 +310,8 @@ function selectLeague(league){
     </button>
   `).join('');
 
-  show('teams');
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+document.getElementById('teams').classList.add('active');
 }
 
     
