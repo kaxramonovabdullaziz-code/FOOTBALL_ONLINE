@@ -489,5 +489,66 @@ const CLUB_ROSTERS = {
     ["Christian Imga","FWD",73,33],
     ["Jesus Vizcay","FWD",72,34],
     ["Aritz Conde","FWD",72,35]
-  ]
+  ],
+    "EVERTON": [
+    ["Jordan Pickford","GK",89,1],
+    ["Mark Travers","GK",80,12],
+    ["Tom King","GK",72,31],
+
+    ["Ainsley Maitland-Niles","DEF",82,2],
+    ["Jarrad Branthwaite","DEF",87,4],
+    ["Michael Keane","DEF",82,5],
+    ["James Tarkowski","DEF",85,6],
+    ["Jake O'Brien","DEF",83,15],
+    ["Vitalii Mykolenko","DEF",84,16],
+
+    ["Kiernan Dewsbury-Hall","MID",86,8],
+    ["Jack Grealish","MID",88,10],
+    ["Christian Norgaard","MID",85,23],
+    ["Charly Alcaraz","MID",83,24],
+    ["Hayden Hackney","MID",82,30],
+    ["Merlin Rohl","MID",82,34],
+    ["James Garner","MID",85,37],
+    ["Harrison Armstrong","MID",78,45],
+
+    ["Thierno Barry","FWD",85,11],
+    ["Tyrique George","FWD",81,19],
+    ["Tyler Dibling","FWD",84,20],
+    ["Brennan Johnson","FWD",86,22],
+    ["Braiden Graham","FWD",74,58]
+  ],
+    "REAL BETIS": [
+    ["Alvaro Valles","GK",85,1],
+    ["Diego Conde","GK",81,13],
+    ["Yan","GK",72,30],
+    ["Manu Gonzalez","GK",73,31],
+
+    ["Hector Bellerin","DEF",82,2],
+    ["Diego Llorente","DEF",84,3],
+    ["Natan","DEF",84,4],
+    ["Marc Bartra","DEF",83,5],
+    ["Fran Garcia","DEF",85,11],
+    ["Valentin Gomez","DEF",82,16],
+    ["Junior Firpo","DEF",83,23],
+
+    ["Facundo Bernal","MID",82,6],
+    ["Pablo Fornals","MID",86,8],
+    ["Angel Ortiz","MID",77,12],
+    ["Iker Losada","MID",80,14],
+    ["Alvaro Fidalgo","MID",85,15],
+    ["Rodrigo Riquelme","MID",85,17],
+    ["Nelson Deossa","MID",84,18],
+    ["Giovani Lo Celso","MID",88,20],
+    ["Marc Roca","MID",84,21],
+    ["Isco","MID",90,22],
+    ["Dani Ceballos","MID",87,25],
+
+    ["Antony","FWD",88,7],
+    ["Cucho Hernandez","FWD",86,9],
+    ["Abde Ezzalzouli","FWD",87,10],
+    ["Troy Parrott","FWD",83,19],
+    ["Aitor Ruibal","FWD",84,24],
+    ["Jose Antonio Morante","FWD",74,27],
+    ["Rodrigo Marina","FWD",73,29]
+  ],
 };
