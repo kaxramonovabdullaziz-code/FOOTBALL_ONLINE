@@ -861,8 +861,8 @@ function updateBall(dt,moving){
   // AUT (yon chiziq)
   if(Math.abs(ball.position.x)>33.5){outBall();return;}
 
-  const goalHalf = 3.9;
-  const goalH = 2.5;
+  const goalHalf = 4.7;
+const goalH = 3.1;
 
   if(ball.position.z > 52 && Math.abs(ball.position.x) < goalHalf && ball.position.y < goalH){
     scoreGoal('home');
