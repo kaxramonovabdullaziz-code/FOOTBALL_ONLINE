@@ -352,5 +352,74 @@ const CLUB_ROSTERS = {
     ["Noah Codjo-Evora","FWD",75,36],
     ["Tim Binder","FWD",73,46],
     ["Maycon Cardozo","FWD",78,49]
+  ],
+    "ATLETICO MADRID": [
+    // Darvozabonlar
+    ["Juan Musso","GK",86,1],
+    ["Jan Oblak","GK",92,13],
+    ["Salvi Esquivel","GK",75,25],
+
+    // Himoyachilar
+    ["Marcos Llorente","DEF",87,14],
+    ["David Hancko","DEF",87,17],
+    ["Marc Pubill","DEF",83,18],
+    ["Cristian Romero","DEF",89,21],
+    ["Alejandro Grimaldo","DEF",89,22],
+    ["Robin Le Normand","DEF",86,24],
+    ["Dani Martinez","DEF",76,30],
+
+    // Yarim himoyachilar
+    ["Obed Vargas","MID",82,3],
+    ["Rodrigo Mendoza","MID",82,4],
+    ["Johnny Cardoso","MID",86,5],
+    ["Koke","MID",85,6],
+    ["Lee Kang-in","MID",87,7],
+    ["Pablo Barrios","MID",88,8],
+    ["Alex Baena","MID",89,10],
+    ["Arnau Ortiz","MID",78,16],
+    ["Giuliano Simeone","MID",85,20],
+    ["Morten Hjulmand","MID",88,23],
+
+    // Hujumchilar
+    ["Alexander Sorloth","FWD",88,9],
+    ["Ademola Lookman","FWD",89,11],
+    ["Jonathan David","FWD",88,15],
+    ["Julian Alvarez","FWD",93,19]
+  ],
+    "PSG": [
+    // Darvozabonlar
+    ["Alessandro Longoni","GK",76,16],
+    ["Lucas Chevalier","GK",89,30],
+    ["Matvey Safonov","GK",85,39],
+    ["A. Mouak","GK",72,80],
+    ["Arthur Bar","GK",70,90],
+
+    // Himoyachilar
+    ["Achraf Hakimi","DEF",92,2],
+    ["Lucas Beraldo","DEF",84,4],
+    ["Marquinhos","DEF",90,5],
+    ["Illia Zabarnyi","DEF",87,6],
+    ["Lucas Digne","DEF",85,12],
+    ["Lucas Hernandez","DEF",87,21],
+    ["Nuno Mendes","DEF",92,25],
+    ["Willian Pacho","DEF",89,51],
+    ["Axel Koukaba","DEF",73,52],
+
+    // Yarim himoyachilar
+    ["Fabian Ruiz","MID",89,8],
+    ["Maghnes Akliouche","MID",87,11],
+    ["Vitinha","MID",93,17],
+    ["Senny Mayulu","MID",83,24],
+    ["Dro Fernandez","MID",82,27],
+    ["Warren Zaire-Emery","MID",91,33],
+    ["Joao Neves","MID",92,87],
+
+    // Hujumchilar
+    ["Khvicha Kvaratskhelia","FWD",93,7],
+    ["Ferran Torres","FWD",87,9],
+    ["Ousmane Dembele","FWD",94,10],
+    ["Desire Doue","FWD",91,14],
+    ["Mika Godts","FWD",82,22],
+    ["Quentin Ndjantou","FWD",76,47]
   ]
 };
