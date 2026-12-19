@@ -125,7 +125,13 @@ function loadSettings(){
   refreshSettingsUI();
   updateCoins();
 }
-
+window.onerror=function(msg,src,line,col,error){
+  const box=document.getElementById('stadium');
+  if(box){
+    box.innerHTML='<div style="color:white;padding:20px;background:#300">XATOLIK: '+msg+'<br>QATOR: '+line+'</div>';
+  }
+  return false;
+};
 function createStadium(){
   const holder=document.getElementById('stadium');
   holder.innerHTML='';
