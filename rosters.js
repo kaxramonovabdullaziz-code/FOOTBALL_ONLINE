@@ -1255,41 +1255,7 @@ const CLUB_ROSTERS = {
     ["Goncalo Guedes","FWD",86,11],
     ["Job Ochieng","FWD",79,12]
   ],
-    "FULHAM": [
-    // Darvozabonlar
-    ["Bernd Leno","GK",86,1],
-    ["Benjamin Lecomte","GK",81,23],
-    ["Alex Borto","GK",75,36],
-
-    // Himoyachilar
-    ["Kenny Tete","DEF",83,2],
-    ["Calvin Bassey","DEF",85,3],
-    ["Jorge Cuenca","DEF",82,4],
-    ["Joachim Andersen","DEF",86,5],
-    ["Timothy Castagne","DEF",83,21],
-    ["David Affengruber","DEF",82,22],
-    ["Antonee Robinson","DEF",87,33],
-
-    // Yarim himoyachilar
-    ["Harrison Reed","MID",82,6],
-    ["Cesar Palacios","MID",81,8],
-    ["Tom Cairney","MID",83,10],
-    ["Oscar Bobb","MID",85,14],
-    ["Hugo Larsson","MID",86,15],
-    ["Sander Berge","MID",85,16],
-    ["Shea Charles","MID",81,19],
-    ["Manuel Angel","MID",80,20],
-    ["Josh King","MID",80,24],
-    ["Ryan Sessegnon","MID",83,30],
-    ["Emile Smith Rowe","MID",85,32],
-
-    // Hujumchilar
-    ["Gonzalo Garcia","FWD",85,7],
-    ["Rodrigo Muniz","FWD",84,9],
-    ["Kevin","FWD",84,11],
-    ["Alex Iwobi","FWD",86,17],
-    ["Jonah Kusi-Asare","FWD",80,18]
-  ],
+    
     "VALENCIA": [
     // Darvozabonlar
     ["Stole Dimitrievski","GK",84,1],
