@@ -204,10 +204,10 @@ grassTex.colorSpace=THREE.SRGBColorSpace;
       g.add(roof);
     }
   }
-  stand(41,0,120,true);
-  stand(0,58,92,true);
-  stand(0,-58,92,true);
-  stand(-41,0,120,false);
+ stand(46,0,140,true);
+stand(0,66,110,true);
+stand(0,-66,110,true);
+stand(-46,0,140,false);
 
   // ---------- DARVOZALAR ----------
   function makeGoal(z){
