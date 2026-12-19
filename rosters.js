@@ -1325,4 +1325,84 @@ const CLUB_ROSTERS = {
     ["Dani Raba","FWD",82,19],
     ["Sergi Canos","FWD",82,0]
   ],
+    "HULL CITY": [
+    // Darvozabonlar
+    ["Jack Butland","GK",84,1],
+    ["Dillon Phillips","GK",77,12],
+    ["Konstantinos Tzolakis","GK",83,19],
+    ["Archie Howard","GK",72,55],
+
+    // Himoyachilar
+    ["Lewie Coyle","DEF",81,2],
+    ["Ryan Giles","DEF",82,3],
+    ["Charlie Hughes","DEF",82,4],
+    ["Semi Ajayi","DEF",82,6],
+    ["John Egan","DEF",81,15],
+    ["Paddy McNair","DEF",81,17],
+    ["Brooke Norton-Cuffy","DEF",83,18],
+    ["Lucas Herrington","DEF",76,22],
+    ["Matt Targett","DEF",82,23],
+    ["Nobel Mendy","DEF",82,32],
+
+    // Yarim himoyachilar
+    ["Hidemasa Morita","MID",85,5],
+    ["Eliot Matazo","MID",82,8],
+    ["Jens Hjerto-Dahl","MID",80,14],
+    ["Oscar Zambrano","MID",80,20],
+    ["Elliot Stroud","MID",80,21],
+    ["Darko Gyabi","MID",81,24],
+    ["Matt Crooks","MID",82,25],
+    ["Kieran Dowell","MID",81,26],
+    ["Regan Slater","MID",81,27],
+    ["Lucas Gourna-Douath","MID",84,29],
+    ["Abdulkadir Omur","MID",82,33],
+    ["Christos Mouzakitis","MID",82,36],
+    ["Tim Iroegbunam","MID",83,42],
+
+    // Hujumchilar
+    ["Sorba Thomas","FWD",83,7],
+    ["Oliver McBurnie","FWD",84,9],
+    ["Mohamed Belloumi","FWD",83,10],
+    ["Joe Gelhardt","FWD",82,11],
+    ["Ilyas Ansah","FWD",81,28],
+    ["Robinio Vaz","FWD",80,47],
+    ["Mohamed-Ali Cho","FWD",84,50]
+  ],
+    "ELCHE": [
+    // Darvozabonlar
+    ["Matias Dituro","GK",83,1],
+    ["Alejandro Iturbe","GK",79,13],
+
+    // Himoyachilar
+    ["Buba Sangare","DEF",81,2],
+    ["Roy Revivo","DEF",82,3],
+    ["Bambo Diaby","DEF",81,4],
+    ["Pedro Bigas","DEF",82,6],
+    ["Kevin Lomonaco","DEF",84,15],
+    ["Ruben Sanchez","DEF",81,22],
+    ["Victor Chust","DEF",83,23],
+    ["Matia Barzic","DEF",79,26],
+
+    // Yarim himoyachilar
+    ["Federico Redondo","MID",84,5],
+    ["Yago Santiago","MID",81,7],
+    ["Marc Aguado","MID",82,8],
+    ["Facundo Buonanotte","MID",86,10],
+    ["German Valera","MID",83,11],
+    ["Gonzalo Villar","MID",83,12],
+    ["Martim Neto","MID",82,16],
+    ["Josan","MID",79,17],
+    ["Thomas Lemar","MID",85,18],
+    ["Grady Diangana","MID",83,19],
+    ["Ali Houary","MID",78,29],
+    ["Adam Boayar","MID",77,32],
+    ["Javi Morcillo","MID",78,47],
+
+    // Hujumchilar
+    ["Ezequiel Ponce","FWD",83,9],
+    ["Fer Nino","FWD",82,14],
+    ["Tete Morente","FWD",83,20],
+    ["Lucas Cepeda","FWD",83,21],
+    ["Abiel Osorio","FWD",82,24]
+  ],
 };
