@@ -213,8 +213,7 @@ add(upper,geo('pupil',()=>new THREE.SphereGeometry(.027,10,8)),dark,.13*sd,2.05,
     br.rotation.z=-.12*sd;
     add(upper,geo('ear',()=>new THREE.SphereGeometry(.07,8,8)),skin,.37*sd,2.02,0);
   });
-  add(upper,geo('nose',()=>new THREE.SphereGeometry(.05,8,8)),skin,0,1.98,-.375);
-
+  add(upper,geo('mouth',()=>new THREE.BoxGeometry(.13,.018,.02)),dark,0,1.86,-.365);
   // Orqadagi raqam va ism
   const nm=numMat(o.num,o.numColor);
   if(nm)add(upper,geo('numPlane',()=>new THREE.PlaneGeometry(.62,.62)),nm,0,.85,.385);
