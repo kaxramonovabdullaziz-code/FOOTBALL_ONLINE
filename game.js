@@ -1370,8 +1370,20 @@ function getClubRoster(){
   return CLUB_ROSTERS[key] || owned.map(id=>POOL[id]);
 }
 
-function buildLineup(f){
+function getLineupIndices(f){
   const roster=getClubRoster();
+  const key='fo_lineup_'+String(selectedTeam)+'_'+f;
+
+  try{
+    const saved=JSON.parse(localStorage.getItem(key));
+    if(Array.isArray(saved) &&
+       saved.length===(FORMS[f]||[]).length &&
+       new Set(saved).size===saved.length &&
+       saved.every(i=>Number.isInteger(i)&&i>=0&&i<roster.length)){
+      return saved;
+    }
+  }catch(e){}
+
   const roles=ROLES[f];
   const P={gk:'GK',def:'DEF',mid:'MID',fwd:'FWD'};
   const used={};
@@ -1381,24 +1393,30 @@ function buildLineup(f){
     let best=-1;
 
     roster.forEach((p,i)=>{
-      if(used[i] || p[1]!==P[rl]) return;
-      if(best<0 || p[2]>roster[best][2]) best=i;
+      if(used[i] || p[1]!==P[rl])return;
+      if(best<0 || p[2]>roster[best][2])best=i;
     });
 
     if(best<0){
       roster.forEach((p,i)=>{
-        if(used[i]) return;
-        if(best<0 || p[2]>roster[best][2]) best=i;
+        if(used[i])return;
+        if(best<0 || p[2]>roster[best][2])best=i;
       });
     }
 
     if(best>=0){
       used[best]=1;
-      res.push(roster[best]);
+      res.push(best);
     }
   });
 
+  try{localStorage.setItem(key,JSON.stringify(res));}catch(e){}
   return res;
+}
+
+function buildLineup(f){
+  const roster=getClubRoster();
+  return getLineupIndices(f).map(i=>roster[i]);
 }
 
 function sMul(k){
