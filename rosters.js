@@ -146,5 +146,72 @@ const CLUB_ROSTERS = {
     ["Danny Welbeck","FWD",82,18],
     ["Emmanuel Emegha","FWD",84,22],
     ["Estevao Willian","FWD",86,41]
+  ],
+    "TOTTENHAM": [
+    ["Antonin Kinsky","GK",84,31],
+    ["Martin Dubravka","GK",82,39],
+    ["Brandon Austin","GK",75,40],
+    ["Luca Gunter","GK",70,46],
+
+    ["Andy Robertson","DEF",87,3],
+    ["Tosin Adarabioyo","DEF",83,4],
+    ["Marcos Senesi","DEF",85,5],
+    ["Jan Paul van Hecke","DEF",85,6],
+    ["Destiny Udogie","DEF",87,13],
+    ["Pedro Porro","DEF",88,23],
+    ["Ben Davies","DEF",80,33],
+    ["Micky van de Ven","DEF",90,37],
+
+    ["Xavi Simons","MID",89,7],
+    ["Conor Gallagher","MID",86,8],
+    ["James Maddison","MID",88,10],
+    ["Archie Gray","MID",83,14],
+    ["Lucas Bergvall","MID",85,15],
+    ["Sandro Tonali","MID",89,16],
+    ["Mateus Fernandes","MID",84,18],
+    ["Mohammed Kudus","MID",88,20],
+    ["Dejan Kulusevski","MID",88,21],
+    ["Mykhailo Mudryk","MID",83,27],
+    ["Rodrigo Bentancur","MID",85,30],
+
+    ["Richarlison","FWD",84,9],
+    ["Mathys Tel","FWD",84,11],
+    ["Savio","FWD",87,17],
+    ["Dominic Solanke","FWD",87,19],
+    ["Omar Marmoush","FWD",89,22],
+    ["Wilson Odobert","FWD",83,28]
+  ],
+    "NEWCASTLE": [
+    ["Nick Pope","GK",87,1],
+    ["Lukas Hornicek","GK",80,21],
+    ["Ewen Jaouen","GK",76,24],
+    ["Mark Gillespie","GK",72,29],
+
+    ["Tino Livramento","DEF",86,2],
+    ["Lewis Hall","DEF",85,3],
+    ["Sven Botman","DEF",87,4],
+    ["Fabian Schar","DEF",86,5],
+    ["Malick Thiaw","DEF",85,12],
+    ["Dan Burn","DEF",83,33],
+    ["Amar Dedic","DEF",82,37],
+    ["Miodrag Pivas","DEF",75,48],
+
+    ["Nico Gonzalez","MID",87,6],
+    ["Joelinton","MID",86,7],
+    ["Aladji Bamba","MID",77,8],
+    ["Harvey Barnes","MID",86,11],
+    ["Sean Steur","MID",77,14],
+    ["Jacob Murphy","MID",83,23],
+    ["Joe Willock","MID",83,28],
+    ["Jacob Ramsey","MID",85,41],
+    ["Lewis Miley","MID",82,67],
+
+    ["Yoane Wissa","FWD",87,9],
+    ["William Osula","FWD",81,10],
+    ["Bazoumana Toure","FWD",82,17],
+    ["Anthony Elanga","FWD",87,19],
+    ["Matias Fernandez-Pardo","FWD",83,20],
+    ["Kyran Thompson","FWD",72,44],
+    ["Vakhtang Salia","FWD",77,49]
   ]
 };
