@@ -90,6 +90,35 @@ function renderSquad(){
 
   el.innerHTML=h;
 }
+// ===== ASOSIY TARKIB VA ZAXIRA ALMASHTIRISH =====
+let sqSelectedStarter = null;
+
+function sqSelectStarter(id){
+  sqSelectedStarter = id;
+  renderSquad();
+}
+
+function sqSwapBench(id){
+  if(sqSelectedStarter === null){
+    alert('Avval asosiy tarkibdan futbolchini tanlang!');
+    return;
+  }
+
+  const indices = getLineupIndices(formation);
+  const starterIndex = indices.indexOf(sqSelectedStarter);
+
+  if(starterIndex < 0) return;
+
+  indices[starterIndex] = id;
+
+  localStorage.setItem(
+    'fo_lineup_' + selectedTeam + '_' + formation,
+    JSON.stringify(indices)
+  );
+
+  sqSelectedStarter = null;
+  renderSquad();
+}
 // ===== TOTY KARTALAR DIZAYNI =====
 (function(){
   const css = document.createElement('style');
