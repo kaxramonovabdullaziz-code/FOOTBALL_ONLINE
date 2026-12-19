@@ -925,3 +925,92 @@ body {
     gap:3px;
   }
 }
+/* ===== LIGA MAVSUMI JADVALI ===== */
+#season{
+  background:#111421;
+  color:#fff;
+  padding:12px 8px;
+  min-height:100vh;
+}
+
+.season-header{
+  text-align:center;
+  padding:12px 0;
+}
+
+.season-header h2{
+  color:#edc45c;
+  font-size:24px;
+  border:0;
+}
+
+.season-header p{
+  color:#aaa;
+  font-size:12px;
+  letter-spacing:2px;
+}
+
+.season-table-wrap{
+  width:100%;
+  overflow-x:auto;
+  border-radius:8px;
+  background:#191c2b;
+}
+
+#seasonTable{
+  width:100%;
+  min-width:650px;
+  border-collapse:collapse;
+  font-size:13px;
+  text-align:center;
+}
+
+#seasonTable th{
+  background:#e7e7e7;
+  color:#171717;
+  padding:12px 7px;
+  font-weight:900;
+}
+
+#seasonTable td{
+  padding:13px 7px;
+  border-bottom:1px solid #303344;
+  background:#1b1e2d;
+  font-weight:bold;
+}
+
+#seasonTable tr:nth-child(even) td{
+  background:#222536;
+}
+
+#seasonTable td:nth-child(2){
+  text-align:left;
+  min-width:125px;
+}
+
+#seasonTable td:nth-child(1){
+  background:#30394a;
+  color:#fff;
+}
+
+#seasonTable td:nth-child(9){
+  color:#55c77a;
+}
+
+#seasonTable td:last-child{
+  color:#f2d078;
+  font-size:15px;
+}
+
+.season-buttons{
+  display:flex;
+  gap:10px;
+  margin-top:16px;
+}
+
+.season-buttons button{
+  flex:1;
+  min-width:0;
+  font-size:11px;
+  padding:12px 5px;
+}
