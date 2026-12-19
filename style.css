@@ -1214,19 +1214,45 @@ body:has(#playing.active){
   object-fit:contain;
   display:block;
 }
-/* FC MOBILE — SHOOT JOYLASHUVI */
+/* FC MOBILE CONTROL LAYOUT */
+#actionBtns{
+  width:250px;
+  height:200px;
+}
+
 #actionBtns .a-zarba{
-  width:84px;
-  height:84px;
-  right:20px;
-  bottom:30px;
-  font-size:14px;
+  width:70px;
+  height:70px;
+  right:8px;
+  bottom:122px;
+  font-size:12px;
 }
 
 #actionBtns .a-yugurish{
-  width:56px;
-  height:56px;
-  right:178px;
-  bottom:104px;
-  font-size:10px;
+  width:84px;
+  height:84px;
+  right:8px;
+  bottom:8px;
+  font-size:11px;
+}
+
+#actionBtns .a-uzatma{
+  width:58px;
+  height:58px;
+  right:100px;
+  bottom:82px;
+}
+
+#actionBtns .a-pas{
+  width:58px;
+  height:58px;
+  right:100px;
+  bottom:8px;
+}
+
+#actionBtns .a-fint{
+  width:48px;
+  height:48px;
+  right:172px;
+  bottom:76px;
 }
