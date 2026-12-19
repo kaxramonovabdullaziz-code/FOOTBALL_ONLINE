@@ -1511,4 +1511,75 @@ const CLUB_ROSTERS = {
     ["Fran Perez","FWD",84,21],
     ["Rayane Belaid","FWD",78,37]
   ],
+    "LEVANTE": [
+    // Darvozabonlar
+    ["Pablo Campos","GK",82,1],
+    ["Mathew Ryan","GK",84,13],
+    ["Alex Primo","GK",75,32],
+
+    // Himoyachilar
+    ["Aissa Mandi","DEF",84,2],
+    ["Ifeanyi Ndukwe","DEF",78,3],
+    ["Adrian Dela","DEF",79,4],
+    ["Jorge Cabello","DEF",79,14],
+    ["Victor Garcia","DEF",82,17],
+    ["Jeremy Toljan","DEF",83,22],
+    ["Manu Sanchez","DEF",82,23],
+    ["Nacho Perez","DEF",76,29],
+    ["Marc Santos","DEF",74,33],
+
+    // Yarim himoyachilar
+    ["Hugo Sotelo","MID",84,5],
+    ["Dani Requena","MID",80,6],
+    ["Jon Ander Olasagasti","MID",82,8],
+    ["Axel Tape","MID",79,16],
+    ["Enzo Bardeli","MID",82,18],
+    ["Oriol Rey","MID",81,20],
+    ["Thiago Fernandez","MID",82,24],
+    ["Paco Cortes","MID",79,27],
+
+    // Hujumchilar
+    ["Roger Brugue","FWD",84,7],
+    ["Ivan Romero","FWD",84,9],
+    ["Petar Ratkov","FWD",85,10],
+    ["Yanis Musuayi","FWD",78,11],
+    ["Karl Etta Eyong","FWD",85,21]
+  ],
+    "MALAGA": [
+    // Darvozabonlar
+    ["Alfonso Herrero","GK",85,1],
+    ["Carlos Lopez","GK",78,13],
+
+    // Himoyachilar
+    ["Carlos Puga","DEF",81,3],
+    ["Einar Galilea","DEF",82,4],
+    ["Alex Pastor","DEF",80,5],
+    ["Jose Salinas","DEF",83,12],
+    ["Angel Recio","DEF",78,15],
+    ["Diego Murillo","DEF",80,16],
+    ["Fernando Calero","DEF",83,20],
+    ["Juan Berrocal","DEF",81,25],
+    ["Rafita","DEF",78,31],
+    ["Adam Aznou","DEF",83,39],
+
+    // Yarim himoyachilar
+    ["Jens-Lys Cajuste","MID",84,2],
+    ["Ramon Enriquez","MID",82,6],
+    ["Haitam Abaida","MID",79,7],
+    ["Carlos Dotor","MID",82,8],
+    ["David Larrubia","MID",85,10],
+    ["Joaquin Munoz","MID",82,11],
+    ["Rafa Rodriguez","MID",81,14],
+    ["Pablo Martinez","MID",83,18],
+    ["Dani Lorenzo","MID",83,22],
+    ["Izan Merino","MID",80,23],
+    ["Aaron Ochoa","MID",78,35],
+
+    // Hujumchilar
+    ["Chupe","FWD",83,9],
+    ["Juan Cruz","FWD",84,19],
+    ["Adrian Nino","FWD",84,21],
+    ["Eneko Jauregi","FWD",81,17],
+    ["Julen Lobete","FWD",80,24]
+  ],
 };
