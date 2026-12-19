@@ -8,6 +8,7 @@ let selectedTeam = "REAL MADRID";
 let scene, camera, renderer, animationId;
 let bv={x:0,y:0,z:0}, kickLock=0, charge=0, prevAct={}, dashT=0, dashDir=1, mark=null, shadow=null;
 let ball, controlled=null, homePlayers=[], awayPlayers=[], matchActive=false, lastTime=0, camLook=null;
+let aimArrow=null;
 let homeScore = 0;
 let awayScore = 0;
 let matchTime = 0;
