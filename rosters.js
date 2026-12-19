@@ -1041,4 +1041,89 @@ const CLUB_ROSTERS = {
     ["Justin Kalumba","FWD",80,30],
     ["Adrian Liso","FWD",81,33]
   ],
+    "SUNDERLAND": [
+    // Darvozabonlar
+    ["Simon Moore","GK",78,21],
+    ["Robin Roefs","GK",85,22],
+    ["Melker Ellborg","GK",76,31],
+    ["Joe Cowan","GK",70,60],
+
+    // Himoyachilar
+    ["Kevin Danso","DEF",85,4],
+    ["Dan Ballard","DEF",83,5],
+    ["Dayann Methalie","DEF",79,6],
+    ["Thomas Meunier","DEF",83,12],
+    ["Omar Alderete","DEF",84,15],
+    ["Reinildo Mandava","DEF",82,17],
+    ["Nordi Mukiele","DEF",85,20],
+    ["Trai Hume","DEF",83,32],
+    ["Jenson Jones","DEF",74,48],
+
+    // Yarim himoyachilar
+    ["Alan Browne","MID",82,8],
+    ["Chris Rigg","MID",84,11],
+    ["Luke O'Nien","MID",80,13],
+    ["Habib Diarra","MID",85,19],
+    ["Noah Sadiki","MID",85,27],
+    ["Enzo Le Fee","MID",86,28],
+    ["Jules Ahoka","MID",76,29],
+    ["Granit Xhaka","MID",88,34],
+    ["Jack Whittaker","MID",74,40],
+    ["Archie Lightfoot","MID",72,59],
+    ["Tom Proctor","MID",73,77],
+
+    // Hujumchilar
+    ["Chemsdine Talbi","FWD",84,7],
+    ["Brian Brobbey","FWD",85,9],
+    ["Nilson Angulo","FWD",82,10],
+    ["Romaine Mundle","FWD",80,14],
+    ["Wilson Isidor","FWD",84,18],
+    ["Jocelin Ta Bi","FWD",78,37],
+    ["Malick Fofana","FWD",85,39],
+    ["Trey Samuel-Ogunsuyi","FWD",75,47],
+    ["Felix Scott","FWD",72,49],
+    ["Juan Angulo","FWD",76,50],
+    ["Tymur Tutierov","FWD",77,57]
+  ],
+    "VILLARREAL": [
+    // Darvozabonlar
+    ["Luiz Junior","GK",86,1],
+    ["Ruben Gomez","GK",77,13],
+    ["Peter Gulacsi","GK",86,25],
+    ["Yevhen Kinareikin","GK",76,35],
+
+    // Himoyachilar
+    ["Logan Costa","DEF",84,2],
+    ["Alex Freeman","DEF",82,3],
+    ["Pau Navarro","DEF",82,6],
+    ["Juan Foyth","DEF",85,8],
+    ["Renato Veiga","DEF",85,12],
+    ["Santiago Mouriño","DEF",83,15],
+    ["Carlos Romero","DEF",84,20],
+    ["Sergi Cardona","DEF",84,23],
+    ["Willy Kambwala","DEF",81,4],
+
+    // Yarim himoyachilar
+    ["Alassane Diatta","MID",77,5],
+    ["Alberto Moleiro","MID",87,10],
+    ["Santi Comesana","MID",85,14],
+    ["Carlos Macia","MID",76,16],
+    ["Pape Gueye","MID",86,18],
+    ["Nicolas Saliba","MID",80,24],
+    ["Cheikh Thiam","MID",77,30],
+    ["Mauro Roca","MID",73,37],
+    ["Sergio Barrera","MID",74,38],
+
+    // Hujumchilar
+    ["Gerard Moreno","FWD",88,7],
+    ["Georges Mikautadze","FWD",87,9],
+    ["Ilias Akhomach","FWD",84,11],
+    ["Tajon Buchanan","FWD",85,17],
+    ["Nicolas Pepe","FWD",85,19],
+    ["Tani Oluwaseyi","FWD",84,21],
+    ["Ayoze Perez","FWD",87,22],
+    ["Nizar El Jmili","FWD",77,27],
+    ["Joselillo Gaitan","FWD",74,28],
+    ["Albert Garcia","FWD",75,29]
+  ],
 };
