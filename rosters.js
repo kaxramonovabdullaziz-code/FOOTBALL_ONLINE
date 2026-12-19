@@ -1582,4 +1582,72 @@ const CLUB_ROSTERS = {
     ["Eneko Jauregi","FWD",81,17],
     ["Julen Lobete","FWD",80,24]
   ],
+    "RACING SANTANDER": [
+    // Darvozabonlar
+    ["Simon Eriksson","GK",82,1],
+    ["Julen Agirrezabala","GK",85,13],
+
+    // Himoyachilar
+    ["Alvaro Mantilla","DEF",82,2],
+    ["Aaron Martin","DEF",83,3],
+    ["Manu Hernando","DEF",81,4],
+    ["Pablo Ramon","DEF",83,5],
+    ["Facundo Gonzalez","DEF",84,16],
+    ["Jorge Salinas","DEF",79,17],
+    ["Pedro Felipe","DEF",82,22],
+    ["Jeanuël Belocian","DEF",83,24],
+
+    // Yarim himoyachilar
+    ["Inigo Sainz-Maza","MID",82,6],
+    ["Andre Almeida","MID",85,8],
+    ["Inigo Vicente","MID",86,10],
+    ["Maguette Gueye","MID",82,14],
+    ["Matteo Prati","MID",83,18],
+    ["Sergio Canales","MID",88,20],
+    ["Ivan Martin","MID",85,23],
+
+    // Hujumchilar
+    ["Giorgi Guliashvili","FWD",84,7],
+    ["Juan Carlos Arana","FWD",84,9],
+    ["Andres Martin","FWD",84,11],
+    ["Asier Villalibre","FWD",83,12],
+    ["Pablo Garcia","FWD",80,15],
+    ["Iker Luque","FWD",78,19],
+    ["Yassir Zabiri","FWD",82,21]
+  ],
+    "DEPORTIVO": [
+    // Darvozabonlar
+    ["German","GK",83,1],
+    ["Leo Roman","GK",85,13],
+    ["Alvaro Ferllo","GK",79,25],
+
+    // Himoyachilar
+    ["Adria Alti","DEF",82,2],
+    ["Arnau Comas","DEF",82,3],
+    ["Lucas Noubi","DEF",81,4],
+    ["Dani Barcia","DEF",83,5],
+    ["Giacomo Quagliata","DEF",82,12],
+    ["Miguel Loureiro","DEF",84,15],
+    ["Angelino","DEF",86,17],
+    ["Jose Maria Gimenez","DEF",87,20],
+    ["Bright Ede","DEF",79,22],
+    ["Ximo Navarro","DEF",82,23],
+
+    // Yarim himoyachilar
+    ["Marc Casado","MID",86,6],
+    ["Diego Villares","MID",83,8],
+    ["Yeremay","MID",88,10],
+    ["David Mella","MID",84,11],
+    ["Riki Rodriguez","MID",83,14],
+    ["Lorenzo Amatucci","MID",83,16],
+    ["Jonathan Asp Jensen","MID",82,18],
+    ["Mario Soriano","MID",85,21],
+
+    // Hujumchilar
+    ["Pierre-Emerick Aubameyang","FWD",87,7],
+    ["Zakaria Eddahchouri","FWD",84,9],
+    ["Luismi Cruz","FWD",83,19],
+    ["Adama Traore","FWD",85,24],
+    ["Nsongo Bil","FWD",80,32]
+  ],
 };
