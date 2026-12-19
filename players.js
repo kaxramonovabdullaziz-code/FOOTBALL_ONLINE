@@ -207,7 +207,8 @@ function createPlayer(x,z,o){
     }
   }
   [-1,1].forEach(sd=>{
-    add(upper,geo('eye',()=>new THREE.SphereGeometry(.045,8,8)),dark,.13*sd,2.05,-.35);
+    add(upper,geo('eye',()=>new THREE.SphereGeometry(.052,12,10)),mat(0xffffff,.5),.13*sd,2.05,-.35);
+add(upper,geo('pupil',()=>new THREE.SphereGeometry(.027,10,8)),dark,.13*sd,2.05,-.395);
     const br=add(upper,geo('brow',()=>new THREE.BoxGeometry(.14,.032,.03)),hair,.13*sd,2.14,-.345);
     br.rotation.z=-.12*sd;
     add(upper,geo('ear',()=>new THREE.SphereGeometry(.07,8,8)),skin,.37*sd,2.02,0);
