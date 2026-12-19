@@ -1405,4 +1405,75 @@ const CLUB_ROSTERS = {
     ["Lucas Cepeda","FWD",83,21],
     ["Abiel Osorio","FWD",82,24]
   ],
+    "IPSWICH TOWN": [
+    // Darvozabonlar
+    ["Alex Palmer","GK",83,1],
+    ["David Button","GK",77,27],
+    ["Christian Walton","GK",80,28],
+    ["Kjell Scherpen","GK",82,37],
+
+    // Himoyachilar
+    ["Darnell Furlong","DEF",82,2],
+    ["Leif Davis","DEF",85,3],
+    ["Cedric Kipre","DEF",83,4],
+    ["Issa Diop","DEF",84,6],
+    ["Jacob Greaves","DEF",83,24],
+    ["Dara O'Shea","DEF",84,26],
+    ["Abdoul Ouattara","DEF",80,42],
+
+    // Yarim himoyachilar
+    ["Azor Matusiwa","MID",84,5],
+    ["Julio Enciso","MID",86,10],
+    ["Florentino","MID",85,12],
+    ["Jack Taylor","MID",81,14],
+    ["Kasey McAteer","MID",82,20],
+    ["Sasa Lukic","MID",84,23],
+    ["Exequiel Palacios","MID",87,25],
+    ["Marcelino Nunez","MID",83,32],
+    ["Anis Mehmeti","MID",82,33],
+    ["Charlie Compton","MID",73,40],
+
+    // Hujumchilar
+    ["Abdul Fatawu","FWD",86,7],
+    ["Sindre Egeli","FWD",82,8],
+    ["Zian Flemming","FWD",84,9],
+    ["Jaden Philogene","FWD",85,11],
+    ["Emersonn","FWD",80,19],
+    ["Chuba Akpom","FWD",83,29],
+    ["Daizen Maeda","FWD",86,38]
+  ],
+    "ESPANYOL": [
+    // Darvozabonlar
+    ["Angel Fortuno","GK",82,1],
+    ["Marko Dmitrovic","GK",84,13],
+
+    // Himoyachilar
+    ["Andoni Gorosabel","DEF",83,2],
+    ["Quilindschy Hartman","DEF",84,3],
+    ["Clemens Riedel","DEF",82,5],
+    ["Leandro Cabrera","DEF",84,6],
+    ["Unai Nunez","DEF",84,14],
+    ["Vanja Drkusic","DEF",83,16],
+    ["Roger Hinojo","DEF",77,21],
+    ["Omar El Hilali","DEF",84,23],
+
+    // Yarim himoyachilar
+    ["Urko Gonzalez","MID",83,4],
+    ["Edu Exposito","MID",84,8],
+    ["Pol Lozano","MID",83,10],
+    ["Gabriel Moscardo","MID",82,20],
+    ["Cala","MID",80,22],
+    ["Rafel Bauza","MID",79,26],
+    ["Javi Hernandez","MID",81,28],
+
+    // Hujumchilar
+    ["Javi Puado","FWD",86,7],
+    ["Roberto Fernandez","FWD",84,9],
+    ["Pere Milla","FWD",83,11],
+    ["Bryan Zaragoza","FWD",86,15],
+    ["Jofre Carreras","FWD",82,17],
+    ["Marcos Fernandez","FWD",80,18],
+    ["Kike Garcia","FWD",82,19],
+    ["Tyrhys Dolan","FWD",83,24]
+  ],
 };
