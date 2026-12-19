@@ -160,6 +160,7 @@
 
     if (A.zarba && !P.zarba && slideT <= 0 && slideCD <= 0) {              // SLIDE
       slideT = .45; slideCD = 1.3; slideHit = false;
+      controlled.userData.slideT = .45;
       controlled.userData.kickT = .28;
       sfx('kick');
     }
