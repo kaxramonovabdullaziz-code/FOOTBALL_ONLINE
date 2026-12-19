@@ -891,4 +891,75 @@ const CLUB_ROSTERS = {
     ["Miguel Rodriguez","FWD",82,22],
     ["Izei Hernandez","FWD",76,29]
   ],
+    "LEEDS UNITED": [
+    // Darvozabonlar
+    ["James Trafford","GK",88,1],
+    ["Michael Zetterer","GK",82,16],
+    ["Alex Cairns","GK",75,21],
+    ["Rory Mahady","GK",72,48],
+
+    // Himoyachilar
+    ["Jayden Bogle","DEF",84,2],
+    ["Gabriel Gudmundsson","DEF",83,3],
+    ["Tarik Muharemovic","DEF",84,5],
+    ["Joe Rodon","DEF",85,6],
+    ["Jaka Bijol","DEF",86,15],
+    ["James Justin","DEF",84,24],
+    ["Melvin Bard","DEF",83,26],
+    ["Nico Elvedi","DEF",86,30],
+    ["Alfie Cresswell","DEF",75,50],
+    ["Jayden Lienou","DEF",73,65],
+
+    // Yarim himoyachilar
+    ["Ethan Ampadu","MID",87,4],
+    ["Sean Longstaff","MID",85,8],
+    ["Anton Stach","MID",85,18],
+    ["Ao Tanaka","MID",85,22],
+    ["Ilia Gruev","MID",83,44],
+    ["Rhys Chadwick","MID",75,47],
+    ["Callum Mills","MID",73,72],
+
+    // Hujumchilar
+    ["Daniel James","FWD",86,7],
+    ["Dominic Calvert-Lewin","FWD",86,9],
+    ["Harry Wilson","FWD",87,10],
+    ["Brenden Aaronson","FWD",84,11],
+    ["Lukas Nmecha","FWD",84,14],
+    ["Noah Okafor","FWD",86,19],
+    ["Jean-Matteo Bahoya","FWD",83,23]
+  ],
+    "OSASUNA": [
+    // Darvozabonlar
+    ["Sergio Herrera","GK",86,1],
+    ["Aitor Fernandez","GK",80,13],
+    ["Rafa Fernandez","GK",74,31],
+
+    // Himoyachilar
+    ["Jorge Herrando","DEF",82,5],
+    ["Diego Rico","DEF",83,15],
+    ["Valentin Rosier","DEF",84,19],
+    ["Enzo Boyomo","DEF",85,22],
+    ["Alejandro Catena","DEF",84,24],
+    ["Inigo Arguibide","DEF",77,27],
+    ["Unai Santos","DEF",75,35],
+    ["Rockson Yeboah","DEF",78,48],
+
+    // Yarim himoyachilar
+    ["Lucas Torro","MID",85,6],
+    ["Jon Moncayola","MID",85,7],
+    ["Iker Munoz","MID",83,8],
+    ["Romain Del Castillo","MID",84,20],
+    ["Mauro Echegoyen","MID",77,26],
+    ["Asier Osambela","MID",78,29],
+    ["Moi Gomez","MID",83,16],
+
+    // Hujumchilar
+    ["Aimar Oroz","FWD",87,10],
+    ["Kike Barja","FWD",82,11],
+    ["Ruben Garcia","FWD",85,14],
+    ["Ante Budimir","FWD",88,17],
+    ["Raul Moro","FWD",84,18],
+    ["Jonathan Dubasin","FWD",82,21],
+    ["Raul Garcia","FWD",84,9]
+  ],
 };
