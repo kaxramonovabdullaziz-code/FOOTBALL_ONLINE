@@ -280,5 +280,77 @@ const CLUB_ROSTERS = {
     ["Carlos Espi","FWD",78,19],
     ["Brahim Diaz","FWD",87,21],
     ["Yan Diomande","FWD",82,25]
+  ],
+    "BARCELONA": [
+    // Darvozabonlar
+    ["Joan Garcia","GK",89,1],
+    ["Wojciech Szczesny","GK",85,13],
+    ["Dominik Livakovic","GK",83,25],
+
+    // Himoyachilar
+    ["Joao Cancelo","DEF",87,2],
+    ["Alejandro Balde","DEF",87,3],
+    ["Pau Cubarsi","DEF",88,5],
+    ["Xavi Espart","DEF",76,12],
+    ["Andreas Christensen","DEF",85,15],
+    ["Gerard Martin","DEF",82,18],
+    ["Jules Kounde","DEF",89,23],
+    ["Eric Garcia","DEF",84,24],
+
+    // Yarim himoyachilar
+    ["Brian Farinas","MID",75,4],
+    ["Gavi","MID",89,6],
+    ["Fermin Lopez","MID",87,7],
+    ["Pedri","MID",93,8],
+    ["Rodri","MID",94,16],
+    ["Dani Olmo","MID",89,20],
+    ["Frenkie de Jong","MID",90,21],
+    ["Marc Bernal","MID",83,22],
+
+    // Hujumchilar
+    ["Gabriel Jesus","FWD",88,9],
+    ["Lamine Yamal","FWD",95,10],
+    ["Raphinha","FWD",92,11],
+    ["Karim Adeyemi","FWD",89,14],
+    ["Anthony Gordon","FWD",88,17],
+    ["Roony Bardghji","FWD",82,19],
+    ["Jesse Bisiwu","FWD",73,27],
+    ["Hamza Abdelkarim","FWD",76,29]
+  ],
+    "BAYERN MUNICH": [
+    // Darvozabonlar
+    ["Manuel Neuer","GK",91,1],
+    ["Sven Ulreich","GK",80,26],
+    ["Jonas Urbig","GK",84,40],
+
+    // Himoyachilar
+    ["Dayot Upamecano","DEF",90,2],
+    ["Min-Jae Kim","DEF",88,3],
+    ["Jonathan Tah","DEF",89,4],
+    ["Nathaniel Brown","DEF",83,11],
+    ["Alphonso Davies","DEF",90,19],
+    ["Hiroki Ito","DEF",85,21],
+    ["Sacha Boey","DEF",84,23],
+    ["Konrad Laimer","DEF",87,27],
+    ["Josip Stanisic","DEF",86,44],
+
+    // Yarim himoyachilar
+    ["Joshua Kimmich","MID",92,6],
+    ["Tom Bischof","MID",84,8],
+    ["Jamal Musiala","MID",94,10],
+    ["Ismael Saibari","MID",84,34],
+    ["Bara Sapoko Ndiaye","MID",75,39],
+    ["Lennart Karl","MID",83,42],
+    ["Aleksandar Pavlovic","MID",88,45],
+    ["David Santos Daiber","MID",75,47],
+
+    // Hujumchilar
+    ["Serge Gnabry","FWD",87,7],
+    ["Harry Kane","FWD",96,9],
+    ["Luis Diaz","FWD",91,14],
+    ["Michael Olise","FWD",93,17],
+    ["Noah Codjo-Evora","FWD",75,36],
+    ["Tim Binder","FWD",73,46],
+    ["Maycon Cardozo","FWD",78,49]
   ]
 };
