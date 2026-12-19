@@ -181,7 +181,7 @@ function createPlayer(x,z,o){
   const torso=add(upper,
     latheGeo('torso2',[[0,.43],[.2,.43],[.45,.52],[.7,.63],[.86,.68],[.95,.58],[1,.25]],-.67,.7,15,24,true),
     jerseyMat(o.kit,o.accent,o.stripe||0,o.skin,gk),0,.82,0);
-  torso.scale.set(1,1,.58);
+  torso.scale.set(1.08,1,.68);
   add(upper,geo('neck2',()=>new THREE.CylinderGeometry(.15,.19,.34,12)),skin,0,1.6,-.01);
 
   // ----- Bosh -----
