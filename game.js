@@ -1718,6 +1718,45 @@ const actions={pas:false,uzatma:false,zarba:false,yugurish:false,fint:false};
     if(e.target.closest('#playing'))e.preventDefault();
   });
 })();
+function clubLogoUrl(name){
+  const ids={
+    'REAL MADRID':86,
+    'BARCELONA':83,
+    'ALAVES':96,
+    'ATLETICO MADRID':1068,
+    'ARSENAL':359,
+    'LIVERPOOL':364,
+    'MANCHESTER CITY':382,
+    'CHELSEA':363,
+    'MANCHESTER UNITED':360,
+    'BAYERN MUNICH':132,
+    'TOTTENHAM':367,
+    'ASTON VILLA':362,
+    'BOURNEMOUTH':349,
+    'BRENTFORD':337,
+    'BRIGHTON':331,
+    'CRYSTAL PALACE':384,
+    'EVERTON':368,
+    'FULHAM':370,
+    'LEEDS UNITED':357,
+    'NEWCASTLE UNITED':361,
+    'NOTTINGHAM FOREST':393,
+    'ATHLETIC BILBAO':93,
+    'CELTA VIGO':85,
+    'ESPANYOL':88,
+    'GETAFE':2922,
+    'LEVANTE':1538,
+    'OSASUNA':97,
+    'RAYO VALLECANO':101,
+    'REAL BETIS':244,
+    'REAL SOCIEDAD':89,
+    'SEVILLA':243,
+    'VALENCIA':94,
+    'VILLARREAL':102
+  };
+  const id=ids[String(name||'').toUpperCase()];
+  return id?'https://a.espncdn.com/i/teamlogos/soccer/500/'+id+'.png':'';
+}
 
 function beginMatch(){
   restoreTeams();
