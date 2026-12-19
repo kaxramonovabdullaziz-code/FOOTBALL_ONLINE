@@ -285,13 +285,13 @@ crossbar.position.set(0,3,0);
 goal.add(crossbar);
     goal.add(crossbar);
 
-    const net=new THREE.Mesh(new THREE.PlaneGeometry(7.32,2.44),netMat);
-    net.position.set(0,1.22,z>0?-0.15:0.15);
-    goal.add(net);
+    const net=new THREE.Mesh(new THREE.PlaneGeometry(9,3),netMat);
+net.position.set(0,1.5,z>0?-0.15:0.15);
+goal.add(net);
 
-    const backNet=new THREE.Mesh(new THREE.PlaneGeometry(7.32,2.44),netMat);
-    backNet.position.set(0,1.22,z>0?1.8:-1.8);
-    goal.add(backNet);
+const backNet=new THREE.Mesh(new THREE.PlaneGeometry(9,3),netMat);
+backNet.position.set(0,1.5,z>0?1.8:-1.8);
+goal.add(backNet);
      // DARVOZA TO'RINING KATAKCHALARI
 const netLineMat=new THREE.MeshBasicMaterial({
   color:0xffffff,
