@@ -268,20 +268,40 @@ function endMatch(){
   freezeT=0;
   stopAmbience();
   hideBanner();
+
   let res,reward;
   if(homeScore>awayScore){res='G‘ALABA!';reward=500;}
   else if(homeScore<awayScore){res='MAG‘LUBIYAT';reward=100;}
   else{res='DURANG';reward=200;}
+
   coins+=reward;
-  if(mode==='tour')tourRecord(homeScore,awayScore);
+
+  if(mode==='tour') tourRecord(homeScore,awayScore);
+  if(mode==='league') recordLeagueResult(homeScore,awayScore);
+
   try{localStorage.setItem('fo_coins',String(coins));}catch(e){}
   updateCoins();
+
   document.getElementById('endTitle').textContent=res;
-  document.getElementById('endScore').textContent=selectedTeam+'  '+homeScore+' : '+awayScore+'  '+oppName;
-  document.getElementById('endReward').textContent='+'+reward+' 🪙'+(mode==='tour'&&T&&T.note?'  '+T.note:'');
+  document.getElementById('endScore').textContent=
+    selectedTeam+'  '+homeScore+' : '+awayScore+'  '+oppName;
+  document.getElementById('endReward').textContent=
+    '+'+reward+' 🪙'+(mode==='tour'&&T&&T.note?'  '+T.note:'');
+
+  const next=document.getElementById('endNext');
+  if(next){
+    next.style.display=(mode==='tour'||mode==='league')?'block':'none';
+    next.textContent=mode==='league'?'JADVALGA QAYTISH':'DAVOM ETISH';
+    next.onclick=function(){
+      if(mode==='league') show('season');
+      else if(mode==='tour') tourContinue();
+    };
+  }
+
   document.getElementById('endPanel').classList.add('show');
   sfx('whistle');
 }
+
 
 function afterFreeze(){
   homePlayers.concat(awayPlayers).forEach(p=>{p.rotation.x=0;});
