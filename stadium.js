@@ -261,7 +261,7 @@ grassTex.colorSpace=THREE.SRGBColorSpace;
  stand(46,0,140,true);
 stand(0,66,110,true);
 stand(0,-66,110,true);
-stand(-46,0,140,false);
+stand(-46,0,140,true);
 
   // ---------- DARVOZALAR ----------
   function makeGoal(z){
