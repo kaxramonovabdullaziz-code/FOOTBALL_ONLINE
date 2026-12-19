@@ -189,6 +189,13 @@ function createStadium(){
   );
   ball.position.set(0,.8,0);
   scene.add(ball);
+   aimArrow=new THREE.ArrowHelper(
+  new THREE.Vector3(0,0,-1),
+  new THREE.Vector3(0,1,0),
+  8,0xffd54a,1.5,0.9
+);
+aimArrow.visible=false;
+scene.add(aimArrow);
   bv={x:0,y:0,z:0};
   kickLock=0;charge=0;dashT=0;
   shadow=new THREE.Mesh(
