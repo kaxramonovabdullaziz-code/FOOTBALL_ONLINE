@@ -1207,3 +1207,10 @@ body:has(#playing.active){
   min-height:36px;
   height:auto;
 }
+/* KLUB TANLASH LOGOTIPLARI */
+.club-crest img{
+  width:42px;
+  height:42px;
+  object-fit:contain;
+  display:block;
+}
