@@ -287,30 +287,31 @@ const LEAGUE_TEAMS = {
 /* LIGA TANLANGANDA JAMOALARNI CHIQARISH */
 
 
-async function selectLeague(league){
+
+function selectLeague(league){
   selectedLeague = league;
 
   const title = document.getElementById('leagueTitle');
   const list = document.getElementById('teamList');
   const count = document.getElementById('clubCount');
 
-  title.textContent = league + ' — JAMOANI TANLA';
-
   const clubs = LEAGUE_TEAMS[league] || [];
 
-  list.innerHTML = '<p>Klub logotiplari yuklanmoqda...</p>';
+  title.textContent = league + ' — JAMOANI TANLA';
+
+  if(count) count.textContent = clubs.length + ' TA KLUB';
+
+  list.innerHTML = clubs.map(name => `
+    <button class="team club-card"
+      onclick="pickTeam('${name.toUpperCase()}')">
+      <span class="club-crest">⚽</span>
+      <b>${name}</b>
+      <small>KLUBNI TANLASH</small>
+    </button>
+  `).join('');
+
   show('teams');
-
-  try {
-    if(!window.clubLogoData){
-      const response = await fetch(
-        'https://gist.githubusercontent.com/BabaProMessi/5865807334d8d3e9b6b7dfe9c08e9a04/raw/gistfile1.txt'
-      );
-
-      if(!response.ok) throw new Error('Logotiplar yuklanmadi');
-
-      window.clubLogoData = await response.json();
-    }
+}
 
     
 const aliases = {
