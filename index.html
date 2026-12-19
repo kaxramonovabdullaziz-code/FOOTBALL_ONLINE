@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -77,15 +76,15 @@
   </small>
 </div>
 
-<!-- 1) BOSH SAHIFA -->
+<!-- BOSH SAHIFA -->
 <section id="home" class="screen active">
-  <button class="playMain" type="button" onclick="document.getElementById('home').classList.remove('active');document.getElementById('leagues').classList.add('active')">
+  <button class="playMain" type="button"
+    onclick="goLandscape();document.getElementById('home').classList.remove('active');document.getElementById('leagues').classList.add('active')">
     ▶ O‘YNASH
   </button>
 </section>
 
-
-<!-- 2) LIGA TANLASH -->
+<!-- LIGA TANLASH -->
 <section id="leagues" class="screen league-screen">
   <div class="league-heading">
     <div class="league-kicker">FOOTBALL ONLINE • CAREER MODE</div>
@@ -94,29 +93,33 @@
   </div>
 
   <div class="league-grid">
-    <button class="league-card league-apl" onclick="selectLeague('APL')">
+    <button type="button" class="league-card league-apl"
+      onclick="selectLeague('APL')">
       <img class="league-logo"
-src="https://commons.wikimedia.org/wiki/Special:FilePath/Pl-logo-light.svg"
-alt="Premier League">
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/Pl-logo-light.svg"
+        alt="Premier League">
       <b>PREMIER LEAGUE</b>
       <small>ANGLIYA • 20 KLUB</small>
       <span class="league-select">TANLASH</span>
     </button>
 
-    <button class="league-card league-laliga" onclick="selectLeague('LA LIGA')">
+    <button type="button" class="league-card league-laliga"
+      onclick="selectLeague('LA LIGA')">
       <img class="league-logo"
-src="https://commons.wikimedia.org/wiki/Special:FilePath/LaLiga_EA_Sports_2023_Vertical_Logo.svg"
-alt="La Liga">
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/LaLiga_EA_Sports_2023_Vertical_Logo.svg"
+        alt="La Liga">
       <b>LALIGA</b>
       <small>ISPANIYA • 20 KLUB</small>
       <span class="league-select">TANLASH</span>
     </button>
   </div>
 
-  <button class="back league-back" onclick="show('home')">← ORTGA</button>
+  <button type="button" class="back league-back" onclick="show('home')">
+    ← ORTGA
+  </button>
 </section>
 
-<!-- 3) JAMOANI TANLASH -->
+<!-- JAMOANI TANLASH -->
 <section id="teams" class="screen clubs-screen">
   <div class="clubs-top">
     <div class="league-kicker">FOOTBALL ONLINE • CLUB SELECTION</div>
@@ -130,36 +133,39 @@ alt="La Liga">
 
   <div id="teamList"></div>
 
-  <button class="back clubs-back" onclick="show('leagues')">
+  <button type="button" class="back clubs-back" onclick="show('leagues')">
     ← LIGALARGA QAYTISH
   </button>
 </section>
+
 <!-- JAMOA TARKIBI -->
 <section id="squad" class="screen">
   <h2>⚽ JAMOA TARKIBI</h2>
   <div id="squadInfo"></div>
-  <button class="back" onclick="show('lineup')">
+  <button type="button" class="back" onclick="show('lineup')">
     ← ORTGA
   </button>
 </section>
 
-<!-- 4) STADION -->
+<!-- STADION -->
 <section id="lineup" class="screen">
   <h2>STADION</h2>
   <div id="matchInfo">REAL MADRID VS AI JAMOA</div>
   <div id="stadium"></div>
+
   <div class="panel">
-    <button onclick="beginMatch()">O‘YINNI BOSHLASH</button>
-    <button onclick="renderSquad();show('squad')">
-  👥 JAMOA TARKIBI
+    <button type="button" onclick="beginMatch()">O‘YINNI BOSHLASH</button>
+    <button type="button" onclick="renderSquad();show('squad')">
+      👥 JAMOA TARKIBI
     </button>
-    <button class="back" onclick="matchActive=false;stop3D();show('teams')">
+    <button type="button" class="back"
+      onclick="matchActive=false;stop3D();show('teams')">
       ORTGA
     </button>
   </div>
 </section>
 
-<!-- 5) O‘YIN -->
+<!-- O‘YIN -->
 <section id="playing" class="screen">
   <div id="matchView">
     <div id="hud">
@@ -176,15 +182,15 @@ alt="La Liga">
 
       <div class="hudR">
         <div class="fmchip" id="hudForm">4-4-2 Attack ▾</div>
-        <button class="hud-btn" onclick="manualSwitch()">⇆</button>
-        <button class="hud-btn" onclick="leaveMatch('lineup')">☰</button>
+        <button type="button" class="hud-btn" onclick="manualSwitch()">⇆</button>
+        <button type="button" class="hud-btn" onclick="leaveMatch('lineup')">☰</button>
       </div>
     </div>
 
     <canvas id="radar" width="170" height="100"></canvas>
     <div id="banner"></div>
     <div id="rotateHint">📱↻ Telefonni yonboshlating</div>
-    <button id="skipIntro" onclick="skipIntro()">O‘TKAZISH ▸▸</button>
+    <button type="button" id="skipIntro" onclick="skipIntro()">O‘TKAZISH ▸▸</button>
     <div id="plName"></div>
 
     <div id="controls">
@@ -194,11 +200,11 @@ alt="La Liga">
 
       <div id="actionBtns">
         <div id="powerBar"><i id="powerFill"></i></div>
-        <button class="act a-zarba" data-act="zarba">ZARBA</button>
-        <button class="act a-uzatma" data-act="uzatma">UZATMA</button>
-        <button class="act a-pas" data-act="pas">PAS</button>
-        <button class="act a-yugurish" data-act="yugurish">YUGURISH</button>
-        <button class="act a-fint" data-act="fint">FINT</button>
+        <button type="button" class="act a-zarba" data-act="zarba">ZARBA</button>
+        <button type="button" class="act a-uzatma" data-act="uzatma">UZATMA</button>
+        <button type="button" class="act a-pas" data-act="pas">PAS</button>
+        <button type="button" class="act a-yugurish" data-act="yugurish">YUGURISH</button>
+        <button type="button" class="act a-fint" data-act="fint">FINT</button>
       </div>
     </div>
 
@@ -215,27 +221,29 @@ alt="La Liga">
       <h2 id="endTitle">O‘YIN TUGADI</h2>
       <p id="endScore"></p>
       <p id="endReward" style="color:#edc45c;font-weight:bold"></p>
-      <button id="endAgain" onclick="beginMatch()">QAYTA O‘YNASH</button>
-      <button id="endNext" style="display:none">DAVOM ETISH</button>
-      <button onclick="leaveMatch('home')">ASOSIY MENYU</button>
+      <button type="button" id="endAgain" onclick="beginMatch()">QAYTA O‘YNASH</button>
+      <button type="button" id="endNext" style="display:none">DAVOM ETISH</button>
+      <button type="button" onclick="leaveMatch('home')">ASOSIY MENYU</button>
     </div>
   </div>
 </section>
 
+<!-- O‘YIN KUTUBXONALARI -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js"></script>
 
+<!-- O‘YIN FAYLLARI -->
 <script src="players.js?v=4"></script>
 <script src="stadium.js?v=4"></script>
 <script src="rosters.js?v=2"></script>
-  <script src="game.js?v=4"></script>
+<script src="game.js?v=4"></script>
 
 <script>
 /* TANLANGAN LIGA */
 let selectedLeague = '';
 
-/* 2026/27 MAVSUMI KLUBLARI */
+/* LIGALAR KLUBLARI */
 const LEAGUE_TEAMS = {
   'APL': [
     'Arsenal',
@@ -284,10 +292,7 @@ const LEAGUE_TEAMS = {
   ]
 };
 
-/* LIGA TANLANGANDA JAMOALARNI CHIQARISH */
-
-
-
+/* LIGA TANLANGANDA KLUBLARNI CHIQARISH */
 function selectLeague(league){
   selectedLeague = league;
 
@@ -297,12 +302,19 @@ function selectLeague(league){
 
   const clubs = LEAGUE_TEAMS[league] || [];
 
+  if(!title || !list){
+    alert('Jamoalar oynasi topilmadi!');
+    return;
+  }
+
   title.textContent = league + ' — JAMOANI TANLA';
 
-  if(count) count.textContent = clubs.length + ' TA KLUB';
+  if(count){
+    count.textContent = clubs.length + ' TA KLUB';
+  }
 
   list.innerHTML = clubs.map(name => `
-    <button class="team club-card"
+    <button type="button" class="team club-card"
       onclick="pickTeam('${name.toUpperCase()}')">
       <span class="club-crest">⚽</span>
       <b>${name}</b>
@@ -310,74 +322,19 @@ function selectLeague(league){
     </button>
   `).join('');
 
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-document.getElementById('teams').classList.add('active');
+  document.querySelectorAll('.screen').forEach(s => {
+    s.classList.remove('active');
+  });
+
+  document.getElementById('teams').classList.add('active');
 }
 
-    
-const aliases = {
-  'Alaves':['Alaves','Deportivo Alaves'],
-  'Athletic Bilbao':['Athletic Bilbao','Athletic Club Bilbao','Athletic Club'],
-  'Deportivo':['Deportivo','Deportivo La Coruna'],
-  'Ipswich Town':['Ipswich Town','Ipswich'],
-  'Málaga':['Malaga','Malaga CF','Malaga Club de Futbol','Málaga CF'],
-  'Liverpool':['Liverpool','Liverpool FC','Liverpool Football Club','LFC'],
-  'Celta Vigo':['Celta Vigo','Celta de Vigo','RC Celta','RC Celta de Vigo'],
-  'Levante':['Levante','Levante UD','Levante Union Deportiva'],
-  'Newcastle United':['Newcastle United','Newcastle United FC','Newcastle'],
-  'Atletico Madrid':['Atletico Madrid','Atletico de Madrid'],
-  'Real Betis':['Real Betis','Real Betis Balompie'],
-  'Real Madrid':['Real Madrid','Real Madrid CF'],
-  'Barcelona':['Barcelona','FC Barcelona']
-};
-
-const normalize = value =>
-  String(value || '').toLowerCase().normalize('NFD')
-    .replace(/[\u0300-\u036f]/g,'')
-    .replace(/[^a-z0-9]/g,'');
-
-list.innerHTML = clubs.map(name => {
-  const names = aliases[name] || [name];
-
-  const club = window.clubLogoData.find(item =>
-    names.some(alias =>
-      normalize(item.name) === normalize(alias)
-    )
-  );
-
-  const logo = club ? `
-    <img class="club-real-logo"
-         src="${club.logo}"
-         alt="${name}"
-         loading="lazy"
-         onerror="this.style.display='none'">
-  ` : '<span class="club-crest">⚽</span>';
-
-  return `
-    <button class="team club-card"
-      onclick="pickTeam('${name.toUpperCase()}')">
-      ${logo}
-      <b>${name}</b>
-      <small>KLUBNI TANLASH</small>
-    </button>
-  `;
-}).join('');
-
-if(count) count.textContent = clubs.length + ' TA KLUB';
-
-} catch(error) {
-  list.innerHTML = '<p>Logotiplarni yuklashda xatolik. Internetni tekshiring.</p>';
-}
-}
-
-
-
-
-/* EKRANNI YONBOSH HOLATGA O‘TKAZISH */
+/* TELEFONNI YONBOSH HOLATGA O‘TKAZISH */
 function goLandscape(){
   try{
-    var d=document.documentElement;
-    var lock=function(){
+    const d = document.documentElement;
+
+    const lock = function(){
       try{
         if(screen.orientation && screen.orientation.lock){
           screen.orientation.lock('landscape').catch(function(){});
@@ -385,11 +342,15 @@ function goLandscape(){
       }catch(e){}
     };
 
-    var f=d.requestFullscreen||d.webkitRequestFullscreen;
+    const f = d.requestFullscreen || d.webkitRequestFullscreen;
 
-    if(f&&!document.fullscreenElement){
-      var r=f.call(d);
-      if(r&&r.then)r.then(lock).catch(function(){});
+    if(f && !document.fullscreenElement){
+      const r = f.call(d);
+      if(r && r.then){
+        r.then(lock).catch(function(){});
+      }else{
+        lock();
+      }
     }else{
       lock();
     }
@@ -398,13 +359,13 @@ function goLandscape(){
 
 /* JAMOA TANLANGANDA STADIONNI OCHISH */
 function pickTeam(team){
-  selectedTeam=team;
+  selectedTeam = team;
 
-  homeColor=TEAM_COLORS[team]||0xc9a13a;
-  awayColor=(homeColor===0xf4f4f4)?0x1f2f55:0xf1f1f1;
+  homeColor = TEAM_COLORS[team] || 0xc9a13a;
+  awayColor = (homeColor === 0xf4f4f4) ? 0x1f2f55 : 0xf1f1f1;
 
-  mode='quick';
-  oppName='AI JAMOA';
+  mode = 'quick';
+  oppName = 'AI JAMOA';
 
   start3D();
 }
