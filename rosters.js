@@ -317,42 +317,7 @@ const CLUB_ROSTERS = {
     ["Jesse Bisiwu","FWD",73,27],
     ["Hamza Abdelkarim","FWD",76,29]
   ],
-    "BAYERN MUNICH": [
-    // Darvozabonlar
-    ["Manuel Neuer","GK",91,1],
-    ["Sven Ulreich","GK",80,26],
-    ["Jonas Urbig","GK",84,40],
-
-    // Himoyachilar
-    ["Dayot Upamecano","DEF",90,2],
-    ["Min-Jae Kim","DEF",88,3],
-    ["Jonathan Tah","DEF",89,4],
-    ["Nathaniel Brown","DEF",83,11],
-    ["Alphonso Davies","DEF",90,19],
-    ["Hiroki Ito","DEF",85,21],
-    ["Sacha Boey","DEF",84,23],
-    ["Konrad Laimer","DEF",87,27],
-    ["Josip Stanisic","DEF",86,44],
-
-    // Yarim himoyachilar
-    ["Joshua Kimmich","MID",92,6],
-    ["Tom Bischof","MID",84,8],
-    ["Jamal Musiala","MID",94,10],
-    ["Ismael Saibari","MID",84,34],
-    ["Bara Sapoko Ndiaye","MID",75,39],
-    ["Lennart Karl","MID",83,42],
-    ["Aleksandar Pavlovic","MID",88,45],
-    ["David Santos Daiber","MID",75,47],
-
-    // Hujumchilar
-    ["Serge Gnabry","FWD",87,7],
-    ["Harry Kane","FWD",96,9],
-    ["Luis Diaz","FWD",91,14],
-    ["Michael Olise","FWD",93,17],
-    ["Noah Codjo-Evora","FWD",75,36],
-    ["Tim Binder","FWD",73,46],
-    ["Maycon Cardozo","FWD",78,49]
-  ],
+    
     "ATLETICO MADRID": [
     // Darvozabonlar
     ["Juan Musso","GK",86,1],
@@ -386,42 +351,7 @@ const CLUB_ROSTERS = {
     ["Jonathan David","FWD",88,15],
     ["Julian Alvarez","FWD",93,19]
   ],
-    "PSG": [
-    // Darvozabonlar
-    ["Alessandro Longoni","GK",76,16],
-    ["Lucas Chevalier","GK",89,30],
-    ["Matvey Safonov","GK",85,39],
-    ["A. Mouak","GK",72,80],
-    ["Arthur Bar","GK",70,90],
-
-    // Himoyachilar
-    ["Achraf Hakimi","DEF",92,2],
-    ["Lucas Beraldo","DEF",84,4],
-    ["Marquinhos","DEF",90,5],
-    ["Illia Zabarnyi","DEF",87,6],
-    ["Lucas Digne","DEF",85,12],
-    ["Lucas Hernandez","DEF",87,21],
-    ["Nuno Mendes","DEF",92,25],
-    ["Willian Pacho","DEF",89,51],
-    ["Axel Koukaba","DEF",73,52],
-
-    // Yarim himoyachilar
-    ["Fabian Ruiz","MID",89,8],
-    ["Maghnes Akliouche","MID",87,11],
-    ["Vitinha","MID",93,17],
-    ["Senny Mayulu","MID",83,24],
-    ["Dro Fernandez","MID",82,27],
-    ["Warren Zaire-Emery","MID",91,33],
-    ["Joao Neves","MID",92,87],
-
-    // Hujumchilar
-    ["Khvicha Kvaratskhelia","FWD",93,7],
-    ["Ferran Torres","FWD",87,9],
-    ["Ousmane Dembele","FWD",94,10],
-    ["Desire Doue","FWD",91,14],
-    ["Mika Godts","FWD",82,22],
-    ["Quentin Ndjantou","FWD",76,47]
-  ],
+    
     "ASTON VILLA": [
     ["Zion Suzuki","GK",86,1],
     ["Marco Bizot","GK",80,40],
@@ -713,34 +643,7 @@ const CLUB_ROSTERS = {
     ["Álvaro Rodríguez","FWD",83,30],
     ["Rayan","FWD",85,37]
   ],
-    "GIRONA": [
-    ["Sergi Puig","GK",78,1],
-    ["Paulo Gazzaniga","GK",84,13],
-    ["Vladyslav Krapyvtsov","GK",77,25],
-
-    ["Abdul Mumin","DEF",83,2],
-    ["Alejandro Francés","DEF",82,16],
-    ["David López","DEF",82,5],
-    ["Álex Moreno","DEF",84,11],
-    ["Pau Boñar","DEF",76,4],
-    ["Landim","DEF",74,33],
-
-    ["Donny van de Beek","MID",84,6],
-    ["Fran Beltrán","MID",84,8],
-    ["Morante","MID",77,14],
-    ["Izan","MID",75,24],
-    ["Unai","MID",75,30],
-
-    ["Cristhian Stuani","FWD",83,7],
-    ["Abel Ruiz","FWD",83,9],
-    ["Portu","FWD",82,10],
-    ["Pyshchur","FWD",76,15],
-    ["Bryan Gil","FWD",85,17],
-    ["Viktor Tsygankov","FWD",87,19],
-    ["Jastin","FWD",78,21],
-    ["Yaser Asprilla","FWD",85,22],
-    ["Carles Pérez","FWD",83,23]
-  ],
+    
     "CRYSTAL PALACE": [
     // Darvozabonlar
     ["Dean Henderson","GK",88,1],
@@ -1004,43 +907,7 @@ const CLUB_ROSTERS = {
     ["Michael Obafemi","FWD",78,45],
     ["Enock Agyei","FWD",76,48]
   ],
-    "MALLORCA": [
-    // Darvozabonlar
-    ["Arnau Tenas","GK",84,1],
-    ["Lucas Bergstrom","GK",78,13],
-    ["Ivan Cuellar","GK",75,25],
-
-    // Himoyachilar
-    ["Toni Lato","DEF",82,3],
-    ["David Lopez","DEF",81,4],
-    ["Alberto Moreno","DEF",82,5],
-    ["John Chetauya Donald","DEF",78,15],
-    ["Arnau Puigmal","DEF",80,17],
-    ["Antonio Raillo","DEF",85,21],
-    ["Aboubaka Soumahoro","DEF",79,22],
-    ["Martin Valjent","DEF",84,24],
-    ["Miguel Calatayud","DEF",74,34],
-
-    // Yarim himoyachilar
-    ["Guillermo Fernandez","MID",77,2],
-    ["Antonio Sanchez","MID",82,6],
-    ["Alex Sala","MID",80,7],
-    ["Manu Morlanes","MID",83,8],
-    ["Sergi Darder","MID",86,10],
-    ["Pablo Torre","MID",85,20],
-    ["Jan Salas","MID",78,28],
-
-    // Hujumchilar
-    ["Abdon Prats","FWD",80,9],
-    ["Zito Luvumbo","FWD",83,11],
-    ["Dani Luna","FWD",79,14],
-    ["Adam Buksa","FWD",84,16],
-    ["Adrian Fuentes","FWD",79,18],
-    ["Josep Cerda","FWD",80,19],
-    ["Antoniu Roca","FWD",79,23],
-    ["Justin Kalumba","FWD",80,30],
-    ["Adrian Liso","FWD",81,33]
-  ],
+    
     "SUNDERLAND": [
     // Darvozabonlar
     ["Simon Moore","GK",78,21],
