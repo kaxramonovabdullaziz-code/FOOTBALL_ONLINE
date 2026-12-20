@@ -254,9 +254,108 @@ async function startOnlineGame() {
   await refreshRoom();
 }
 
-// Keyingi bosqichda shu yerga jamoa tanlash va o'yin boshlanishi ulanadi
+let onlineMatch = null;
+
 function onOnlineMatchStart(room, players) {
-  onlineMsg("O‘yin boshlandi! Jamoa tanlash keyingi qadamda qo‘shiladi.");
+  stopListening();
+
+  onlineMatch = {
+    code: room.room_code,
+    isHost: room.host_id === myPlayerId,
+    myTeam: null,
+    oppTeam: null,
+    channel: null,
+    timer: null
+  };
+
+  if (!document.getElementById("onlineTeams")) {
+    const sec = document.createElement("section");
+    sec.id = "onlineTeams";
+    sec.className = "screen";
+    sec.innerHTML = `
+      <div class="league-heading">
+        <div class="league-kicker">ONLINE MATCH</div>
+        <h2>JAMOANGIZNI TANLANG</h2>
+        <p id="otStatus"></p>
+      </div>
+      <div id="otGrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:900px;margin:10px auto"></div>
+      <button type="button" class="back league-back" id="otBack">← CHIQISH</button>
+    `;
+    document.body.appendChild(sec);
+    document.getElementById("otBack").onclick = leaveOnlineMatch;
+  }
+
+  const all = [];
+  Object.values(LEAGUE_TEAMS).forEach(list => list.forEach(t => all.push(t)));
+  const grid = document.getElementById("otGrid");
+  grid.innerHTML = "";
+  all.forEach(name => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = name;
+    b.dataset.team = name;
+    b.style.cssText = "padding:12px 4px;border-radius:12px;border:1px solid #ffffff40;background:#0008;color:#fff;font-size:13px;font-weight:700";
+    b.onclick = () => onlinePickTeam(name);
+    grid.appendChild(b);
+  });
+
+  onlineMatch.channel = supabaseClient
+    .channel("match_" + room.room_code, { config: { broadcast: { self: false } } })
+    .on("broadcast", { event: "team" }, msg => {
+      const p = msg.payload;
+      if (!p || p.id === myPlayerId) return;
+      onlineMatch.oppTeam = p.team;
+      updateTeamStatus();
+    })
+    .subscribe();
+
+  onlineMatch.timer = setInterval(sendMyTeam, 1500);
+  updateTeamStatus();
+  show("onlineTeams");
+}
+
+function sendMyTeam() {
+  if (!onlineMatch || !onlineMatch.channel || !onlineMatch.myTeam) return;
+  onlineMatch.channel.send({
+    type: "broadcast",
+    event: "team",
+    payload: { id: myPlayerId, team: onlineMatch.myTeam }
+  });
+}
+
+function onlinePickTeam(name) {
+  if (!onlineMatch) return;
+  if (onlineMatch.oppTeam === name) return;
+  onlineMatch.myTeam = name;
+  sendMyTeam();
+  updateTeamStatus();
+}
+
+function updateTeamStatus() {
+  if (!onlineMatch) return;
+  const m = onlineMatch;
+  document.querySelectorAll("#otGrid button").forEach(b => {
+    const t = b.dataset.team;
+    b.style.background = t === m.myTeam ? "#2e8b57" : (t === m.oppTeam ? "#8b2e2e" : "#0008");
+    b.style.opacity = t === m.oppTeam ? "0.5" : "1";
+  });
+  const st = document.getElementById("otStatus");
+  if (m.myTeam && m.oppTeam) {
+    st.textContent = "TAYYOR: " + m.myTeam + " VS " + m.oppTeam + " (o‘yin keyingi qadamda boshlanadi)";
+  } else if (m.myTeam) {
+    st.textContent = "Siz: " + m.myTeam + ". Raqib tanlashini kuting...";
+  } else {
+    st.textContent = m.oppTeam ? "Raqib tanladi: " + m.oppTeam + ". Siz ham tanlang." : "Jamoani tanlang";
+  }
+}
+
+async function leaveOnlineMatch() {
+  if (onlineMatch) {
+    if (onlineMatch.timer) clearInterval(onlineMatch.timer);
+    if (onlineMatch.channel) supabaseClient.removeChannel(onlineMatch.channel);
+    onlineMatch = null;
+  }
+  await leaveRoom();
 }
 
 document.addEventListener("DOMContentLoaded", createOnlineInterface);
