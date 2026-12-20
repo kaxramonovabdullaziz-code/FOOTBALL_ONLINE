@@ -141,7 +141,8 @@ async function joinRoom() {
 
   const { data: room, error } = await supabaseClient.from("game_rooms")
     .select("*").eq("room_code", code).maybeSingle();
-  if (error || !room) { onlineMsg("Bunday xona topilmadi."); return; }
+    if (error) { onlineMsg("Baza xatosi: " + error.message); return; }
+  if (!room) { onlineMsg("Xona topilmadi. Kod: " + code); return; }
   if (room.status !== "waiting") { onlineMsg("Bu xona allaqachon boshlangan."); return; }
 
   const { data: ps } = await supabaseClient.from("room_players")
