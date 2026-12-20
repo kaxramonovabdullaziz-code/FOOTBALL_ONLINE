@@ -349,13 +349,74 @@ function updateTeamStatus() {
   }
 }
 
-async function leaveOnlineMatch() {
-  if (onlineMatch) {
-    if (onlineMatch.timer) clearInterval(onlineMatch.timer);
-    if (onlineMatch.channel) supabaseClient.removeChannel(onlineMatch.channel);
-    onlineMatch = null;
+function updateTeamStatus() {
+  if (!onlineMatch) return;
+  const m = onlineMatch;
+
+  if (!m.launchCh) {
+    m.launchCh = supabaseClient
+      .channel("launch_" + m.code, { config: { broadcast: { self: false } } })
+      .on("broadcast", { event: "launch" }, msg => {
+        const p = msg.payload;
+        if (!p || m.launched) return;
+        m.launched = true;
+        onlineLaunch(p.home, p.away, "guest");
+      })
+      .subscribe();
   }
-  await leaveRoom();
+
+  document.querySelectorAll("#otGrid button").forEach(b => {
+    const t = b.dataset.team;
+    b.style.background = t === m.myTeam ? "#2e8b57" : (t === m.oppTeam ? "#8b2e2e" : "#0008");
+    b.style.opacity = t === m.oppTeam ? "0.5" : "1";
+  });
+
+  let lb = document.getElementById("otLaunch");
+  if (!lb) {
+    lb = document.createElement("button");
+    lb.id = "otLaunch";
+    lb.type = "button";
+    lb.textContent = "▶ STADIONGA CHIQISH";
+    lb.style.cssText = "display:none;margin:10px auto;padding:14px 26px;border-radius:14px;border:0;background:#5268ed;color:#fff;font-weight:900;font-size:16px";
+    lb.onclick = hostLaunch;
+    document.getElementById("otGrid").after(lb);
+  }
+
+  const st = document.getElementById("otStatus");
+  const both = m.myTeam && m.oppTeam;
+  lb.style.display = (both && m.isHost) ? "block" : "none";
+
+  if (both) {
+    st.textContent = m.isHost
+      ? "TAYYOR: " + m.myTeam + " VS " + m.oppTeam + ". Stadionga chiqing!"
+      : "TAYYOR: " + m.oppTeam + " VS " + m.myTeam + ". Xost boshlashini kuting...";
+  } else if (m.myTeam) {
+    st.textContent = "Siz: " + m.myTeam + ". Raqib tanlashini kuting...";
+  } else {
+    st.textContent = m.oppTeam ? "Raqib tanladi: " + m.oppTeam + ". Siz ham tanlang." : "Jamoani tanlang";
+  }
+}
+
+function hostLaunch() {
+  const m = onlineMatch;
+  if (!m || !m.isHost || !m.myTeam || !m.oppTeam || m.launched) return;
+  m.launched = true;
+  m.launchCh.send({
+    type: "broadcast",
+    event: "launch",
+    payload: { home: m.myTeam, away: m.oppTeam }
+  });
+  onlineLaunch(m.myTeam, m.oppTeam, "host");
+}
+
+function onlineLaunch(home, away, role) {
+  window.ONLINE_ROLE = role;
+  mode = "quick";
+  selectedTeam = home.toUpperCase();
+  oppName = away;
+  homeColor = TEAM_COLORS[selectedTeam] || 0xc9a13a;
+  awayColor = TEAM_COLORS[away.toUpperCase()] || 0x1f2f55;
+  start3D();
 }
 
 document.addEventListener("DOMContentLoaded", createOnlineInterface);
