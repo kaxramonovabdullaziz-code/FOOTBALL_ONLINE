@@ -24,7 +24,11 @@ const d=new THREE.DirectionalLight(0xffffff,1);
 d.position.set(2,4,3);
 scene.add(d);
 let model;
-new THREE.GLTFLoader().load('Superhero_Male_FullBody.gltf',function(g){
+  const manager=new THREE.LoadingManager();
+manager.onError=function(url){
+  info.textContent='XATO RASM: '+url;
+};
+new THREE.GLTFLoader(manager).load('Superhero_Male_FullBody.gltf',function(g){
   model=g.scene;
   scene.add(model);
   const s=new THREE.Box3().setFromObject(model).getSize(new THREE.Vector3());
