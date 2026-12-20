@@ -79,8 +79,40 @@
 <!-- BOSH SAHIFA -->
 <section id="home" class="screen active">
   <button class="playMain" type="button"
-    onclick="goLandscape();document.getElementById('home').classList.remove('active');document.getElementById('leagues').classList.add('active')">
+    onclick="goLandscape();show('modes')">
     ▶ O‘YNASH
+  </button>
+</section>
+
+<!-- O'YIN REJIMI TANLASH -->
+<section id="modes" class="screen league-screen">
+  <div class="league-heading">
+    <div class="league-kicker">FOOTBALL ONLINE</div>
+    <h2>O‘YIN REJIMINI TANLANG</h2>
+    <p>Dost bilan yoki liga rejimida o‘ynang</p>
+  </div>
+
+  <div class="league-grid">
+    <button type="button" class="league-card"
+      style="background:linear-gradient(145deg,#0f6b3a,#0a2a24)"
+      onclick="alert('Online rejim keyingi qadamda ulanadi')">
+      <span class="league-symbol">🌐</span>
+      <b>ONLINE O‘YNASH</b>
+      <small>DOST BILAN ULANIB O‘YNANG</small>
+      <span class="league-select">TANLASH</span>
+    </button>
+
+    <button type="button" class="league-card league-apl"
+      onclick="show('leagues')">
+      <span class="league-symbol">🏆</span>
+      <b>LIGADA O‘YNASH</b>
+      <small>CAREER MODE • MAVSUM</small>
+      <span class="league-select">TANLASH</span>
+    </button>
+  </div>
+
+  <button type="button" class="back league-back" onclick="show('home')">
+    ← ORTGA
   </button>
 </section>
 
