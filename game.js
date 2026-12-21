@@ -786,7 +786,7 @@ function handleActions(dt,moving){
       const dx=mate.position.x-controlled.position.x;
       const dz=mate.position.z-controlled.position.z;
       const d=Math.hypot(dx,dz);
-      {const jj=jit(dx,dz);kickBall(jj[0],jj[1],Math.min(34,Math.max(11,d*FRICTION*1.3)),0);}
+      {const jj=jit(dx,dz);kickBall(jj[0],jj[1],Math.min(40,Math.max(14,d*FRICTION*1.6)),0);}
       switchTo(mate);
       noSwitchT=1.3;
     }else{
@@ -803,7 +803,7 @@ function handleActions(dt,moving){
       const dx=tx-controlled.position.x;
       const dz=tz-controlled.position.z;
       const d=Math.hypot(dx,dz);
-      {const jj=jit(dx,dz);kickBall(jj[0],jj[1],Math.min(36,Math.max(12,d*FRICTION*1.3)),0);}
+      {const jj=jit(dx,dz);kickBall(jj[0],jj[1],Math.min(44,Math.max(15,d*FRICTION*1.7)),0);}
       switchTo(mate);
       noSwitchT=1.3;
     }else{
