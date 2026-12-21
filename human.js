@@ -3,6 +3,9 @@
    - players.js dagi createPlayer va animatePlayers ni o'rab oladi
    - model yuklanmasa, eski futbolchilar o'z holicha qoladi
    - forma / shorti / paypoq / butsa ranglari jamoaga qarab shader orqali beriladi
+   - v2: TABIIY HARAKAT. Yugurish sikli (tizza va tirsak bukiladi, tana va
+         son qarama-qarshi buriladi, oyoq kafti yerga mos, bosh to'pga qaraydi),
+         zarba, sirpanish, aut otish va gol sevinchlari odamga moslab qayta yozilgan.
    ============================================================ */
 (function(){
   if(typeof THREE==='undefined'||!THREE.GLTFLoader||!THREE.SkeletonUtils){
@@ -12,14 +15,16 @@
   var HUMAN=null;             // yuklangan model (shablon)
   var SCALE=1.36;             // model bo'yi 1.81 -> o'yin o'lchamiga
   var matCache={};
-  var Y_AXIS=new THREE.Vector3(0,1,0);
 
-  var BONES={
-    spine_01:'sp1',spine_02:'sp2',spine_03:'sp3',
-    thigh_l:'thL',calf_l:'caL',thigh_r:'thR',calf_r:'caR',
-    upperarm_l:'uaL',lowerarm_l:'faL',upperarm_r:'uaR',lowerarm_r:'faR',
-    Head:'head'
+  // suyak nomi (kichik harfda) -> qisqa kalit
+  var BONEMAP={
+    pelvis:'pel',spine_01:'sp1',spine_02:'sp2',spine_03:'sp3',neck_01:'neck',head:'head',
+    clavicle_l:'clL',upperarm_l:'uaL',lowerarm_l:'faL',
+    clavicle_r:'clR',upperarm_r:'uaR',lowerarm_r:'faR',
+    thigh_l:'thL',calf_l:'caL',foot_l:'ftL',
+    thigh_r:'thR',calf_r:'caR',foot_r:'ftR'
   };
+  var NEED=['pel','sp1','sp2','sp3','head','clL','uaL','faL','clR','uaR','faR','thL','caL','ftL','thR','caR','ftR'];
 
   // ---------- Kiyim shaderi ----------
   function c3(h){return new THREE.Color(h||0);}
@@ -137,8 +142,10 @@
     });
     // mavjud futbolchilarni (agar allaqachon yaratilgan bo'lsa) kiydirib chiqamiz
     try{
-      var all=[].concat(window.homePlayers||[],window.awayPlayers||[]);
-      if(window.referee)all.push(window.referee);
+      var all=[];
+      if(typeof homePlayers!=='undefined')all=all.concat(homePlayers);
+      if(typeof awayPlayers!=='undefined')all=all.concat(awayPlayers);
+      if(typeof referee!=='undefined'&&referee)all.push(referee);
       all.forEach(function(g){dress(g);});
     }catch(e){}
     window.__humanReady=true;
@@ -169,26 +176,38 @@
     g.traverse(function(n){
       if(n.isMesh&&n.geometry&&n.geometry.type!=='CircleGeometry'&&n.geometry.type!=='PlaneGeometry')n.visible=false;
     });
-    // orqadagi raqam: odam orqasiga (g fazosida z=+, bel-yelka balandligida)
+    // orqadagi raqam: odam orqasiga (yuqori tana fazosida, yelka pastida)
     g.traverse(function(n){
       if(n.isMesh&&n.geometry&&n.geometry.type==='PlaneGeometry'){
-        n.position.set(0,.34,.21);n.scale.set(.72,.72,.72);
+        n.position.set(0,.2,.25);n.scale.set(.72,.72,.72);
       }
     });
     g.add(holder);
     holder.updateMatrixWorld(true);
 
-    // suyaklar (holat guruh fazosida saqlanadi)
+    // suyaklar (barcha burchaklar guruh fazosida saqlanadi)
     var gq0=new THREE.Quaternion();g.getWorldQuaternion(gq0);gq0.invert();
     var B={};
     model.traverse(function(n){
-      if(n.isBone&&BONES[n.name]){
-        var wq=new THREE.Quaternion();n.getWorldQuaternion(wq);
-        wq.premultiply(gq0);
-        var wp=new THREE.Vector3();n.getWorldPosition(wp);
-        B[BONES[n.name]]={bone:n,wRest:wq,pos:g.worldToLocal(wp)};
+      if(!n.isBone)return;
+      var k=BONEMAP[n.name.toLowerCase()];
+      if(!k)return;
+      var wq=new THREE.Quaternion();n.getWorldQuaternion(wq);
+      wq.premultiply(gq0);
+      var wp=new THREE.Vector3();n.getWorldPosition(wp);
+      B[k]={bone:n,wRest:wq,pos:g.worldToLocal(wp)};
+      if(k==='pel'&&n.parent){
+        var pq=new THREE.Quaternion();n.parent.getWorldQuaternion(pq);
+        pq.premultiply(gq0);B[k].parentRest=pq;
       }
     });
+    for(var i=0;i<NEED.length;i++){
+      if(!B[NEED[i]]){
+        console.warn('human.js: suyak topilmadi:',NEED[i],'- animatsiya o\'chirildi');
+        g.userData.human={B:null,holder:holder,model:model};
+        return;
+      }
+    }
     // soch
     try{
       var head=B.head.bone, hwq=new THREE.Quaternion(), mwq=new THREE.Quaternion();
@@ -202,63 +221,305 @@
         head.add(me);
       });
     }catch(e){console.warn('soch',e);}
-    // qo'llar uchun "pastga tushirish" burilishi
-    function down(a,f,side){
+    // qo'llarni T-holatdan "pastga tushirish" burilishi
+    function down(a,f){
       var d=new THREE.Vector3().subVectors(B[f].pos,B[a].pos).normalize();
       var s=B[a].pos.x>0?1:-1;
       var t=new THREE.Vector3(s*.10,-1,0).normalize();
       return new THREE.Quaternion().setFromUnitVectors(d,t);
     }
     B.uaL.down=down('uaL','faL');B.uaR.down=down('uaR','faR');
-    // qaysi tomon qaysi proxy ga to'g'ri kelishini guruh fazosidagi x ishorasi bo'yicha aniqlaymiz
-    g.userData.human={B:B,holder:holder,model:model};
+    var T={};
+    NEED.forEach(function(k){T[k]=new THREE.Quaternion();});
+    g.userData.human={B:B,T:T,holder:holder,model:model};
+    g.userData.H={P:{},S:null};
+    g.userData.upper.rotation.order='YXZ';
   }
 
-  var Q=new THREE.Quaternion(),Q2=new THREE.Quaternion(),Gq=new THREE.Quaternion(),Pq=new THREE.Quaternion();
+  // ---------- Pozani suyaklarga qo'llash ----------
+  var _e=new THREE.Euler();
+  var Rp=new THREE.Quaternion(),Rc=new THREE.Quaternion(),Rs=new THREE.Quaternion(),Rh=new THREE.Quaternion();
+  var Rl=new THREE.Quaternion(),Rk=new THREE.Quaternion(),Rf=new THREE.Quaternion(),Ra=new THREE.Quaternion();
+  var Rw=new THREE.Quaternion(),Rd=new THREE.Quaternion(),Rx=new THREE.Quaternion(),Qi=new THREE.Quaternion(),Qa=new THREE.Quaternion();
   var QI=new THREE.Quaternion();
-  function eul(r){return new THREE.Quaternion().setFromEuler(r);}
-  function setWorld(info,Rcum,Gw){
-    // kerakli dunyo yo'nalishi = G * Rcum * wRest
-    Q.copy(Gw).multiply(Rcum).multiply(info.wRest);
-    info.bone.parent.getWorldQuaternion(Pq);
-    info.bone.quaternion.copy(Pq.invert().multiply(Q));
-    info.bone.updateMatrixWorld(true);
-  }
-  function sync(p){
-    var u=p.userData,h=u.human;
-    if(!h||!u.legL)return;
-    p.updateMatrixWorld(true);
-    p.getWorldQuaternion(Gq);
-    var B=h.B,gw=Gq.clone();
-    // gavda
-    var Ru=eul(u.upper.rotation);
-    QI.identity();
-    setWorld(B.sp1,QI.clone().slerp(Ru,.34),gw);
-    setWorld(B.sp2,QI.clone().slerp(Ru,.67),gw);
-    setWorld(B.sp3,Ru,gw);
-    // oyoqlar (leg proxy: legL guruh fazosida -x da)
-    var sides=[['thL','caL','legL'],['thR','caR','legR']];
-    sides.forEach(function(s){
-      var pr=u[s[2]],Rl=eul(pr.rotation);
-      setWorld(B[s[0]],Rl,gw);
-      var rx=pr.rotation.x;
-      var flex=.12+Math.max(0,-rx)*.85+Math.max(0,rx)*.05;
-      var Rk=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),-flex);
-      setWorld(B[s[1]],Rk.multiply(Rl),gw);
-    });
-    // qo'llar
-    var arms=[['uaL','faL','armL'],['uaR','faR','armR']];
-    arms.forEach(function(s){
-      var pr=u[s[2]],Ra=eul(pr.rotation).multiply(B[s[0]].down);
-      setWorld(B[s[0]],Ra,gw);
-      var rx=pr.rotation.x;
-      var flex=.35+Math.abs(rx)*.45;
-      var Re=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),flex);
-      setWorld(B[s[1]],Re.multiply(Ra),gw);
-    });
+  var AX=new THREE.Vector3(1,0,0);
+  function qE(out,x,y,z,ord){_e.set(x,y,z,ord||'XYZ');return out.setFromEuler(_e);}
+  function put(B,T,k,parentQ){
+    Qi.copy(parentQ).invert();
+    B[k].bone.quaternion.copy(Qi).multiply(T[k]);
   }
 
-  // ---------- createPlayer / animatePlayers ni o'rash ----------
+  function applyPose(h,P){
+    var B=h.B,T=h.T;
+    qE(Rp,P.px,P.py,P.pz,'YXZ');
+    qE(Rc,P.cx,P.cy,P.cz,'YXZ');
+
+    // chanoq va umurtqa (chanoqdan ko'krakka silliq o'tadi)
+    T.pel.copy(Rp).multiply(B.pel.wRest);
+    put(B,T,'pel',B.pel.parentRest||QI);
+    Rs.slerpQuaternions(Rp,Rc,1/3);T.sp1.copy(Rs).multiply(B.sp1.wRest);put(B,T,'sp1',T.pel);
+    Rs.slerpQuaternions(Rp,Rc,2/3);T.sp2.copy(Rs).multiply(B.sp2.wRest);put(B,T,'sp2',T.sp1);
+    T.sp3.copy(Rc).multiply(B.sp3.wRest);put(B,T,'sp3',T.sp2);
+
+    // bosh: tananing egilishiga to'liq ergashmaydi, to'pga qaraydi
+    qE(Rh,P.hx,P.hy,P.hz,'YXZ');
+    T.head.copy(Rh).multiply(B.head.wRest);
+    Qa.copy(T.sp3);
+    if(B.neck)Qa.multiply(B.neck.bone.quaternion);
+    put(B,T,'head',Qa);
+
+    // qo'llar
+    var sides=[['clL','uaL','faL',P.alx,P.alz,P.eL],['clR','uaR','faR',P.arx,P.arz,P.eR]];
+    for(var i=0;i<2;i++){
+      var s=sides[i],cl=s[0],ua=s[1],fa=s[2];
+      var raise=Math.max(0,Math.min(1,(Math.abs(s[4])-.5)/1.2));
+      Rd.identity().slerp(B[ua].down,.3*(1-raise));
+      Rw.copy(Rc).multiply(Rd);
+      T[cl].copy(Rw).multiply(B[cl].wRest);put(B,T,cl,T.sp3);
+      qE(Ra,s[3],0,s[4],'XYZ');
+      Rw.copy(Rc).multiply(Ra).multiply(B[ua].down);
+      T[ua].copy(Rw).multiply(B[ua].wRest);put(B,T,ua,T[cl]);
+      Rx.setFromAxisAngle(AX,s[5]);
+      Rw.copy(Rc).multiply(Ra).multiply(Rx).multiply(B[ua].down);
+      T[fa].copy(Rw).multiply(B[fa].wRest);put(B,T,fa,T[ua]);
+    }
+
+    // oyoqlar: son, boldir (tizza), oyoq kafti
+    var legs=[['thL','caL','ftL',P.ltx,P.ltz,P.kL],['thR','caR','ftR',P.rtx,P.rtz,P.kR]];
+    for(var j=0;j<2;j++){
+      var l=legs[j];
+      qE(Rl,l[3],0,l[4],'XYZ');
+      Rw.copy(Rp).multiply(Rl);
+      T[l[0]].copy(Rw).multiply(B[l[0]].wRest);put(B,T,l[0],T.pel);
+      Rk.setFromAxisAngle(AX,-l[5]);
+      Rw.copy(Rp).multiply(Rl).multiply(Rk);
+      T[l[1]].copy(Rw).multiply(B[l[1]].wRest);put(B,T,l[1],T[l[0]]);
+      Rf.setFromAxisAngle(AX,-(l[3]-l[5])*.6);
+      Rw.multiply(Rf);
+      T[l[2]].copy(Rw).multiply(B[l[2]].wRest);put(B,T,l[2],T[l[1]]);
+    }
+  }
+
+  // ---------- Poza parametrlari ----------
+  var KEYS=['px','py','pz','cx','cy','cz','hx','hy','hz','ltx','ltz','rtx','rtz','kL','kR','alx','alz','arx','arz','eL','eR','dy'];
+  function clamp(v,a,b){return v<a?a:(v>b?b:v);}
+  function lerp(a,b,t){return a+(b-a)*t;}
+  function sm01(x){x=clamp(x,0,1);return x*x*(3-2*x);}
+  function bl(P,k,v,d){P[k]=P[k]+(v-P[k])*d;}          // P[k] ni v ga d (0..1) miqdorda yaqinlashtirish
+  function neutral(P){
+    for(var i=0;i<KEYS.length;i++)P[KEYS[i]]=0;
+    P.alz=-.12;P.arz=.12;P.eL=.25;P.eR=.25;
+    return P;
+  }
+
+  // yurish / yugurish sikli
+  function gaitPose(P,H,amp,s,c,tm){
+    var br=Math.sin(tm*1.8);
+    P.ltx=amp*(s+.18);P.rtx=amp*(-s+.18);
+    P.kL=.08+.28*amp+amp*1.35*Math.pow(Math.max(0,c),1.2);
+    P.kR=.08+.28*amp+amp*1.35*Math.pow(Math.max(0,-c),1.2);
+    P.alx=-amp*.95*s;P.arx=amp*.95*s;
+    P.alz=-.1-amp*.15;P.arz=.1+amp*.15;
+    P.eL=.3+amp*1.0+amp*.25*Math.max(0,-s);
+    P.eR=.3+amp*1.0+amp*.25*Math.max(0,s);
+    P.cx=-(.05+amp*.16)+br*.012*(1-amp);
+    P.px=-(.03+amp*.05);
+    P.cy=amp*.30*s;P.py=-amp*.20*s;
+    P.pz=amp*.05*s;P.cz=-amp*.04*s;
+    // burilishda ichkariga engashish
+    var lean=clamp(H.yr*.02*Math.min(1,H.hv/8),-.14,.14);
+    P.cz+=lean;P.pz+=lean*.5;
+  }
+
+  function poseKick(P,u){
+    var t=1-u.kickT/.28;
+    var w=t<.55?1:1-(t-.55)/.45;w=clamp(w,0,1);
+    var ease=1-Math.pow(1-Math.min(1,t/.4),2);
+    bl(P,'rtx',.7+.55*ease,w);bl(P,'kR',.45-.3*ease,w);
+    bl(P,'ltx',-.18,w);bl(P,'kL',.35,w);
+    bl(P,'cx',.10,w);bl(P,'px',.04,w);
+    bl(P,'alx',.4,w);bl(P,'alz',-.95,w);bl(P,'arx',-.7,w);bl(P,'arz',.45,w);
+    bl(P,'eL',.4,w);bl(P,'eR',.4,w);
+    bl(P,'cy',0,w);bl(P,'py',0,w);
+  }
+  function poseSlide(P,p,u){
+    var k=Math.min(1,u.slideT/.12);
+    P.px=1.1*k;P.cx=1.25*k;P.hx=.55*k;
+    P.rtx=.4*k;P.kR=.05;
+    P.ltx=.95*k;P.kL=1.3*k;P.ltz=-.25*k;
+    P.alx=.5*k;P.arx=.5*k;P.alz=-1.1*k-.1*(1-k);P.arz=1.1*k+.1*(1-k);
+    P.eL=P.eR=.3;
+    P.cy=P.py=0;
+    P.dy=-1.0*k;
+    p.rotation.x=0;p.position.y=0;      // players.js dagi eski yiqilish burilishini bekor qilamiz
+  }
+  function poseThrow(P,u){
+    if(u.throwing){
+      P.alx=P.arx=2.95;P.alz=-.18;P.arz=.18;P.eL=P.eR=-.4;
+      P.ltx=.3;P.rtx=-.35;P.kL=P.kR=.3;
+      P.cx=.18;P.hx=.15;
+    }else{
+      var k=1-u.throwT/.3;
+      P.alx=P.arx=2.95-2.6*k;P.alz=-.18;P.arz=.18;P.eL=P.eR=-.4+1.0*k;
+      P.ltx=.3-.5*k;P.rtx=-.35+.5*k;P.kL=.3;P.kR=.3;
+      P.cx=.18-.5*k;
+    }
+  }
+
+  // gol sevinchi: gol urgan futbolchi
+  function armsUp(P,w,eb){
+    P.alx=-.15;P.arx=-.15;P.alz=-2.45+w;P.arz=2.45-w;P.eL=P.eR=eb;
+  }
+  function poseCeleb(p,u,H,P,C){
+    var t=C.t,RUN=1.3,s=t-RUN,ps=Math.max(0,s-.4),k=C.kind;
+    if(s<0){                                   // yugurib borish: qo'llar tepada
+      armsUp(P,Math.sin(t*9)*.15,.3);
+      P.cx=.1;P.hx=.12;P.cy*=.3;P.py*=.3;
+      return;
+    }
+    if(k==='siu'){
+      var j=Math.min(1,ps/.8);
+      if(j<1){
+        if(ps<.12){P.ltx=P.rtx=.75;P.kL=P.kR=1.2;P.cx=-.2;armsUp(P,.7,.3);}
+        else{P.ltx=P.rtx=.6;P.kL=P.kR=.9;armsUp(P,.25,.25);P.cx=0;}
+      }else{
+        P.ltx=P.rtx=.05;P.ltz=-.28;P.rtz=.28;P.kL=P.kR=.25;
+        P.alx=P.arx=-.1;P.alz=-1.35;P.arz=1.35;P.eL=P.eR=.15;P.cx=.12;P.hx=.15;
+      }
+    }else if(k==='cross'){
+      P.alx=.3;P.arx=.3;P.alz=.35;P.arz=-.35;P.eL=P.eR=1.95;
+      P.ltz=-.08;P.rtz=.08;P.ltx=P.rtx=0;P.kL=P.kR=.12;
+      P.cx=.06;P.hx=.1;P.cy=P.py=0;
+    }else if(k==='meditate'){
+      var d=sm01(ps/.5);
+      bl(P,'ltx',1.4,d);bl(P,'rtx',1.4,d);bl(P,'ltz',-.55,d);bl(P,'rtz',.55,d);
+      bl(P,'kL',2.2,d);bl(P,'kR',2.2,d);
+      bl(P,'alx',.9,d);bl(P,'arx',.9,d);bl(P,'alz',-.3,d);bl(P,'arz',.3,d);
+      bl(P,'eL',.5,d);bl(P,'eR',.5,d);bl(P,'cx',0,d);bl(P,'cy',0,d);bl(P,'py',0,d);
+    }else if(k==='knee'){
+      var dk=sm01(s/.2);
+      bl(P,'ltx',-.05,dk);bl(P,'rtx',-.05,dk);bl(P,'kL',1.65,dk);bl(P,'kR',1.65,dk);
+      P.alx=P.arx=-.15;P.alz=-2.5+Math.sin(ps*8)*.2;P.arz=2.5-Math.sin(ps*8)*.2;P.eL=P.eR=.3;
+      P.cx=.22;P.hx=.25;P.cy=P.py=0;
+    }else if(k==='flip'){
+      var jf=Math.min(1,ps/1.1);
+      if(jf<1){
+        P.ltx=P.rtx=1.55;P.kL=P.kR=2.2;
+        P.alx=P.arx=1.3;P.alz=-.3;P.arz=.3;P.eL=P.eR=1.5;P.cx=-.5;
+      }else{armsUp(P,.15,.3);P.cx=.1;}
+    }else if(k==='samba'){
+      var w=Math.sin(ps*11);
+      P.py=w*.5;P.cy=-w*.4;P.pz=w*.12;
+      P.ltx=w*.4;P.rtx=-w*.4;P.kL=P.kR=.45+.35*Math.abs(w);
+      P.alx=1.1+.4*w;P.arx=1.1-.4*w;P.alz=-.5;P.arz=.5;P.eL=P.eR=1.2;
+      P.cx=.05;
+    }else if(k==='wide'){
+      P.alx=P.arx=0;P.alz=-1.57;P.arz=1.57;P.eL=P.eR=.05;
+      P.cx=.08;P.hx=.1;
+    }else if(k==='run'){
+      armsUp(P,Math.sin(t*9)*.25,.3);
+      P.cx=.1;P.hx=.1;
+    }else if(k==='shush'){
+      P.arx=1.0;P.arz=.1;P.eR=2.45;
+      P.alx=.1;P.alz=-.15;P.eL=.6;
+      P.cx=.0;P.hx=.05;P.cy=P.py=0;
+    }
+  }
+  // gol urgan jamoadoshlar: sakrab, qo'l ko'tarib
+  function poseCheer(p,u,H,P,C){
+    var wob=Math.sin(C.t*8+(u.idx||0));
+    P.alx=P.arx=-.15;P.alz=-2.4+.2*wob;P.arz=2.4-.2*wob;
+    P.eL=P.eR=.35;P.cx=.08;P.hx=.1;
+    if(H.hv<2){
+      var yy=clamp(1-p.position.y/.35,0,1);
+      P.kL=P.kR=.2+.5*yy;P.ltx=P.rtx=.1;
+    }
+  }
+  // gol yedirgan jamoa: boshi egik
+  function poseSlump(P){
+    P.cx=-.25;P.hx=-.4;P.alx=P.arx=.12;P.eL=P.eR=.2;
+  }
+
+  // ---------- Har bir kadr uchun poza tuzish ----------
+  function buildPose(p,u,H,dt){
+    var P=neutral(H.P);
+    if(H.hx===undefined){
+      H.hx=p.position.x;H.hz=p.position.z;H.ry=p.rotation.y;
+      H.hv=0;H.yr=0;H.ph=Math.random()*6.28;H.tm=Math.random()*6;
+    }
+    var dx=p.position.x-H.hx,dz=p.position.z-H.hz;
+    H.hx=p.position.x;H.hz=p.position.z;
+    var sp=Math.hypot(dx,dz)/dt;
+    if(sp>30)sp=0;                          // teleport (qayta joylashtirish)
+    sp=Math.min(sp,22);
+    H.hv+=(sp-H.hv)*Math.min(1,dt*7);
+    var dr=p.rotation.y-H.ry;
+    dr=Math.atan2(Math.sin(dr),Math.cos(dr));
+    H.ry=p.rotation.y;
+    var yr=Math.abs(dr)>1.5?0:dr/dt;
+    H.yr+=(yr-H.yr)*Math.min(1,dt*6);
+    H.tm+=dt;
+
+    var hv=H.hv;
+    var om=5+hv*.52;                        // qadam chastotasi (rad/s)
+    var amp=Math.min(1.05,hv/(om*1.15));    // qadam kengligi tezlikka moslanadi
+    H.ph+=om*dt;
+    var s=Math.sin(H.ph),c=Math.cos(H.ph);
+    gaitPose(P,H,amp,s,c,H.tm);
+
+    // bosh to'pga qaraydi
+    if(typeof ball!=='undefined'&&ball){
+      var bx=ball.position.x-p.position.x,bz=ball.position.z-p.position.z;
+      if(Math.hypot(bx,bz)>2){
+        var rel=Math.atan2(-bx,-bz)-p.rotation.y;
+        rel=Math.atan2(Math.sin(rel),Math.cos(rel));
+        P.hy=clamp(rel,-.8,.8)*.6;
+      }
+    }
+
+    var C=(typeof celeb!=='undefined'&&celeb&&typeof state!=='undefined'&&state==='goal')?celeb:null;
+    var mode='gait';
+    if(u.slideT>0)mode='slide';
+    else if(u.throwing||u.throwT>0)mode='throw';
+    else if(C&&C.p===p)mode='celeb';
+    else if(C&&u.cheer)mode='cheer';
+    else if(u.kickT>0)mode='kick';
+    else if(C&&C.p.userData.team!==u.team&&u.team)mode='slump';
+
+    if(mode==='slide'){poseSlide(P,p,u);P.hy=0;}
+    else if(mode==='throw')poseThrow(P,u);
+    else if(mode==='celeb'){poseCeleb(p,u,H,P,C);}
+    else if(mode==='cheer')poseCheer(p,u,H,P,C);
+    else if(mode==='kick')poseKick(P,u);
+    else if(mode==='slump')poseSlump(P);
+
+    if(mode==='gait'||mode==='slump'){
+      p.position.y=amp*.065*Math.abs(c);    // yugurishdagi sakrash
+    }
+    return mode;
+  }
+
+  function smoothInto(H,dt){
+    var P=H.P;
+    if(!H.S){H.S={};for(var i=0;i<KEYS.length;i++)H.S[KEYS[i]]=P[KEYS[i]];return H.S;}
+    var f=1-Math.exp(-dt*32),S=H.S;
+    for(var j=0;j<KEYS.length;j++){var k=KEYS[j];S[k]+=(P[k]-S[k])*f;}
+    return S;
+  }
+
+  function sync(p,dt){
+    var u=p.userData,h=u.human;
+    if(!h||!h.B||!u.legL)return;
+    var H=u.H;
+    buildPose(p,u,H,dt);
+    var S=smoothInto(H,dt);
+    applyPose(h,S);
+    h.holder.position.y=S.dy;
+    // orqadagi raqam/ism tanaga ergashishi uchun
+    u.upper.rotation.set(S.cx,S.cy,S.cz);
+  }
+
+  // ---------- createPlayer / animatePlayers / addName ni o'rash ----------
   var _create=createPlayer;
   createPlayer=function(x,z,o){
     var g=_create(x,z,o);
@@ -266,14 +527,27 @@
     try{dress(g);}catch(e){console.error('human dress',e);}
     return g;
   };
+  var _addName=addName;
+  addName=function(g,txt){
+    _addName(g,txt);
+    try{
+      var u=g.userData;
+      if(!u.human||!u.upper)return;
+      u.upper.children.forEach(function(c){
+        if(c.isMesh&&c.geometry&&c.geometry.type==='PlaneGeometry'&&c.geometry.parameters.width>.9){
+          c.position.set(0,.5,.25);c.scale.set(.8,.8,.8);
+        }
+      });
+    }catch(e){}
+  };
   var _anim=animatePlayers;
   animatePlayers=function(dt){
     _anim(dt);
-    if(!HUMAN)return;
+    if(!HUMAN||!(dt>0))return;
     try{
       var all=[].concat(homePlayers||[],awayPlayers||[]);
       if(referee)all.push(referee);
-      for(var i=0;i<all.length;i++)sync(all[i]);
+      for(var i=0;i<all.length;i++)sync(all[i],dt);
     }catch(e){if(!window.__humanErr){window.__humanErr=1;console.error('human sync',e);}}
   };
 })();
