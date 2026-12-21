@@ -95,8 +95,6 @@
     }
     // 2) ODDIY TO'QNASHUV: ikkalasi yiqiladi
     if(r < CHANCE_FALL){
-      makeFall(vic, vic === controlled ? 1.0 : 1.4);
-      makeFall(off, .8);
       if(nearBall < 2.4){          // to'p qo'ldan chiqib ketadi
         bv.x = (Math.random() * 2 - 1) * 8;
         bv.z = (Math.random() * 2 - 1) * 8;
