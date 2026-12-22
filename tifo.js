@@ -191,20 +191,22 @@ function tifoAdd() {
   }
 
   // o'zingiz yuklagan tifo rasmlari: tifo_REAL_MADRID_1.jpg ... _4.jpg
-  const base = 'tifo_' + team.replace(/[^A-Z0-9]+/g, '_');
-  const found = [];
-  for (let i = 1; i <= 4; i++) {
-    const im = new Image();
-    im.onload = () => { found.push(im); };
-    im.src = base + '_' + i + '.jpg';
-  }
-  setTimeout(() => {
-    if (!found.length) return;
-    const pick = found[Math.floor(Math.random() * found.length)];
+    const base = 'tifo_' + team.replace(/[^A-Z0-9]+/g, '_');
+
+  const customImg = new Image();
+
+  customImg.onload = () => {
     customOn = true;
-    tifoDrawImage(g, W, H, pick);
+    tifoDrawImage(g, W, H, customImg);
     tex.needsUpdate = true;
-  }, 1800);
+    console.log('TIFO rasmi yuklandi!');
+  };
+
+  customImg.onerror = () => {
+    console.log('TIFO rasmi topilmadi:', base + '_1.jpg');
+  };
+
+  customImg.src = base + '_1.jpg';
 
   const mat = new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide });
 
