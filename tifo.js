@@ -210,10 +210,11 @@ function tifoAdd() {
 
   // asosiy tribunalar: (46,0) — kamera qarshisidagi; (0,66) va (0,-66) — darvoza orqasi
   const spots = [
-    { x: 46, z: 0, w: 46, h: 23 },
-    { x: 0, z: 66, w: 34, h: 17 },
-    { x: 0, z: -66, w: 34, h: 17 }
-  ];
+  { x: 46, z: 0, w: 46, h: 23 },
+  { x: -46, z: 0, w: 46, h: 23 },
+  { x: 0, z: 66, w: 34, h: 17 },
+  { x: 0, z: -66, w: 34, h: 17 }
+];
   const D = 12, Hh = 13;
   const sa = Math.atan2(D, Hh);
 
