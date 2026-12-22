@@ -22,7 +22,7 @@
     clavicle_l:'clL',upperarm_l:'uaL',lowerarm_l:'faL',
     clavicle_r:'clR',upperarm_r:'uaR',lowerarm_r:'faR',
     thigh_l:'thL',calf_l:'caL',foot_l:'ftL',
-    thigh_r:'thR',calf_r:'caR',foot_r:'ftR'
+    thigh_r:'thR',calf_r:'caR',foot_r:'ftR',hand_r:'haR'
   };
   var NEED=['pel','sp1','sp2','sp3','head','clL','uaL','faL','clR','uaR','faR','thL','caL','ftL','thR','caR','ftR'];
 
@@ -37,7 +37,7 @@
       uKit:{value:c3(o.kit)},uAcc:{value:c3(o.accent)},uShorts:{value:c3(o.shorts)},
       uSock:{value:c3(o.socks)},uBoot:{value:c3(o.boot)},uStripe:{value:c3(o.stripe)},
       uSleeve:{value:c3(o.sleeve||o.kit)},uGlove:{value:c3(o.glove)},
-      uStripeOn:{value:o.stripe?1:0},uGk:{value:o.glove?1:0},
+      uStripeOn:{value:o.stripe?1:0},uGk:{value:o.glove?1:0},uExp:{value:(window.HERO_EXP||1)},
       uSkin:{value:skinTint(o.skin)}
     };
     m.userData.u=u;
@@ -50,7 +50,7 @@
         .replace('#include <common>',
           '#include <common>\nvarying vec3 vRest;\n'+
           'uniform vec3 uKit,uAcc,uShorts,uSock,uBoot,uStripe,uSleeve,uGlove,uSkin;\n'+
-          'uniform float uStripeOn,uGk;')
+          'uniform float uStripeOn,uGk,uExp;')
         .replace('#include <map_fragment>',
           '#include <map_fragment>\n'+
           '{\n'+
@@ -93,7 +93,7 @@
           ' col=mix(col,uAcc,sockBand*sock);\n'+
           ' col=mix(col,uBoot,boot);\n'+
           ' col=mix(col,uGlove,glove);\n'+
-          ' diffuseColor.rgb=col;\n'+
+          ' diffuseColor.rgb=col*uExp;\n'+
           '}');
     };
     m.customProgramCacheKey=function(){return 'humanKit_v1';};
@@ -331,16 +331,29 @@
     P.cz+=lean;P.pz+=lean*.5;
   }
 
-  function poseKick(P,u){
-    var t=1-u.kickT/.28;
+  function poseKick(P,u,p){
+    var t=1-u.kickT/.28,kk=u.kickKind||'';
     var w=t<.55?1:1-(t-.55)/.45;w=clamp(w,0,1);
     var ease=1-Math.pow(1-Math.min(1,t/.4),2);
-    bl(P,'rtx',.7+.55*ease,w);bl(P,'kR',.45-.3*ease,w);
+    var hop=Math.sin(Math.PI*clamp(t,0,1));
+    if(kk==='header'){
+      // bosh bilan zarba: sakrab, tana oldinga
+      bl(P,'cx',-.55,w);bl(P,'px',-.1,w);bl(P,'hx',-.35,w);
+      bl(P,'ltx',.5,w);bl(P,'rtx',.35,w);bl(P,'kL',.9,w);bl(P,'kR',.9,w);
+      bl(P,'alx',-.5,w);bl(P,'arx',-.5,w);bl(P,'alz',-1.1,w);bl(P,'arz',1.1,w);
+      bl(P,'eL',.5,w);bl(P,'eR',.5,w);
+      p.position.y=.55*hop;
+      return;
+    }
+    var hi=(kk==='volley')?1.95:((kk==='poke')?.85:((kk==='chip')?.95:1.35));
+    bl(P,'rtx',lerp(.35,hi,ease),w);bl(P,'kR',(kk==='volley'?.9:.45)-.3*ease,w);
+    if(kk==='trivela')bl(P,'rtz',.42*(u.kickSide>0?1:1),w);
     bl(P,'ltx',-.18,w);bl(P,'kL',.35,w);
-    bl(P,'cx',.10,w);bl(P,'px',.04,w);
+    bl(P,'cx',kk==='volley'?.42:.10,w);bl(P,'px',.04,w);
     bl(P,'alx',.4,w);bl(P,'alz',-.95,w);bl(P,'arx',-.7,w);bl(P,'arz',.45,w);
     bl(P,'eL',.4,w);bl(P,'eR',.4,w);
     bl(P,'cy',0,w);bl(P,'py',0,w);
+    if(kk==='volley')p.position.y=.3*hop;
   }
   function poseSlide(P,p,u){
     var k=Math.min(1,u.slideT/.12);
@@ -435,6 +448,18 @@
       P.kL=P.kR=.2+.5*yy;P.ltx=P.rtx=.1;
     }
   }
+  // hakam ishoralari
+  function poseRef(P,sig){
+    var k=sig.kind;
+    if(k==='whistle'){P.arx=1.0;P.arz=.1;P.eR=2.45;P.alx=.1;P.hx=.05;}
+    else if(k==='up'){P.arx=3.0;P.arz=.12;P.eR=.1;P.hx=.1;}
+    else if(k==='card'){P.arx=3.05;P.arz=.15;P.eR=.1;P.hx=.15;P.cx=.04;}
+    else if(k==='spot'){P.arx=1.15;P.arz=.04;P.eR=.05;P.cx=.05;}
+    else if(k==='center'){P.arx=1.2;P.arz=.04;P.eR=.05;P.cx=.04;}
+    else{P.arx=1.55;P.arz=.04;P.eR=.05;P.cx=.03;}      // point
+    P.alz=-.12;P.alx=P.alx||0;
+    P.cy*=.3;P.py*=.3;
+  }
   // gol yedirgan jamoa: boshi egik
   function poseSlump(P){
     P.cx=-.25;P.hx=-.4;P.alx=P.arx=.12;P.eL=P.eR=.2;
@@ -460,6 +485,8 @@
     H.yr+=(yr-H.yr)*Math.min(1,dt*6);
     H.tm+=dt;
 
+    if(u.kickT<=0&&u.kickKind)u.kickKind=null;
+    if(u.refSig)u.refSig.t=(u.refSig.t||0);
     var hv=H.hv;
     var om=5+hv*.52;                        // qadam chastotasi (rad/s)
     var amp=Math.min(1.05,hv/(om*1.15));    // qadam kengligi tezlikka moslanadi
@@ -482,6 +509,7 @@
     if(u.slideT>0)mode='slide';
     else if(u.throwing||u.throwT>0)mode='throw';
     else if(C&&C.p===p)mode='celeb';
+    else if(u.refSig)mode='ref';
     else if(C&&u.cheer)mode='cheer';
     else if(u.kickT>0)mode='kick';
     else if(C&&C.p.userData.team!==u.team&&u.team)mode='slump';
@@ -490,7 +518,8 @@
     else if(mode==='throw')poseThrow(P,u);
     else if(mode==='celeb'){poseCeleb(p,u,H,P,C);}
     else if(mode==='cheer')poseCheer(p,u,H,P,C);
-    else if(mode==='kick')poseKick(P,u);
+    else if(mode==='kick')poseKick(P,u,p);
+    else if(mode==='ref')poseRef(P,u.refSig);
     else if(mode==='slump')poseSlump(P);
 
     if(mode==='gait'||mode==='slump'){
@@ -507,6 +536,32 @@
     return S;
   }
 
+  var _cardTex={};
+  function cardSprite(g,col){
+    var u=g.userData;
+    u.cardS=u.cardS||{};
+    if(u.cardS[col])return u.cardS[col];
+    var cv=document.createElement('canvas');cv.width=64;cv.height=88;
+    var c=cv.getContext('2d');
+    c.fillStyle='#111';c.fillRect(0,0,64,88);
+    c.fillStyle=col==='red'?'#e01616':'#ffd500';c.fillRect(4,4,56,80);
+    var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:true}));
+    sp.scale.set(.46,.64,1);sp.visible=false;
+    g.add(sp);u.cardS[col]=sp;return sp;
+  }
+  var _hv=new THREE.Vector3();
+  function updateCard(p,u,h){
+    var sig=u.refSig,show=sig&&sig.kind==='card'&&sig.t>.3;
+    if(u.cardS){for(var c in u.cardS)u.cardS[c].visible=false;}
+    if(!show||!h.B.haR)return;
+    var sp=cardSprite(p,sig.card==='red'?'red':'yellow');
+    h.model.updateMatrixWorld(true);
+    h.B.haR.bone.getWorldPosition(_hv);
+    p.worldToLocal(_hv);
+    sp.position.set(_hv.x,_hv.y+.36,_hv.z);
+    sp.visible=true;
+  }
+
   function sync(p,dt){
     var u=p.userData,h=u.human;
     if(!h||!h.B||!u.legL)return;
@@ -515,6 +570,7 @@
     var S=smoothInto(H,dt);
     applyPose(h,S);
     h.holder.position.y=S.dy;
+    if(p.userData.style&&p.userData.refSig!==undefined||p.userData.cardS)updateCard(p,u,h);
     // orqadagi raqam/ism tanaga ergashishi uchun
     u.upper.rotation.set(S.cx,S.cy,S.cz);
   }
