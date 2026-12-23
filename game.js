@@ -617,6 +617,7 @@ function introStep(dt){
   if(!I){finishIntro();return;}
   I.t+=dt;
    if(I.phase===0){
+      I.camT=I.t;
   if(I.t>=6){
     I.phase=1;
     I.t=0;
