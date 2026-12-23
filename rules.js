@@ -241,12 +241,10 @@
       return true;
     }
     if(isOffside('home',mate)){
-      setPiece('free','away',mate.position.x,mate.position.z,'OFSAYD');
-      return true;
+  setPiece('free','away',mate.position.x,mate.position.z,'OFSAYD');
+  offsideReturn={p:mate,z:-3};
+  return true;
     }
-    FO.kick(controlled,mate,kind,{sw:true});
-    return true;
-  };
   // eng yaqin o'rtoqqa qisqa xavfsiz pas
   FO.homeShort=function(){
     if(held||kickLock>0||ballDist()>=2.6||ball.position.y>=2.2)return false;
