@@ -704,24 +704,17 @@ function introStep(dt){
 
 function previewCam(){
   if(state==='intro' && intro){
-    if(intro.camStart===undefined){
-      intro.camStart=performance.now();
-    }
+    const t=intro.camT || 0;
 
-    const elapsed=(performance.now()-intro.camStart)/1000;
-
-    // 1. Stadion atrofida 180° aylanish
-    const t=Math.min(1,elapsed/6);
-    const angle=Math.PI*t;
+    const angle=Math.PI*Math.min(1,t/6);
     const radius=95;
 
     let x=-Math.cos(angle)*radius;
     let y=72;
     let z=Math.sin(angle)*radius;
 
-    // 2. Stadion ichiga yaqinlashish
-    if(elapsed>6){
-      const k=Math.min(1,(elapsed-6)/2);
+    if(t>6){
+      const k=Math.min(1,(t-6)/2);
       x*=1-k;
       z*=1-k;
       y=72-45*k;
