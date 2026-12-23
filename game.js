@@ -657,7 +657,7 @@ function introStep(dt){
 }
 
 function previewCam(){
-  if(state==='intro' && intro && intro.phase===1){
+  if(state==='intro' && intro){
     const t=Math.min(1,intro.t/6);
     const angle=Math.PI*t;
     const radius=95;
