@@ -701,18 +701,26 @@ function introStep(dt){
 }
 
 
+
 function previewCam(){
   if(state==='intro' && intro){
     const t=Math.min(1,intro.camT/6);
     const angle=Math.PI*t;
     const radius=95;
 
-    camera.position.set(
-      -Math.cos(angle)*radius,
-      72,
-      Math.sin(angle)*radius
-    );
+    let x=-Math.cos(angle)*radius;
+    let y=72;
+    let z=Math.sin(angle)*radius;
 
+    // 6 soniyadan keyin stadion ichiga tushish
+    if(intro.camT>6){
+      const k=Math.min(1,(intro.camT-6)/2);
+      x=x*(1-k);
+      y=72-54*k;
+      z=z*(1-k);
+    }
+
+    camera.position.set(x,y,z);
     camera.lookAt(0,0,0);
     return;
   }
@@ -720,6 +728,7 @@ function previewCam(){
   camera.position.set(-95,72,0);
   camera.lookAt(0,0,0);
 }
+
 
 function finishIntro(){
   intro=null;
