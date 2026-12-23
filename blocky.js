@@ -1,31 +1,20 @@
 /* ============================================================
-   blocky.js — MINECRAFT USLUBIDAGI FUTBOLCHILAR
-   human.js DAN KEYIN (lighting.js dan oldin) ulanadi.
+   blocky.js — MINECRAFT USLUBIDAGI FUTBOLCHILAR (yagona uslub)
+   players.js va game.js DAN KEYIN, rules.js va lighting.js DAN OLDIN ulanadi.
+   (human.js, player.glb va GLTFLoader endi KERAK EMAS.)
 
    - Har bir futbolchi bloklardan yasalgan: bosh, tana, qo'llar, oyoqlar, butsa.
      Pikselli teksturalar: yuz, soch, forma (yoqa, gerb, orqada raqam),
      shorti, paypoq, butsa, darvozabon qo'lqopi.
    - Forma ranglari jamoaga qarab o'zi beriladi (homeColor / awayColor).
-   - Eski animatsiya, gol sevinchlari, hakam ishoralari, karta ko'rsatish ishlaydi.
+   - Gol sevinchlari, hakam ishoralari, karta ko'rsatish ishlaydi.
    - Zarba turlari (volley, bosh bilan, trivela...) o'z harakatiga ega.
-   - Sozlamalarda "FUTBOLCHILAR: MINECRAFT / REAL" tugmasi (o'yin qayta yuklanadi).
-     Manzilga ?style=real yoki ?style=block yozib ham almashtirish mumkin.
    ============================================================ */
 (function(){
   if(typeof createPlayer!=='function'||typeof THREE==='undefined'){
     console.warn('blocky.js: players.js topilmadi');
     return;
   }
-  // ---------- uslub tanlash ----------
-  var STYLE='block';
-  try{
-    var m=/[?&]style=(real|block)/.exec(location.search);
-    if(m){STYLE=m[1];localStorage.setItem('fo_style',STYLE);}
-    else{var sv=localStorage.getItem('fo_style');if(sv==='real'||sv==='block')STYLE=sv;}
-  }catch(e){}
-  addStyleButton();
-  if(STYLE==='real'){console.log('blocky.js: real uslub tanlangan');return;}
-
   var U=.085;                                  // 1 piksel = .085 birlik (futbolchi bo'yi 32 piksel = 2.72)
   var geos={},mats={};
   function H(c){return '#'+('000000'+(c>>>0).toString(16)).slice(-6);}
@@ -49,9 +38,9 @@
   }
   function stdMat(t,color){
     var m=new THREE.MeshStandardMaterial(t?{map:t,roughness:.95,metalness:0}:{color:color,roughness:.95,metalness:0});
-    m.userData.fxScale=true;
-    m.color.setScalar(window.HERO_EXP||1);
-    if(!t)m.color.setHex(color).multiplyScalar(window.HERO_EXP||1);
+    m.userData.baseColor=t?new THREE.Color(1,1,1):new THREE.Color(color);
+    m.color.copy(m.userData.baseColor).multiplyScalar(window.BLOCK_EXP||1);
+    (window.BLOCK_MATS=window.BLOCK_MATS||[]).push(m);
     return m;
   }
 
@@ -320,27 +309,4 @@
   // yangi o'yin: materiallarni qayta ishlatish uchun to'plamni saqlab qolamiz
   console.log('blocky.js yuklandi: Minecraft uslubi');
 
-  function addStyleButton(){}   // pastda qayta aniqlanadi
-})();
-
-// ---------- Sozlamalardagi tugma (uslub almashtirish) ----------
-(function(){
-  try{
-    var cur='block';
-    try{
-      var m=/[?&]style=(real|block)/.exec(location.search);
-      cur=m?m[1]:(localStorage.getItem('fo_style')||'block');
-    }catch(e){}
-    var ref=document.getElementById('btnDiff')||document.getElementById('btnSound');
-    if(!ref||!ref.parentNode||document.getElementById('btnStyle'))return;
-    var b=document.createElement('button');
-    b.type='button';b.id='btnStyle';b.className=ref.className;
-    b.textContent='FUTBOLCHILAR: '+(cur==='real'?'REAL':'MINECRAFT');
-    b.onclick=function(){
-      var n=cur==='real'?'block':'real';
-      try{localStorage.setItem('fo_style',n);}catch(e){}
-      location.href=location.pathname+'?style='+n;
-    };
-    ref.parentNode.insertBefore(b,ref.nextSibling);
-  }catch(e){}
 })();
