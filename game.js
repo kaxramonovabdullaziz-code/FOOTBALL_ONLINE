@@ -616,6 +616,13 @@ function introStep(dt){
   const I=intro;
   if(!I){finishIntro();return;}
   I.t+=dt;
+   if(I.phase===0){
+  if(I.t>=6){
+    I.phase=1;
+    I.t=0;
+  }
+  return;
+   }
   let busy=false;
   I.items.forEach(it=>{
     const p=it.p;
