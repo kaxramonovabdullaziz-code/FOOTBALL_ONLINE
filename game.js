@@ -657,6 +657,21 @@ function introStep(dt){
 }
 
 function previewCam(){
+  if(state==='intro' && intro && intro.phase===1){
+    const t=Math.min(1,intro.t/6);
+    const angle=Math.PI*t;
+    const radius=95;
+
+    camera.position.set(
+      -Math.cos(angle)*radius,
+      72,
+      Math.sin(angle)*radius
+    );
+
+    camera.lookAt(0,0,0);
+    return;
+  }
+
   camera.position.set(-95,72,0);
   camera.lookAt(0,0,0);
 }
