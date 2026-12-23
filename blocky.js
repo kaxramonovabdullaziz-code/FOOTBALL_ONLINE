@@ -54,14 +54,24 @@
 
   // ---------- materiallar to'plami (bir xil ko'rinish uchun bitta marta yasaladi) ----------
   function kitFor(o){
-    var key=[o.kit,o.accent,o.shorts,o.socks,o.boot,o.skin,o.hair,o.hairStyle,o.num,o.numColor,o.stripe,o.sleeve,o.glove].join('_');
+    var key=[o.kit,o.accent,o.shorts,o.socks,o.boot,o.skin,o.hair,o.hairStyle,o.num,o.numColor,o.stripe,o.sleeve,o.glove,o.pat,o.patW,o.shoulder,o.shStripe,o.shHem,o.shTwo,o.sockBand].join('_');
     if(mats[key])return mats[key];
     var skin=o.skin||0xe0ac69,skinD=shade(skin,.82),hair=o.hair||0x2b1b10,hs=o.hairStyle||0;
     var kit=o.kit,acc=o.accent,sh=o.shorts,so=o.socks,bt=o.boot,gk=!!o.glove,glove=o.glove||0;
     var slv=o.sleeve||kit,stripe=o.stripe||0;
-    var jersey=function(P,R,w,h,x0){                      // forma fonida chiziqlar
+    var pat=o.pat!=null?o.pat:(stripe?1:0), sw=(o.patW&&o.patW<33)?2:1;     // yo'l kengligi (piksel)
+    var shd=o.shoulder||0, sStr=o.shStripe!=null?o.shStripe:acc, sHem=o.shHem||0, sBand=o.sockBand!=null?o.sockBand:acc;
+    // forma naqshi: x0 = yon tomonda (tSide) kenglik 4, old/orqa 8
+    var jersey=function(P,R,w,h,x0){
       R(0,0,w,h,kit);
-      if(stripe){for(var i=1;i<w;i+=2)R(i,0,1,h,stripe);}
+      if(!stripe||!pat)return;
+      var i,j;
+      if(pat===1){for(i=0;i<w;i++)if(Math.floor(i/sw)%2===1)R(i,0,1,h,stripe);}
+      else if(pat===2){for(j=0;j<h;j++)if(Math.floor(j/2)%2===1)R(0,j,w,1,stripe);}
+      else if(pat===3){if(w>=8)R(4,0,4,h,stripe);else R(0,0,w,h,kit);}
+      else if(pat===4){if(w>=8)for(i=0;i<8;i++){var y=Math.round(1+i*1.25);R(i,y,1,2,stripe);}}
+      else if(pat===5){R(0,4,w,2,stripe);}
+      else if(pat===6){for(i=1;i<w;i+=3)R(i,0,1,h,stripe);}
     };
     var beard=((skin+hair)%5===0)&&hs===0;
     var M={};
@@ -106,7 +116,6 @@
     // ----- TANA (forma) -----
     var tFront=tex(8,12,function(P,R,w,h){
       jersey(P,R,w,h);
-      R(0,0,w,h,kit);if(stripe){for(var i=1;i<w;i+=2)R(i,0,1,h,stripe);}
       // yoqa (V shaklida)
       R(2,0,4,1,acc);R(3,1,2,1,acc);P(3,0,skin);P(4,0,skin);
       P(3,1,skin);P(4,1,skin);P(4,2,acc);P(3,2,acc);
@@ -117,7 +126,7 @@
       if(gk){R(0,0,w,1,acc);}
     });
     var tBack=tex(8,12,function(P,R,w,h){
-      R(0,0,w,h,kit);if(stripe){for(var i=1;i<w;i+=2)R(i,0,1,h,stripe);}
+      jersey(P,R,w,h);
       R(0,10,w,2,shade(kit,.85));R(0,0,1,h,shade(kit,.88));R(7,0,1,h,shade(kit,.88));
       R(2,0,4,1,acc);
       var s=String(o.num===undefined||o.num===null?'':o.num);
@@ -130,33 +139,33 @@
       }
     });
     var tSide=tex(4,12,function(P,R,w,h){
-      R(0,0,w,h,kit);if(stripe)R(1,0,1,h,stripe);
+      jersey(P,R,w,h);
       R(0,10,w,2,shade(kit,.85));
     });
-    var tTop=tex(8,4,function(P,R,w,h){R(0,0,w,h,kit);R(2,0,4,2,skin);});
+    var tTop=tex(8,4,function(P,R,w,h){R(0,0,w,h,kit);R(2,0,4,2,skin);if(shd){R(0,0,1,h,shd);R(1,0,1,h,shd);R(6,0,1,h,shd);R(7,0,1,h,shd);}});
     var tBot=tex(8,4,function(P,R,w,h){R(0,0,w,h,sh);});
     M.torso=[stdMat(tSide),stdMat(tSide),stdMat(tTop),stdMat(tBot),stdMat(tBack),stdMat(tFront)];
 
     // ----- QO'L -----
     var armSide=tex(4,12,function(P,R,w,h){
       if(gk){R(0,0,w,h,slv);R(0,9,w,3,glove);R(0,8,w,1,shade(slv,.8));}
-      else{R(0,0,w,h,skin);R(0,0,w,4,slv);R(0,4,w,1,acc);P(0,5,skinD);}
+      else{R(0,0,w,h,skin);R(0,0,w,4,slv);R(0,4,w,1,acc);P(0,5,skinD);if(shd){R(0,0,1,4,shd);R(2,0,1,4,shd);}}
     });
-    var armTop=tex(4,4,function(P,R,w,h){R(0,0,w,h,slv);});
+    var armTop=tex(4,4,function(P,R,w,h){R(0,0,w,h,slv);if(shd){R(0,0,1,h,shd);R(2,0,1,h,shd);}});
     var armBot=tex(4,4,function(P,R,w,h){R(0,0,w,h,gk?glove:skin);});
     M.arm=[stdMat(armSide),stdMat(armSide),stdMat(armTop),stdMat(armBot),stdMat(armSide),stdMat(armSide)];
 
     // ----- OYOQ (shorti, tizza, paypoq, butsa) -----
     var legSide=tex(4,12,function(P,R,w,h){
       R(0,0,w,h,skin);
-      R(0,0,w,4,sh);R(0,3,w,1,shade(sh,.85));
-      R(0,5,w,1,acc);R(0,6,w,4,so);R(0,8,w,1,shade(so,.88));
+      R(0,0,w,4,sh);R(0,3,w,1,sHem?sHem:shade(sh,.85));
+      R(0,5,w,1,sBand);R(0,6,w,4,so);R(0,8,w,1,shade(so,.88));
       R(0,10,w,2,bt);R(0,11,w,1,shade(bt,.6));
     });
     var legOut=tex(4,12,function(P,R,w,h){                       // tashqi yon: shorti chizig'i
       R(0,0,w,h,skin);
-      R(0,0,w,4,sh);R(1,0,1,4,acc);
-      R(0,5,w,1,acc);R(0,6,w,4,so);R(0,8,w,1,shade(so,.88));
+      R(0,0,w,4,sh);R(1,0,1,4,sStr);if(o.shTwo)R(2,0,1,4,sStr);if(sHem)R(0,3,w,1,sHem);
+      R(0,5,w,1,sBand);R(0,6,w,4,so);R(0,8,w,1,shade(so,.88));
       R(0,10,w,2,bt);R(0,11,w,1,shade(bt,.6));
     });
     var legTop=tex(4,4,function(P,R,w,h){R(0,0,w,h,sh);});
@@ -213,6 +222,7 @@
     var blob=new THREE.Mesh(new THREE.CircleGeometry(.85,16),(typeof getBlobMat==='function')?getBlobMat():new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.28}));
     blob.rotation.x=-Math.PI/2;blob.position.y=.04;group.add(blob);
 
+    if(o.height||o.build){var hb=o.build||1;group.scale.set(hb,o.height||1,hb);}
     group.userData={legL:legL,legR:legR,armL:armL,armR:armR,upper:upper,headG:headG,kickT:0,ph:0,sw:0,numColor:o.numColor,style:o,blocky:true};
     return group;
   }
