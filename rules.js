@@ -1,6 +1,6 @@
 /* ============================================================
    rules.js — ANIQ PASLAR + HAQIQIY FUTBOL QOIDALARI + HAKAM ISHORALARI
-   game.js, controls.js, human.js DAN KEYIN ulanadi (eng oxirida).
+   game.js, controls.js, blocky.js DAN KEYIN ulanadi (eng oxirida).
 
    1) Aniq paslar: to'p nishonga tezligi hisoblab yuboriladi, qabul qiluvchi
       o'zi to'pga yuguradi va to'pni "o'zlashtiradi" (FC Mobile kabi).
@@ -46,7 +46,7 @@
   // Yerdan: to'p oxirida vEnd tezlikda keladi. Havodan: aniq tushish vaqti.
   function groundT(D,vEnd){return Math.log(1+D*FRICTION/vEnd)/FRICTION;}
   function lobT(D){return clamp(.55+D/32,.7,1.7);}
-  var VEND={ground:12,through:12,driven:19};
+  var VEND={ground:9,through:9,driven:16};
 
   function plan(from,to,kind){
     var fx=from.position.x,fz=from.position.z,tu=to.userData;
@@ -231,8 +231,8 @@
     var maxA=(kind==='through'||kind==='lobthrough')?1.3:1.1;
     var mate=FO.pickMate(d.x,d.z,maxA,kind);
     if(!mate){
-      if(kind==='ground'||kind==='driven')kickBall(d.x,d.z,19,0);
-else kickBall(d.x,d.z,26,8);
+      if(kind==='ground'||kind==='driven')kickBall(d.x,d.z,16,0);
+      else kickBall(d.x,d.z,22,8);
       return true;
     }
     if(isOffside('home',mate)){
