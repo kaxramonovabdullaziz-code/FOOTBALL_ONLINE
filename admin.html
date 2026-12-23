@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Admin panel — futbolchilar</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0d1220;color:#e8ecf5;font:14px/1.35 Arial,sans-serif}
+#app{display:flex;flex-direction:column;height:100%}
+#stage{position:relative;flex:0 0 42%;min-height:200px;background:radial-gradient(ellipse at 50% 30%,#2a3a66,#0d1220 75%);touch-action:none}
+#stage canvas{width:100%;height:100%;display:block}
+#hint{position:absolute;left:10px;top:8px;font-size:11px;opacity:.7;pointer-events:none}
+#back{position:absolute;right:10px;top:8px;background:#000a;color:#ffd24a;border:1px solid #b88b32;border-radius:8px;padding:6px 12px;text-decoration:none;font-weight:700;font-size:12px}
+#panel{flex:1;overflow-y:auto;padding:10px 12px 40px;-webkit-overflow-scrolling:touch}
+.card{background:#161d33;border:1px solid #28345a;border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.card h3{margin:0 0 8px;font-size:13px;color:#ffd24a;letter-spacing:.5px}
+label{display:block;font-size:12px;opacity:.85;margin:8px 0 3px}
+select,input[type=text]{width:100%;padding:9px;background:#0d1220;color:#fff;border:1px solid #34437a;border-radius:8px;font-size:14px}
+input[type=range]{width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>div{flex:1 1 45%;min-width:110px}
+input[type=color]{width:100%;height:38px;border:1px solid #34437a;border-radius:8px;background:#0d1220;padding:2px}
+button{padding:10px 14px;background:#2d5bff;color:#fff;border:0;border-radius:9px;font-weight:700;font-size:13px}
+button.g{background:#1f8f4a}button.r{background:#a8322d}button.o{background:#3a4468}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.skins{display:flex;gap:8px;margin-top:4px}
+.skins span{width:34px;height:34px;border-radius:50%;border:2px solid #34437a}
+.skins span.on{border-color:#ffd24a}
+.chk{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}
+.chk input{width:20px;height:20px}
+#msg{font-size:12px;color:#8fe39b;min-height:16px;margin-top:6px}
+#prog{height:6px;background:#0d1220;border-radius:3px;overflow:hidden;margin-top:8px;display:none}
+#prog i{display:block;height:100%;width:0;background:#2d5bff}
+small{opacity:.7;display:block;margin-top:4px}
+</style>
+</head>
+<body>
+<div id="gate" style="position:fixed;inset:0;z-index:50;background:#0d1220;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px">
+  <div style="font-size:18px;font-weight:700;color:#ffd24a">ADMIN PANEL</div>
+  <input id="pin" type="password" inputmode="numeric" placeholder="Parol" style="width:200px;text-align:center;font-size:18px">
+  <button id="pinok">KIRISH</button><div id="pinmsg" style="color:#ff8a80;font-size:12px"></div>
+</div>
+<div id="app">
+  <div id="stage"><div id="hint">Aylantirish uchun suring</div><a id="back" href="index.html">◂ O'YINGA</a><div id="badge" style="position:absolute;left:10px;bottom:8px;font-size:11px;opacity:.7"></div></div>
+  <div id="panel">
+    <div class="card">
+      <h3>1. FUTBOLCHINI TANLANG</h3>
+      <label>Klub</label><select id="club"></select>
+      <label>Futbolchi</label><select id="plr"></select>
+    </div>
+    <div class="card">
+      <h3>2. FORMA</h3>
+      <div class="row">
+        <div><label>Ko'ylak</label><input type="color" id="c_kit"></div>
+        <div><label>Yoqa va manjet</label><input type="color" id="c_accent"></div>
+        <div><label>Shortik</label><input type="color" id="c_shorts"></div>
+        <div><label>Paypoq</label><input type="color" id="c_socks"></div>
+        <div><label>Butsa</label><input type="color" id="c_boot"></div>
+      </div>
+      <small>Rangni o'zgartirsangiz, klub naqshlari (yo'l-yo'l) o'chadi.</small>
+    </div>
+    <div class="card">
+      <h3>3. SOCH</h3>
+      <label>Uslub</label>
+      <select id="hairStyle"><option value="0">Oddiy</option><option value="1">Kalta</option><option value="2">Katta (afro)</option><option value="3">Mohok</option><option value="4">Tugun</option></select>
+      <label>Soch rangi</label><input type="color" id="c_hair">
+    </div>
+    <div class="card">
+      <h3>4. TANA</h3>
+      <label>Teri rangi</label><div class="skins" id="skins"></div>
+      <label>Bo'yi: <b id="hv">1.00</b></label><input type="range" id="height" min="0.88" max="1.12" step="0.01" value="1">
+      <label>Semizligi: <b id="bv">1.00</b></label><input type="range" id="build" min="0.85" max="1.3" step="0.01" value="1">
+    </div>
+    <div class="card">
+      <h3>5. GOL SEVINCHI</h3>
+      <label>Sevinch</label><select id="celeb"></select>
+      <div class="btns"><button id="play" class="g">▶ KO'RISH</button><button id="stop" class="o">■ TO'XTATISH</button></div>
+    </div>
+    <div class="card">
+      <h3>6. VIDEODAN HARAKAT OLISH</h3>
+      <small style="margin:0 0 6px">Odam butun tanasi ko'ringan, 3–8 soniyali video tanlang (sevinch, raqs, sakrash). Telefon bir joyda tursin.</small>
+      <input type="file" id="vf" accept="video/*">
+      <div class="chk"><input type="checkbox" id="fLR"><span>Chap-o'ng almashtirish (video ko'zgudek bo'lsa)</span></div>
+      <div class="chk"><input type="checkbox" id="fFB"><span>Old-orqa almashtirish (harakat teskari chiqsa)</span></div>
+      <label>Harakat nomi</label><input type="text" id="cname" placeholder="masalan: Mening sevinchim">
+      <div class="btns"><button id="go">VIDEODAN OLISH</button><button id="delclip" class="r">TANLANGAN HARAKATNI O'CHIRISH</button></div>
+      <div id="prog"><i></i></div>
+    </div>
+    <div class="card">
+      <div class="btns" style="margin-top:0"><button id="save" class="g">💾 SAQLASH</button><button id="reset" class="r">TIKLASH</button></div>
+      <div class="btns"><button id="dl">⬇ FAYLNI YUKLAB OLISH (hamma uchun)</button></div>
+      <label>Faylni qo'shish (players-custom.json)</label><input type="file" id="imp" accept=".json,application/json">
+      <div class="btns"><button id="clr" class="o">Shu telefondagi sozlamalarni tozalash</button></div>
+      <div id="msg"></div>
+      <small>1) SAQLASH: shu telefondagi o'yinda ko'rinadi. 2) FAYLNI YUKLAB OLISH, so'ng GitHub'ga yuklang: hamma o'yinchida ko'rinadi.</small>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js"></script>
+<script>
+// players.js / human.js kutadigan global o'zgaruvchilar
+let scene=new THREE.Scene(), homeColor=0xffffff, awayColor=0x1f2f55, selectedTeam='', oppName='', formation='4-4-2';
+let homePlayers=[], awayPlayers=[], homeAll=[], awayAll=[], referee=null, ball=null, controlled=null, celeb=null, state='play', bv={x:0,y:0,z:0};
+</script>
+<script src="players.js?v=6"></script>
+<script src="human.js?v=5"></script>
+<script src="rosters.js?v=3"></script>
+<script src="kits.js?v=1"></script>
+<script src="pose-video.js?v=1"></script>
+<script>
+(function(){
+  var ADMIN_PIN='1234';          // <<< PAROLNI SHU YERDA O'ZGARTIRING
+  var KEY='fo_custom';
+  function loadD(){try{return JSON.parse(localStorage.getItem(KEY))||{players:{},clips:{}};}catch(e){return {players:{},clips:{}};}}
+  var D={players:{},clips:{}};
+  HumanAPI.clips=D.clips;
+  var $=function(i){return document.getElementById(i);};
+  function hex(n){return '#'+('000000'+(n>>>0).toString(16)).slice(-6);}
+  function num(h){return parseInt(h.slice(1),16);}
+  function msg(t){$('msg').textContent=t;}
+
+  // ---------- 3D ----------
+  var stage=$('stage');
+  var renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+  stage.insertBefore(renderer.domElement,stage.firstChild);
+  var camera=new THREE.PerspectiveCamera(32,1,.1,100);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x334466,1.05));
+  var dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(3,6,5);scene.add(dl);
+  var floor=new THREE.Mesh(new THREE.CircleGeometry(2.2,40),new THREE.MeshStandardMaterial({color:0x1f7a3a,roughness:1}));
+  floor.rotation.x=-Math.PI/2;scene.add(floor);
+  var yaw=0;
+  function resize(){var w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();}
+  window.addEventListener('resize',resize);resize();
+  function placeCam(){camera.position.set(Math.sin(yaw)*7.2,2.2,Math.cos(yaw)*7.2);camera.lookAt(0,1.4,0);}
+  var dragX=null;
+  stage.addEventListener('pointerdown',function(e){dragX=e.clientX;});
+  window.addEventListener('pointerup',function(){dragX=null;});
+  window.addEventListener('pointermove',function(e){if(dragX===null)return;yaw-=(e.clientX-dragX)*.012;dragX=e.clientX;});
+
+  // ---------- Futbolchi ----------
+  var g=null, curName='', curClub='', cfg={};
+  function patchOf(c){
+    var p={};
+    ['kit','accent','shorts','socks','boot','hair','hairStyle','skin','height','build'].forEach(function(k){
+      if(c[k]!==undefined&&c[k]!==null&&c[k]!=='')p[k]=c[k];
+    });
+    if(p.kit!==undefined){p.pat=0;p.stripe=0;p.shoulder=0;p.sleeve=0;}
+    return p;
+  }
+  var baseStyle={};
+  function build(){
+    if(g){scene.remove(g);}
+    selectedTeam=curClub;oppName='X';
+    var r=(CLUB_ROSTERS[curClub]||[]).filter(function(p){return p[0]===curName})[0];
+    var style=styleFor(9,'home',r?r[3]:9);
+    baseStyle=Object.assign({},style);
+    g=createPlayer(0,0,style);
+    g.rotation.y=Math.PI;
+    addName(g,curName);
+    g.userData.team='home';
+    scene.add(g);
+    homePlayers=[g];
+    celeb=null;state='play';
+    cfg=Object.assign({},D.players[curName]||{});
+    syncUI();
+    applyWhenReady();
+  }
+  function applyWhenReady(){
+    if(g&&g.userData.human&&g.userData.human.model){
+      HumanAPI.restyle(g,patchOf(cfg));
+    }else setTimeout(applyWhenReady,250);
+  }
+  function setCfg(k,v){cfg[k]=v;if(g&&g.userData.human)HumanAPI.restyle(g,patchOf(cfg));}
+
+  // ---------- UI ----------
+  var SK=[0xf5d3b0,0xe0ac69,0xc68642,0x8d5524,0x5c3a21];
+  SK.forEach(function(c){
+    var s=document.createElement('span');s.style.background=hex(c);s.dataset.c=c;
+    s.onclick=function(){setCfg('skin',c);markSkin();};
+    $('skins').appendChild(s);
+  });
+  function markSkin(){
+    var cur=cfg.skin!==undefined?cfg.skin:(baseStyle.skin!==undefined?baseStyle.skin:0xe0ac69);
+    [].forEach.call($('skins').children,function(s){s.className=(+s.dataset.c===cur)?'on':'';});
+  }
+  var COLS={kit:'c_kit',accent:'c_accent',shorts:'c_shorts',socks:'c_socks',boot:'c_boot',hair:'c_hair'};
+  Object.keys(COLS).forEach(function(k){
+    $(COLS[k]).oninput=function(){setCfg(k,num(this.value));};
+  });
+  $('hairStyle').onchange=function(){setCfg('hairStyle',+this.value);};
+  $('height').oninput=function(){$('hv').textContent=(+this.value).toFixed(2);setCfg('height',+this.value);};
+  $('build').oninput=function(){$('bv').textContent=(+this.value).toFixed(2);setCfg('build',+this.value);};
+  function syncUI(){
+    Object.keys(COLS).forEach(function(k){
+      var v=cfg[k]!==undefined?cfg[k]:baseStyle[k];
+      $(COLS[k]).value=hex(v!==undefined?v:0x888888);
+    });
+    $('hairStyle').value=String(cfg.hairStyle!==undefined?cfg.hairStyle:(baseStyle.hairStyle||0));
+    $('height').value=cfg.height||1;$('hv').textContent=(+$('height').value).toFixed(2);
+    $('build').value=cfg.build||1;$('bv').textContent=(+$('build').value).toFixed(2);
+    fillCeleb();
+    $('celeb').value=cfg.celeb||'';
+    markSkin();
+  }
+  var KINDS=[['','Tasodifiy (standart)'],['siu','SIUUU (sakrab, qo\'l ochiq)'],['cross','Qo\'l ko\'krakda (xoch)'],['meditate','Meditatsiya'],['knee','Tizzada sirpanish'],['flip','Salto'],['samba','Samba raqsi'],['wide','Qo\'llarni yoyish'],['run','Yugurish'],['shush','Jim! ishorasi']];
+  function fillCeleb(){
+    var s=$('celeb');s.innerHTML='';
+    KINDS.forEach(function(k){var o=document.createElement('option');o.value=k[0];o.textContent=k[1];s.appendChild(o);});
+    Object.keys(D.clips).forEach(function(id){var o=document.createElement('option');o.value='clip:'+id;o.textContent='🎬 '+D.clips[id].name;s.appendChild(o);});
+  }
+  $('celeb').onchange=function(){cfg.celeb=this.value;startCeleb();};
+
+  // sevinchni ko'rsatish
+  var cOn=false;
+  function startCeleb(){
+    if(!g)return;
+    var v=$('celeb').value;
+    var kind=v||'siu';
+    g.userData.clipId=null;
+    if(v.indexOf('clip:')===0){g.userData.clipId=v.slice(5);kind='clip';}
+    celeb={p:g,kind:kind,t:1.3,hx:-1,hz:0,heading:0,mates:[]};
+    state='goal';cOn=true;
+  }
+  function stopCeleb(){celeb=null;state='play';cOn=false;if(g)g.position.y=0;}
+  $('play').onclick=startCeleb;$('stop').onclick=stopCeleb;
+
+  // klub/futbolchi ro'yxati
+  var clubs=Object.keys(CLUB_ROSTERS);
+  clubs.forEach(function(c){var o=document.createElement('option');o.value=c;o.textContent=c;$('club').appendChild(o);});
+  function fillPlr(){
+    var s=$('plr');s.innerHTML='';
+    (CLUB_ROSTERS[$('club').value]||[]).forEach(function(p){var o=document.createElement('option');o.value=p[0];o.textContent=p[3]+'  '+p[0]+'  ('+p[1]+')';s.appendChild(o);});
+  }
+  $('club').onchange=function(){fillPlr();pick();};
+  $('plr').onchange=pick;
+  function pick(){curClub=$('club').value;curName=$('plr').value;build();}
+  var start=clubs.indexOf('REAL MADRID')>=0?'REAL MADRID':clubs[0];
+  $('club').value=start;fillPlr();
+
+  // saqlash (shu telefonda) va umumiy faylga chiqarish
+  function persist(){
+    D.clips=HumanAPI.clips;
+    try{localStorage.setItem(KEY,JSON.stringify(D));return true;}catch(e){return false;}
+  }
+  $('save').onclick=function(){
+    D.players[curName]=Object.assign({},cfg);
+    msg(persist()?'Saqlandi: '+curName+' ✓ (shu telefonda). Hamma uchun: pastdagi "FAYLNI YUKLAB OLISH" ni bosing.':'Saqlab bo\'lmadi (joy yetmadi). Eski harakatlarni o\'chiring.');
+  };
+  $('reset').onclick=function(){
+    delete D.players[curName];persist();
+    cfg={};build();msg('Tiklandi: '+curName);
+  };
+  $('delclip').onclick=function(){
+    var v=$('celeb').value;
+    if(v.indexOf('clip:')!==0){msg('Avval 5-bo\'limda o\'z harakatingizni tanlang.');return;}
+    delete HumanAPI.clips[v.slice(5)];
+    Object.keys(D.players).forEach(function(n){if(D.players[n].celeb===v)D.players[n].celeb='';});
+    persist();cfg.celeb='';fillCeleb();$('celeb').value='';stopCeleb();msg('Harakat o\'chirildi.');
+  };
+  $('dl').onclick=function(){
+    D.players[curName]=Object.assign({},cfg);persist();
+    var blob=new Blob([JSON.stringify({players:D.players,clips:D.clips})],{type:'application/json'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='players-custom.json';
+    document.body.appendChild(a);a.click();a.remove();
+    msg('players-custom.json yuklab olindi. Uni GitHub\'ga yuklang (eskisining o\'rniga).');
+  };
+  $('imp').onchange=function(){
+    var f=this.files[0];if(!f)return;
+    var r=new FileReader();
+    r.onload=function(){
+      try{
+        var j=JSON.parse(r.result);
+        D.players=Object.assign(D.players,j.players||{});
+        Object.assign(HumanAPI.clips,j.clips||{});
+        persist();pick();msg('Fayl qo\'shildi ✓');
+      }catch(e){msg('Fayl o\'qilmadi.');}
+    };
+    r.readAsText(f);
+  };
+  $('clr').onclick=function(){
+    if(!confirm('Shu telefondagi hamma sozlamalar o\'chadi. Davom etamizmi?'))return;
+    try{localStorage.removeItem(KEY);}catch(e){}
+    location.reload();
+  };
+
+  // video -> harakat
+  $('go').onclick=function(){
+    var f=$('vf').files[0];
+    if(!f){msg('Avval video tanlang.');return;}
+    var P=$('prog'),bar=P.firstChild;P.style.display='block';bar.style.width='0';
+    msg('Model yuklanmoqda (birinchi marta 20–30 soniya)...');
+    PoseVideo.process(f,{flipLR:$('fLR').checked,flipFB:$('fFB').checked,fps:12,maxSec:8},function(p,t){
+      bar.style.width=Math.round(p*100)+'%';msg(t||'');
+    }).then(function(clip){
+      P.style.display='none';
+      var id='c'+Date.now().toString(36);
+      clip.name=($('cname').value||'Harakat').slice(0,24);
+      HumanAPI.clips[id]=clip;
+      cfg.celeb='clip:'+id;fillCeleb();$('celeb').value=cfg.celeb;
+      startCeleb();
+      msg('Tayyor ✓ ('+clip.frames.length+' kadr). Yoqsa, SAQLASH ni bosing.');
+    }).catch(function(e){P.style.display='none';msg('Xato: '+(e&&e.message||e));console.error(e);});
+  };
+
+  // ---------- Sikl ----------
+  var last=performance.now();
+  function loop(now){
+    requestAnimationFrame(loop);
+    var dt=Math.min(.05,(now-last)/1000);last=now;
+    try{
+      if(cOn&&celeb){celeb.t+=dt;if(celeb.t>7)celeb.t=1.3;}
+      if(g)animatePlayers(dt);
+    }catch(e){if(!window.__ee){window.__ee=1;console.error(e);}}
+    placeCam();
+    renderer.render(scene,camera);
+  }
+  window.__ed={cfgGet:function(){return cfg;},player:function(){return g;},start:startCeleb,setCfg:setCfg};
+  function startAll(){
+    var gate=$('gate');
+    function open(){gate.style.display='none';try{sessionStorage.setItem('fo_adm','1');}catch(e){}}
+    var ok=false;try{ok=sessionStorage.getItem('fo_adm')==='1';}catch(e){}
+    if(ok)open();
+    $('pinok').onclick=function(){if($('pin').value===ADMIN_PIN)open();else $('pinmsg').textContent='Parol noto\'g\'ri';};
+    fetch('players-custom.json?t='+Date.now()).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}).then(function(remote){
+      remote=remote||{players:{},clips:{}};
+      var l=loadD();
+      D={players:Object.assign({},remote.players,(l&&l.players)||{}),clips:Object.assign({},remote.clips,(l&&l.clips)||{})};
+      HumanAPI.clips=D.clips;
+      $('badge').textContent='Futbolchilar: '+Object.keys(D.players).length+' ta sozlangan';
+      pick();
+    });
+  }
+  startAll();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
