@@ -1,6 +1,6 @@
 /* ============================================================
    lighting.js — TABIIY YORUG'LIK VA SOYALAR
-   game.js, players.js, human.js, rules.js DAN KEYIN ulanadi (eng oxirida).
+   game.js, players.js, blocky.js, rules.js DAN KEYIN ulanadi (eng oxirida).
 
    - Quyosh nuri tananing shakli va muskullarini ko'rsatadi (oldin hamma narsa yassi edi)
    - Futbolchilar va to'p maydonga HAQIQIY soya tashlaydi
@@ -20,9 +20,9 @@
   // ---------- SOZLAMALAR (kerak bo'lsa shu raqamlarni o'zgartiring) ----------
   var PRESET={
     // maysa yorug'likka javob beradigan material bo'lsa (ko'pincha shunday)
-    lit:  {hemi:1.35,sun:1.55,rim:.55,hero:.74},
+    lit:  {hemi:1.35,sun:1.55,rim:.55,block:.8},
     // maysa yorug'likka javob bermasa
-    unlit:{hemi:.75, sun:1.25,rim:.5, hero:.95}
+    unlit:{hemi:.75, sun:1.25,rim:.5, block:1.0}
   };
   var SKY=0xdde8ff, GROUND=0x3d5a30;     // yarim shar yorug'ligi rangi
   var SUN_COLOR=0xfff3dc;                // quyosh nuri (iliq oq)
@@ -76,8 +76,7 @@
     var P=LS.lit?PRESET.lit:PRESET.unlit;
     hemi.color.setHex(SKY);hemi.groundColor.setHex(GROUND);hemi.intensity=P.hemi;
     sun.color.setHex(SUN_COLOR);sun.intensity=P.sun;
-    window.HERO_EXP=P.hero;
-    scn.traverse(function(n){var m=n.material;if(m&&m.userData&&m.userData.u&&m.userData.u.uExp)m.userData.u.uExp.value=P.hero;});
+    if(window.BLOCK_MATS){window.BLOCK_EXP=P.block;window.BLOCK_MATS.forEach(function(m){m.color.copy(m.userData.baseColor).multiplyScalar(P.block);});}
     scn.add(sun.target);
 
     // orqadan sovuq nur (soyasiz)
@@ -135,7 +134,7 @@
 
   // futbolchilar va to'p soya tashlaydi
   function mark(force){
-    var on=LS.q>0,self=LS.q>=2;
+    var on=LS.q>0;
     var all=[];
     if(typeof homePlayers!=='undefined')all=all.concat((typeof homeAll!=='undefined'&&homeAll.length)?homeAll:homePlayers);
     if(typeof awayPlayers!=='undefined')all=all.concat((typeof awayAll!=='undefined'&&awayAll.length)?awayAll:awayPlayers);
@@ -146,7 +145,7 @@
         if(n.isSprite)return;
         var wantCast=on&&n.visible!==false&&!(n.geometry&&n.geometry.type==='PlaneGeometry');
         if(n.castShadow!==wantCast)n.castShadow=wantCast;
-        var wantRecv=self&&n.isSkinnedMesh&&/SuperHero/i.test(n.name||'');
+        var wantRecv=false;
         if(n.receiveShadow!==wantRecv){n.receiveShadow=wantRecv;if(n.material)n.material.needsUpdate=true;}
       });
     });
