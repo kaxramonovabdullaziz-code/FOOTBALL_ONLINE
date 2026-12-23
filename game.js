@@ -704,24 +704,33 @@ function introStep(dt){
 
 function previewCam(){
   if(state==='intro' && intro){
-    const t=intro.camT || 0;
 
-    const angle=Math.PI*Math.min(1,t/6);
-    const radius=95;
+    // Stadion atrofida aylanish
+    if(intro.phase < 2){
+      const t=intro.camT || 0;
+      const angle=Math.PI*Math.min(1,t/6);
+      const radius=95;
 
-    let x=-Math.cos(angle)*radius;
-    let y=72;
-    let z=Math.sin(angle)*radius;
+      let x=-Math.cos(angle)*radius;
+      let y=72;
+      let z=Math.sin(angle)*radius;
 
-    if(t>6){
-      const k=Math.min(1,(t-6)/2);
-      x*=1-k;
-      z*=1-k;
-      y=72-45*k;
+      if(t>6){
+        const k=Math.min(1,(t-6)/2);
+        x*=1-k;
+        z*=1-k;
+        y=72-45*k;
+      }
+
+      camera.position.set(x,y,z);
+      camera.lookAt(0,0,0);
+      return;
     }
 
-    camera.position.set(x,y,z);
-    camera.lookAt(0,0,0);
+    // Futbolchilar tunneldan chiqayotganda
+    // kamera stadion ichida turadi
+    camera.position.set(54,18,0);
+    camera.lookAt(30,0,0);
     return;
   }
 
