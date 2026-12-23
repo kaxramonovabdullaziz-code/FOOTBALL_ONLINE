@@ -612,59 +612,94 @@ function startIntro(){
   }
 }
 
+
 function introStep(dt){
   const I=intro;
   if(!I){finishIntro();return;}
   I.t+=dt;
-   if(I.phase===0){
-      I.camT=I.t;
-  if(I.t>=6){
-    I.phase=1;
-    I.t=0;
+
+  // 1. Kamera 6 soniya aylanadi
+  if(I.phase===0){
+    I.camT=I.t;
+    if(I.t>=6){
+      I.phase=1;
+      I.t=0;
+    }
+    return;
   }
-  return;
-   }
+
+  // 2. Kamera stadion ichiga yaqinlashadi
+  if(I.phase===1){
+    I.camT=6+Math.min(1,I.t/2)*2;
+    if(I.t>=2){
+      I.phase=2;
+      I.t=0;
+    }
+    return;
+  }
+
   let busy=false;
+
   I.items.forEach(it=>{
     const p=it.p;
+
     if(I.t<it.delay){busy=true;return;}
+
     if(!it.shown){
-      it.shown=true;p.visible=true;
+      it.shown=true;
+      p.visible=true;
       p.position.set(it.path[0][0],0,it.path[0][1]);
       p.rotation.y=Math.PI/2;
       p.userData.lx=undefined;
       it.i=1;
     }
+
     if(it.i<it.path.length){
       busy=true;
       const w=it.path[it.i];
-      const dx=w[0]-p.position.x, dz=w[1]-p.position.z, d=Math.hypot(dx,dz), st=it.speed*dt;
-      if(d<=st){p.position.x=w[0];p.position.z=w[1];it.i++;}
-      else{
-        p.position.x+=dx/d*st;p.position.z+=dz/d*st;
+      const dx=w[0]-p.position.x;
+      const dz=w[1]-p.position.z;
+      const d=Math.hypot(dx,dz);
+      const st=it.speed*dt;
+
+      if(d<=st){
+        p.position.x=w[0];
+        p.position.z=w[1];
+        it.i++;
+      }else{
+        p.position.x+=dx/d*st;
+        p.position.z+=dz/d*st;
         turnTo(p,Math.atan2(-dx,-dz),dt,10);
       }
-    }else turnTo(p,it.face,dt,6);
+    }else{
+      turnTo(p,it.face,dt,6);
+    }
   });
+
   if(!busy){
-    if(I.phase===1){
+    if(I.phase===2){
       I.hold+=dt;
       if(I.hold>1.2){
-        I.phase=2;
+        I.phase=3;
         I.items.forEach(it=>{
           const u=it.p.userData;
           if(u.team){
-            it.path=[[it.p.position.x,it.p.position.z],[u.bx,u.bz]];
-            it.i=1;it.speed=15;
+            it.path=[
+              [it.p.position.x,it.p.position.z],
+              [u.bx,u.bz]
+            ];
+            it.i=1;
+            it.speed=15;
             it.face=u.team==='home'?Math.PI:0;
           }
         });
       }
-    }else if(I.t>=6){
-  finishIntro();
+    }else{
+      finishIntro();
     }
   }
 }
+
 
 function previewCam(){
   if(state==='intro' && intro){
