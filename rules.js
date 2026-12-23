@@ -370,6 +370,17 @@
   }
   var _ut=updateTeams;
   updateTeams=function(dt){
+         if(offsideReturn){
+      var R=offsideReturn;
+      if(!R.p||!R.p.position){
+        offsideReturn=null;
+      }else{
+        moveTo(R.p,R.p.position.x,R.z,8,dt);
+        if(Math.abs(R.p.position.z-R.z)<0.8){
+          offsideReturn=null;
+        }
+      }
+         }
     if(K&&K.active){
       K.t+=dt;
       if(hyp(ball.position.x,ball.position.z)>1.2||K.t>9)K.active=false;
