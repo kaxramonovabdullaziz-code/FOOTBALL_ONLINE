@@ -151,7 +151,11 @@
       if(sc>bs){bs=sc;best=m;}
     });
     if(!best)return false;
-    if(isOffside('away',best)){setPiece('free','home',best.position.x,best.position.z,'OFSAYD');return true;}
+    if(isOffside('away',best)){
+  setPiece('free','home',best.position.x,best.position.z,'OFSAYD');
+  offsideReturn={p:best,z:3};
+  return true;
+    }
     var d2=hyp(best.position.x-p.position.x,best.position.z-p.position.z);
     FO.kick(p,best,d2>30?'lob':'ground');
     aiLock=.6;
