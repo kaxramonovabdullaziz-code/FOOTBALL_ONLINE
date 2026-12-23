@@ -131,6 +131,7 @@
     var spd=(P.kind==='through'||P.kind==='lobthrough')?14:9.5;
     steer(controlled,P,dt,spd);
   }
+   var offsideReturn=null;
 
   // ---------- AI paslari ----------
   aiPass=function(p){
