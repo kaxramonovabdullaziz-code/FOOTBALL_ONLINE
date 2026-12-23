@@ -594,7 +594,7 @@ function startIntro(){
       if(hp)addIt(hp,dl,[[40.6,-1],[35.5,-1],[LINE_X,-off]],Math.PI/2,5.5);
       if(ap)addIt(ap,dl,[[40.6,1],[35.5,1],[LINE_X,off]],Math.PI/2,5.5);
     }
-    intro={t:0,phase:1,hold:0,items:items};
+    intro={t:0,camT:0,phase:0,hold:0,items:items};
     state='intro';
     freezeT=1e9;
     camLook=null;
