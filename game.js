@@ -652,7 +652,9 @@ function introStep(dt){
           }
         });
       }
-    }else finishIntro();
+    }else if(I.t>=6){
+  finishIntro();
+    }
   }
 }
 
