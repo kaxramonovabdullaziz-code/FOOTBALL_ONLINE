@@ -90,8 +90,8 @@
     KEYS.forEach(function(k){
       var c=cols[k],sm=[];
       for(var i=0;i<n;i++){
-        var a=c[Math.max(0,i-1)],b=c[i],d=c[Math.min(n-1,i+1)];
-        sm.push((a+2*b+d)/4);
+        var a2=c[Math.max(0,i-2)],a=c[Math.max(0,i-1)],b=c[i],d=c[Math.min(n-1,i+1)],d2=c[Math.min(n-1,i+2)];
+        sm.push((a2+2*a+3*b+2*d+d2)/9);
       }
       cols[k]=sm;
     });
@@ -102,37 +102,100 @@
   }
 
   var lmPromise=null;
-  function getLandmarker(progress){
+  var MODEL_FULL='https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task';
+  function withTimeout(pr,ms,msg){
+    return new Promise(function(res,rej){
+      var t=setTimeout(function(){rej(new Error(msg));},ms);
+      pr.then(function(v){clearTimeout(t);res(v);},function(e){clearTimeout(t);rej(e);});
+    });
+  }
+  function getLandmarker(cb){
+    if(window.__PV_MOCK)return Promise.resolve(window.__PV_MOCK);
     if(lmPromise)return lmPromise;
     lmPromise=(async function(){
-      var mod=await import(BASE+'/vision_bundle.mjs');
-      var fs=await mod.FilesetResolver.forVisionTasks(BASE+'/wasm');
-      var opt=function(del){return {baseOptions:{modelAssetPath:MODEL,delegate:del},runningMode:'IMAGE',numPoses:1};};
-      try{return await mod.PoseLandmarker.createFromOptions(fs,opt('GPU'));}
-      catch(e){return await mod.PoseLandmarker.createFromOptions(fs,opt('CPU'));}
+      cb(0,'1/3 Kutubxona yuklanmoqda...');
+      var mod;
+      try{mod=await withTimeout(import(BASE+'/vision_bundle.mjs'),40000,'Kutubxona yuklanmadi (internetni tekshiring)');}
+      catch(e){throw new Error('Kutubxona yuklanmadi: internetni tekshiring. '+(e&&e.message||''));}
+      cb(0,'2/3 Dastur fayllari yuklanmoqda...');
+      var fs=await withTimeout(mod.FilesetResolver.forVisionTasks(BASE+'/wasm'),40000,'WASM yuklanmadi (internet sekin)');
+      var make=async function(model,del){
+        return mod.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:model,delegate:del},runningMode:'IMAGE',numPoses:1,minPoseDetectionConfidence:.4,minPosePresenceConfidence:.4,minTrackingConfidence:.4});
+      };
+      cb(0,'3/3 Model yuklanmoqda (10 MB gacha, birinchi marta)...');
+      var tries=[[MODEL_FULL,'GPU'],[MODEL_FULL,'CPU'],[MODEL,'CPU']],last=null;
+      for(var i=0;i<tries.length;i++){
+        try{return await withTimeout(make(tries[i][0],tries[i][1]),90000,'Model yuklanishi uzoq cho\'zildi');}
+        catch(e){last=e;}
+      }
+      throw new Error('Model yuklanmadi: '+(last&&last.message||''));
     })();
     lmPromise.catch(function(){lmPromise=null;});
     return lmPromise;
   }
 
+  function seekTo(v,t){
+    return new Promise(function(res){
+      var done=false,to;
+      function fin(){if(done)return;done=true;clearTimeout(to);v.removeEventListener('seeked',fin);res();}
+      v.addEventListener('seeked',fin);
+      to=setTimeout(fin,2500);
+      try{v.currentTime=Math.max(0,t);}catch(e){fin();}
+    });
+  }
+  var BONES=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28]];
+  function drawPreview(cv,v,lm){
+    if(!cv)return;
+    try{
+      var w=cv.width,h=cv.height,g=cv.getContext('2d');
+      g.fillStyle='#000';g.fillRect(0,0,w,h);
+      var vw=v.videoWidth||1,vh=v.videoHeight||1,sc=Math.min(w/vw,h/vh),dw=vw*sc,dh=vh*sc,ox=(w-dw)/2,oy=(h-dh)/2;
+      g.drawImage(v,ox,oy,dw,dh);
+      if(lm){
+        g.strokeStyle='#ffd24a';g.lineWidth=3;
+        BONES.forEach(function(b){g.beginPath();g.moveTo(ox+lm[b[0]].x*dw,oy+lm[b[0]].y*dh);g.lineTo(ox+lm[b[1]].x*dw,oy+lm[b[1]].y*dh);g.stroke();});
+        g.fillStyle='#2d5bff';
+        [11,12,13,14,15,16,23,24,25,26,27,28].forEach(function(i){g.beginPath();g.arc(ox+lm[i].x*dw,oy+lm[i].y*dh,4,0,7);g.fill();});
+      }
+    }catch(e){}
+  }
+
   async function process(file,opts,cb){
     opts=opts||{};cb=cb||function(){};
-    var lm=await getLandmarker();
+    var lm=await getLandmarker(cb);
     var v=document.createElement('video');
-    v.muted=true;v.playsInline=true;v.preload='auto';
-    v.src=URL.createObjectURL(file);
-    await new Promise(function(res,rej){v.onloadeddata=res;v.onerror=function(){rej(new Error('Videoni ochib bo\'lmadi'));};});
-    var fps=opts.fps||12,dur=Math.min(v.duration||4,opts.maxSec||8),n=Math.max(2,Math.floor(dur*fps));
-    var samples=[];
-    for(var i=0;i<n;i++){
-      v.currentTime=i/fps;
-      await new Promise(function(res){v.onseeked=res;});
-      var r=lm.detect(v);
-      samples.push((r&&r.worldLandmarks&&r.worldLandmarks[0])?{w:r.worldLandmarks[0],n:r.landmarks[0]}:null);
-      cb((i+1)/n,'Tahlil: '+(i+1)+' / '+n);
+    v.muted=true;v.playsInline=true;v.preload='auto';v.setAttribute('playsinline','');
+    v.style.cssText='position:fixed;left:-9999px;top:0;width:320px;height:240px;opacity:0';
+    document.body.appendChild(v);
+    var url=URL.createObjectURL(file);v.src=url;
+    try{
+      await withTimeout(new Promise(function(res,rej){
+        v.onloadeddata=res;v.onloadedmetadata=function(){};
+        v.onerror=function(){rej(new Error('Videoni ochib bo\'lmadi. MP4 (H.264) formatda yuboring.'));};
+        v.load();
+      }),20000,'Video ochilmadi (fayl juda katta yoki format mos emas)');
+      try{await v.play();v.pause();}catch(e){}
+      var total=isFinite(v.duration)&&v.duration>0?v.duration:5;
+      var st=Math.max(0,Math.min(total-.5,+opts.start||0));
+      var dur=Math.min(total-st,Math.max(1,+opts.maxSec||7));
+      var fps=opts.fps||12,n=Math.max(3,Math.floor(dur*fps));
+      var samples=[],found=0;
+      for(var i=0;i<n;i++){
+        await seekTo(v,st+i/fps);
+        var r=null;
+        try{r=lm.detect(v);}catch(e){r=null;}
+        var ok=!!(r&&r.worldLandmarks&&r.worldLandmarks[0]);
+        if(ok)found++;
+        samples.push(ok?{w:r.worldLandmarks[0],n:r.landmarks[0]}:null);
+        drawPreview(opts.canvas,v,ok?r.landmarks[0]:null);
+        cb((i+1)/n,'Tahlil: '+(i+1)+' / '+n+'  (odam topildi: '+found+')');
+        if(i%4===3)await new Promise(function(r2){setTimeout(r2,0);});
+      }
+      if(found<Math.max(3,n*.35))throw new Error('Odam yaxshi aniqlanmadi ('+found+'/'+n+' kadr). Butun tana ko\'rinsin, yorug\' joy, fonda boshqa odam bo\'lmasin.');
+      return toClip(samples,opts);
+    }finally{
+      URL.revokeObjectURL(url);v.remove();
     }
-    URL.revokeObjectURL(v.src);
-    return toClip(samples,opts);
   }
 
   window.PoseVideo={process:process,toClip:toClip,frameFromWorld:frameFromWorld,KEYS:KEYS};
