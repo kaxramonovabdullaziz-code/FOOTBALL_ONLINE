@@ -46,6 +46,10 @@
     styleFor=function(i,team,num){
       var s=_sf(i,team,num);
       try{
+        // soch xilma-xilligi: 12 xil uslub (admin panelda tanlanmagan futbolchilar uchun)
+        s=Object.assign({},s,{hairStyle:(i*7+(team==='home'?3:5)+(num||0))%12});
+      }catch(e){}
+      try{
         if(team==='home'&&window.__lastLU&&window.__lastLU[i]){
           var nm=window.__lastLU[i][0],c=D.players[nm];
           if(c){s=Object.assign({},s,patchOf(c));}
