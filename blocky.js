@@ -80,7 +80,8 @@
     var face=tex(8,8,function(P,R){
       R(0,0,8,8,skin);
       // soch (old tomonda peshona qismi)
-      if(hs===1)R(0,0,8,1,hair);
+      if(hs===8){}
+      else if(hs===1)R(0,0,8,1,hair);
       else if(hs===3){R(3,0,2,1,hair);}
       else if(hs===2){R(0,0,8,2,hair);P(0,2,hair);P(7,2,hair);}
       else{R(0,0,8,2,hair);P(0,2,hair);P(7,2,hair);P(1,1,shade(hair,.9));}
@@ -95,19 +96,22 @@
     });
     var side=tex(8,8,function(P,R){
       R(0,0,8,8,skin);
-      R(0,0,8,2,hair);if(hs===1||hs===3)R(0,1,8,1,skin);
-      if(hs===0||hs===2||hs===4)R(0,2,3,2,hair);
+      if(hs!==8)R(0,0,8,2,hair);if(hs===1||hs===3)R(0,1,8,1,skin);
+      if(hs===0||hs===2||hs===4||hs===6||hs===7||hs===11)R(0,2,3,2,hair);
+      if(hs===5||hs===9||hs===10)R(3,0,5,8,hair);
       P(4,4,skinD);                                              // quloq
       if(beard)R(4,5,4,3,hair);
     });
     var back=tex(8,8,function(P,R){
       R(0,0,8,8,hair);
       if(hs===1||hs===3){R(0,4,8,4,skin);R(0,3,8,1,hair);}
-      if(hs===0){R(1,6,6,2,skin);}
+      if(hs===0||hs===6||hs===7||hs===11){R(1,6,6,2,skin);}
+      if(hs===8)R(0,0,8,8,skin);
     });
     var top=tex(8,8,function(P,R){
       R(0,0,8,8,hair);
       if(hs===3){R(3,0,2,8,shade(hair,1.25));}
+      if(hs===8)R(0,0,8,8,skin);
     });
     var chin=tex(8,8,function(P,R){R(0,0,8,8,skin);});
     // BoxGeometry tartibi: +x, -x, +y, -y, +z, -z. Old tomon (o'yinda) = -z
@@ -198,7 +202,14 @@
     if(hs===2){mesh(headG,box(10.4*U,5*U,10.4*U),M.hair,0,8.4*U,.4*U);}                // afro
     if(hs===3){mesh(headG,box(1.6*U,2.4*U,8.4*U),M.hair,0,9.2*U,0);}                   // mohawk
     if(hs===4){mesh(headG,box(2.4*U,2.4*U,2.4*U),M.hair,0,8.6*U,4.6*U);}                // tugun
-    if(hs===0||hs===1){mesh(headG,box(8.6*U,1.2*U,8.6*U),M.hair,0,8.2*U,0);}            // soch qalinligi
+    if(hs===0||hs===1||hs===5||hs===6||hs===7||hs===9||hs===10){mesh(headG,box(8.6*U,1.2*U,8.6*U),M.hair,0,8.2*U,0);}            // soch qalinligi
+    if(hs===5){mesh(headG,box(8.8*U,10*U,2*U),M.hair,0,1*U,4.7*U);}                    // uzun soch
+    if(hs===6){mesh(headG,box(8.6*U,2.6*U,4*U),M.hair,0,9.4*U,-2.4*U);}                // kokil
+    if(hs===7){mesh(headG,box(2.4*U,2.4*U,2.4*U),M.hair,-3.2*U,9.2*U,0);mesh(headG,box(2.4*U,2.4*U,2.4*U),M.hair,3.2*U,9.2*U,0);}  // ikki tugun
+    if(hs===9){mesh(headG,box(7*U,6*U,2*U),M.hair,0,1.5*U,4.7*U);}                      // mallet
+    if(hs===10){for(var di=-2;di<=2;di++)mesh(headG,box(1.5*U,7*U,1.5*U),M.hair,di*1.9*U,2.5*U,4.7*U);
+      mesh(headG,box(1.5*U,6*U,1.5*U),M.hair,-4.7*U,3*U,2*U);mesh(headG,box(1.5*U,6*U,1.5*U),M.hair,4.7*U,3*U,2*U);}  // dreadlok
+    if(hs===11){mesh(headG,box(9*U,2.2*U,9*U),M.acc,0,8.5*U,0);mesh(headG,box(8*U,.7*U,4.4*U),M.acc,0,7.9*U,-6.2*U);}  // kepka
 
     // qo'llar (yelkadan aylanadi)
     function mkArm(side){
