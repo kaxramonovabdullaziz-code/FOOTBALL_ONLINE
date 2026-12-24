@@ -63,7 +63,7 @@ small{opacity:.7;display:block;margin-top:4px}
     <div class="card">
       <h3>3. SOCH</h3>
       <label>Uslub</label>
-      <select id="hairStyle"><option value="0">Oddiy</option><option value="1">Kalta</option><option value="2">Katta (afro)</option><option value="3">Mohok</option><option value="4">Tugun</option></select>
+      <select id="hairStyle"><option value="0">Oddiy</option><option value="1">Kalta</option><option value="2">Katta (afro)</option><option value="3">Mohok</option><option value="4">Tugun</option><option value="5">Uzun</option><option value="6">Kokil</option><option value="7">Ikki tugun</option><option value="8">Kal</option><option value="9">Mallet (orqasi uzun)</option><option value="10">Dreadlok</option><option value="11">Kepka</option></select>
       <label>Soch rangi</label><input type="color" id="c_hair">
     </div>
     <div class="card">
@@ -83,6 +83,9 @@ small{opacity:.7;display:block;margin-top:4px}
       <input type="file" id="vf" accept="video/*">
       <div class="chk"><input type="checkbox" id="fLR"><span>Chap-o'ng almashtirish (video ko'zgudek bo'lsa)</span></div>
       <div class="chk"><input type="checkbox" id="fFB"><span>Old-orqa almashtirish (harakat teskari chiqsa)</span></div>
+      <div class="row"><div><label>Boshlanishi (soniya)</label><input type="text" id="vstart" value="0" inputmode="decimal"></div>
+        <div><label>Davomi (soniya, 1–8)</label><input type="text" id="vlen" value="6" inputmode="decimal"></div></div>
+      <canvas id="vprev" width="320" height="240" style="width:100%;max-width:320px;background:#000;border-radius:8px;margin-top:8px;display:none"></canvas>
       <label>Harakat nomi</label><input type="text" id="cname" placeholder="masalan: Mening sevinchim">
       <div class="btns"><button id="go">VIDEODAN OLISH</button><button id="delclip" class="r">TANLANGAN HARAKATNI O'CHIRISH</button></div>
       <div id="prog"><i></i></div>
@@ -107,8 +110,9 @@ let homePlayers=[], awayPlayers=[], homeAll=[], awayAll=[], referee=null, ball=n
 <script src="players.js?v=6"></script>
 <script src="blocky.js?v=3"></script>
 <script src="rosters.js?v=3"></script>
+<script src="emotes.js?v=1"></script>
 <script src="kits.js?v=1"></script>
-<script src="pose-video.js?v=1"></script>
+<script src="pose-video.js?v=2"></script>
 <script>
 (function(){
   var ADMIN_PIN='1234';          // <<< PAROLNI SHU YERDA O'ZGARTIRING
@@ -205,7 +209,7 @@ let homePlayers=[], awayPlayers=[], homeAll=[], awayAll=[], referee=null, ball=n
   var KINDS=[['','Tasodifiy (standart)'],['siu','SIUUU (sakrab, qo\'l ochiq)'],['cross','Qo\'l ko\'krakda (xoch)'],['meditate','Meditatsiya'],['knee','Tizzada sirpanish'],['flip','Salto'],['samba','Samba raqsi'],['wide','Qo\'llarni yoyish'],['run','Yugurish'],['shush','Jim! ishorasi']];
   function fillCeleb(){
     var s=$('celeb');s.innerHTML='';
-    KINDS.forEach(function(k){var o=document.createElement('option');o.value=k[0];o.textContent=k[1];s.appendChild(o);});
+    KINDS.concat((window.FOEmotes&&FOEmotes.list)||[]).forEach(function(k){var o=document.createElement('option');o.value=k[0];o.textContent=k[1];s.appendChild(o);});
     Object.keys(D.clips).forEach(function(id){var o=document.createElement('option');o.value='clip:'+id;o.textContent='🎬 '+D.clips[id].name;s.appendChild(o);});
   }
   $('celeb').onchange=function(){cfg.celeb=this.value;startCeleb();};
@@ -297,7 +301,8 @@ let homePlayers=[], awayPlayers=[], homeAll=[], awayAll=[], referee=null, ball=n
     if(!f){msg('Avval video tanlang.');return;}
     var P=$('prog'),bar=P.firstChild;P.style.display='block';bar.style.width='0';
     msg('Model yuklanmoqda (birinchi marta 20–30 soniya)...');
-    PoseVideo.process(f,{flipLR:$('fLR').checked,flipFB:$('fFB').checked,fps:12,maxSec:8},function(p,t){
+    $('vprev').style.display='block';
+    PoseVideo.process(f,{flipLR:$('fLR').checked,flipFB:$('fFB').checked,fps:15,maxSec:Math.min(8,Math.max(1,parseFloat($('vlen').value)||6)),start:Math.max(0,parseFloat($('vstart').value)||0),canvas:$('vprev')},function(p,t){
       bar.style.width=Math.round(p*100)+'%';msg(t||'');
     }).then(function(clip){
       P.style.display='none';
