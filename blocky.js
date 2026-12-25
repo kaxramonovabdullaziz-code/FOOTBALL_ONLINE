@@ -54,24 +54,25 @@
 
   // ---------- materiallar to'plami (bir xil ko'rinish uchun bitta marta yasaladi) ----------
   function kitFor(o){
-    var key=[o.kit,o.accent,o.shorts,o.socks,o.boot,o.skin,o.hair,o.hairStyle,o.num,o.numColor,o.stripe,o.sleeve,o.glove,o.pat,o.patW,o.shoulder,o.shStripe,o.shHem,o.shTwo,o.sockBand].join('_');
+    var key=[o.kit,o.accent,o.shorts,o.socks,o.boot,o.skin,o.hair,o.hairStyle,o.num,o.numColor,o.stripe,o.sleeve,o.glove,o.pat,o.shoulder,o.shStripe,o.shHem,o.sockBand,o.shTwo].join('_');
     if(mats[key])return mats[key];
     var skin=o.skin||0xe0ac69,skinD=shade(skin,.82),hair=o.hair||0x2b1b10,hs=o.hairStyle||0;
     var kit=o.kit,acc=o.accent,sh=o.shorts,so=o.socks,bt=o.boot,gk=!!o.glove,glove=o.glove||0;
     var slv=o.sleeve||kit,stripe=o.stripe||0;
-    var pat=o.pat!=null?o.pat:(stripe?1:0), sw=(o.patW&&o.patW<33)?2:1;     // yo'l kengligi (piksel)
-    var shd=o.shoulder||0, sStr=o.shStripe!=null?o.shStripe:acc, sHem=o.shHem||0, sBand=o.sockBand!=null?o.sockBand:acc;
-    // forma naqshi: x0 = yon tomonda (tSide) kenglik 4, old/orqa 8
-    var jersey=function(P,R,w,h,x0){
+    var pat=o.pat||0,pc=o.stripe||0,shd=o.shoulder||0,hem=o.shHem||0;
+    var shS=(o.shStripe!=null)?o.shStripe:acc;               // shorti yon chizig'i
+    var skB=(o.sockBand!=null)?o.sockBand:acc;               // paypoq chizig'i
+    // forma naqshi: 1 vertikal, 2 gorizontal, 3 yarmi, 4 diagonal, 5 ko'krak lentasi, 6 ingichka
+    var paint=function(R,w,h){
       R(0,0,w,h,kit);
-      if(!stripe||!pat)return;
-      var i,j;
-      if(pat===1){for(i=0;i<w;i++)if(Math.floor(i/sw)%2===1)R(i,0,1,h,stripe);}
-      else if(pat===2){for(j=0;j<h;j++)if(Math.floor(j/2)%2===1)R(0,j,w,1,stripe);}
-      else if(pat===3){if(w>=8)R(4,0,4,h,stripe);else R(0,0,w,h,kit);}
-      else if(pat===4){if(w>=8)for(i=0;i<8;i++){var y=Math.round(1+i*1.25);R(i,y,1,2,stripe);}}
-      else if(pat===5){R(0,4,w,2,stripe);}
-      else if(pat===6){for(i=1;i<w;i+=3)R(i,0,1,h,stripe);}
+      if(!pat||!pc)return;
+      var x,y;
+      if(pat===1){for(x=0;x<w;x++){var m=x%4;if(m===1||m===2)R(x,0,1,h,pc);}}
+      else if(pat===6){for(x=1;x<w;x+=2)R(x,0,1,h,pc);}
+      else if(pat===2){for(y=0;y<h;y++){var mm=y%4;if(mm===2||mm===3)R(0,y,w,1,pc);}}
+      else if(pat===3){R(0,0,Math.floor(w/2),h,pc);}
+      else if(pat===4){for(y=0;y<h;y++){var cx=Math.round(y*(w-2)/(h-1));R(cx,y,2,1,pc);}}
+      else if(pat===5){R(0,3,w,3,pc);}
     };
     var beard=((skin+hair)%5===0)&&hs===0;
     var M={};
@@ -119,7 +120,8 @@
 
     // ----- TANA (forma) -----
     var tFront=tex(8,12,function(P,R,w,h){
-      jersey(P,R,w,h);
+      paint(R,w,h);
+      if(shd)R(0,0,w,1,shd);
       // yoqa (V shaklida)
       R(2,0,4,1,acc);R(3,1,2,1,acc);P(3,0,skin);P(4,0,skin);
       P(3,1,skin);P(4,1,skin);P(4,2,acc);P(3,2,acc);
@@ -127,11 +129,14 @@
       R(5,3,2,2,acc);P(5,3,shade(acc,1.2));
       R(0,10,w,2,shade(kit,.85));
       R(0,0,1,h,shade(kit,.88));R(7,0,1,h,shade(kit,.88));
+      if(hem)R(0,11,w,1,hem);
       if(gk){R(0,0,w,1,acc);}
     });
     var tBack=tex(8,12,function(P,R,w,h){
-      jersey(P,R,w,h);
+      paint(R,w,h);
       R(0,10,w,2,shade(kit,.85));R(0,0,1,h,shade(kit,.88));R(7,0,1,h,shade(kit,.88));
+      if(shd)R(0,0,w,1,shd);
+      if(hem)R(0,11,w,1,hem);
       R(2,0,4,1,acc);
       var s=String(o.num===undefined||o.num===null?'':o.num);
       if(s){
@@ -143,33 +148,46 @@
       }
     });
     var tSide=tex(4,12,function(P,R,w,h){
-      jersey(P,R,w,h);
+      paint(R,w,h);
       R(0,10,w,2,shade(kit,.85));
+      if(shd)R(0,0,w,1,shd);
+      if(hem)R(0,11,w,1,hem);
     });
-    var tTop=tex(8,4,function(P,R,w,h){R(0,0,w,h,kit);R(2,0,4,2,skin);if(shd){R(0,0,1,h,shd);R(1,0,1,h,shd);R(6,0,1,h,shd);R(7,0,1,h,shd);}});
+    var tTop=tex(8,4,function(P,R,w,h){R(0,0,w,h,kit);R(2,0,4,2,skin);});
     var tBot=tex(8,4,function(P,R,w,h){R(0,0,w,h,sh);});
     M.torso=[stdMat(tSide),stdMat(tSide),stdMat(tTop),stdMat(tBot),stdMat(tBack),stdMat(tFront)];
 
     // ----- QO'L -----
     var armSide=tex(4,12,function(P,R,w,h){
       if(gk){R(0,0,w,h,slv);R(0,9,w,3,glove);R(0,8,w,1,shade(slv,.8));}
-      else{R(0,0,w,h,skin);R(0,0,w,4,slv);R(0,4,w,1,acc);P(0,5,skinD);if(shd){R(0,0,1,4,shd);R(2,0,1,4,shd);}}
+      else{
+        R(0,0,w,h,skin);
+        if(!o.sleeve&&pat&&pc){                                   // yeng ham forma naqshida
+          var sx,sy;
+          if(pat===1||pat===6){R(0,0,w,4,kit);for(sx=(pat===6?1:1);sx<w;sx+=(pat===6?2:2))R(sx,0,1,4,pc);}
+          else if(pat===2){R(0,0,w,4,kit);R(0,2,w,1,pc);}
+          else if(pat===3||pat===4||pat===5){R(0,0,w,4,kit);R(0,0,2,4,pc);}
+          else R(0,0,w,4,slv);
+        }else R(0,0,w,4,slv);
+        if(shd)R(0,0,w,1,shd);
+        R(0,4,w,1,acc);P(0,5,skinD);
+      }
     });
-    var armTop=tex(4,4,function(P,R,w,h){R(0,0,w,h,slv);if(shd){R(0,0,1,h,shd);R(2,0,1,h,shd);}});
+    var armTop=tex(4,4,function(P,R,w,h){R(0,0,w,h,shd||slv);});
     var armBot=tex(4,4,function(P,R,w,h){R(0,0,w,h,gk?glove:skin);});
     M.arm=[stdMat(armSide),stdMat(armSide),stdMat(armTop),stdMat(armBot),stdMat(armSide),stdMat(armSide)];
 
     // ----- OYOQ (shorti, tizza, paypoq, butsa) -----
     var legSide=tex(4,12,function(P,R,w,h){
       R(0,0,w,h,skin);
-      R(0,0,w,4,sh);R(0,3,w,1,sHem?sHem:shade(sh,.85));
-      R(0,5,w,1,sBand);R(0,6,w,4,so);R(0,8,w,1,shade(so,.88));
+      R(0,0,w,4,sh);R(0,3,w,1,shade(sh,.85));
+      R(0,5,w,1,skB);R(0,6,w,4,so);R(0,8,w,1,shade(so,.88));
       R(0,10,w,2,bt);R(0,11,w,1,shade(bt,.6));
     });
     var legOut=tex(4,12,function(P,R,w,h){                       // tashqi yon: shorti chizig'i
       R(0,0,w,h,skin);
-      R(0,0,w,4,sh);R(1,0,1,4,sStr);if(o.shTwo)R(2,0,1,4,sStr);if(sHem)R(0,3,w,1,sHem);
-      R(0,5,w,1,sBand);R(0,6,w,4,so);R(0,8,w,1,shade(so,.88));
+      R(0,0,w,4,sh);R(1,0,1,4,shS);if(o.shTwo)R(2,0,1,4,shS);
+      R(0,5,w,1,skB);R(0,6,w,4,so);R(0,8,w,1,shade(so,.88));
       R(0,10,w,2,bt);R(0,11,w,1,shade(bt,.6));
     });
     var legTop=tex(4,4,function(P,R,w,h){R(0,0,w,h,sh);});
@@ -202,7 +220,7 @@
     if(hs===2){mesh(headG,box(10.4*U,5*U,10.4*U),M.hair,0,8.4*U,.4*U);}                // afro
     if(hs===3){mesh(headG,box(1.6*U,2.4*U,8.4*U),M.hair,0,9.2*U,0);}                   // mohawk
     if(hs===4){mesh(headG,box(2.4*U,2.4*U,2.4*U),M.hair,0,8.6*U,4.6*U);}                // tugun
-    if(hs===0||hs===1||hs===5||hs===6||hs===7||hs===9||hs===10){mesh(headG,box(8.6*U,1.2*U,8.6*U),M.hair,0,8.2*U,0);}            // soch qalinligi
+    if(hs===0||hs===1||hs===5||hs===6||hs===7||hs===9||hs===10){mesh(headG,box(8.6*U,1.2*U,8.6*U),M.hair,0,8.2*U,0);}   // soch qalinligi
     if(hs===5){mesh(headG,box(8.8*U,10*U,2*U),M.hair,0,1*U,4.7*U);}                    // uzun soch
     if(hs===6){mesh(headG,box(8.6*U,2.6*U,4*U),M.hair,0,9.4*U,-2.4*U);}                // kokil
     if(hs===7){mesh(headG,box(2.4*U,2.4*U,2.4*U),M.hair,-3.2*U,9.2*U,0);mesh(headG,box(2.4*U,2.4*U,2.4*U),M.hair,3.2*U,9.2*U,0);}  // ikki tugun
