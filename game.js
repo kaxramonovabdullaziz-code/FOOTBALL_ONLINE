@@ -729,10 +729,9 @@ function previewCam(){
 
     // Futbolchilar tunneldan chiqayotganda
     // kamera stadion ichida turadi
-    camera.position.set(54,18,0);
-    camera.lookAt(30,0,0);
-    return;
-  }
+    camera.position.set(15,12,0);
+camera.lookAt(39,2,0);
+return;
 
   camera.position.set(-95,72,0);
   camera.lookAt(0,0,0);
