@@ -334,6 +334,14 @@
   <script src="orbit-intro.js?v=1"></script>
 
 <script>
+  function show(id){
+  document.querySelectorAll('.screen').forEach(s=>{
+    s.classList.remove('active');
+  });
+
+  const page=document.getElementById(id);
+  if(page) page.classList.add('active');
+  }
 /* TANLANGAN LIGA */
 let selectedLeague = '';
 
