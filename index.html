@@ -240,7 +240,13 @@
       </div>
     </div>
 
-<div id="plTri">▼</div>
+    <div id="plTri">
+  ▼
+  <div class="stamTrack"><i id="stamFill"></i></div>
+</div>
+<div id="plTag">
+  <span id="plTagName"></span>
+</div>
 
     <div id="goalCard"></div>
     <div id="goalBar"></div>
@@ -302,22 +308,20 @@
 
 <!-- O‘YIN FAYLLARI -->
 <script src="players.js?v=6"></script>
-  <script src="blocky.js?v=4"></script>
+  <script src="blocky.js?v=3"></script>
 <script src="stadium.js?v=8"></script>
   <script src="tifo.js?v=3"></script>
 <script src="rosters.js?v=3"></script>
 <script src="player-images.js?v=1"></script>
-<script src="game.js?v=21"></script>
+<script src="game.js?v=14"></script>
   <script src="kits.js?v=1"></script>
-  <script src="emotes.js?v=1"></script>
-  <script src="custom.js?v=2"></script>
   <script src="controls.js?v=5"></script>
   <script src="city.js?v=1"></script>
   <script src="stadiums.js?v=1"></script>
 <script src="stadium-pick.js?v=1"></script>
   <script src="ads.js?v=1"></script>
   <script src="intro-tv.js?v=2"></script>
-  <script src="goal-cam.js?v=2"></script>
+  <script src="goal-cam.js?v=1"></script>
   <script src="tv-cam.js?v=1"></script>
   <script src="ai-team.js?v=1"></script>
   <script src="collision.js?v=2"></script>
@@ -325,8 +329,9 @@
   <script src="supabase-config.js"></script>
   <script src="online.js?v=4"></script>
   <script src="online-match.js?v=1"></script>
-  <script src="rules.js?v=4"></script>
+  <script src="rules.js?v=3"></script>
   <script src="lighting.js?v=2"></script>
+  <script src="orbit-intro.js?v=1"></script>
 
 <script>
 /* TANLANGAN LIGA */
@@ -512,129 +517,22 @@ function pickTeam(team){
   mode = 'league';
   startLeagueSeason();
 }
-  
-// ===== LIGA MAVSUMI: SAQLASH + 20 KLUB + 19 TUR =====
-
+  // ===== LIGA MAVSUMI HISOBLASH =====
 let seasonData = {};
 let seasonRound = 0;
 let seasonFixtures = [];
-let roundSimulated = false;
-
-const SEASON_KEY = 'fo_league_season_v2';
-
-// Klublarning kuch darajasi
-const CLUB_STRENGTH = {
-  'Manchester City':94,
-  'Real Madrid':95,
-  'Barcelona':91,
-  'Liverpool':92,
-  'Arsenal':91,
-  'Atletico Madrid':89,
-  'Chelsea':87,
-  'Manchester United':87,
-  'Tottenham':86,
-  'Newcastle United':86,
-  'Aston Villa':85,
-  'Athletic Bilbao':84,
-  'Real Sociedad':84,
-  'Sevilla':83,
-  'Real Betis':83,
-  'Villarreal':84,
-  'Brighton':82,
-  'Brentford':80,
-  'Crystal Palace':81,
-  'Everton':79,
-  'Fulham':80,
-  'Bournemouth':81,
-  'Nottingham Forest':80,
-  'Sunderland':77,
-  'Leeds United':78,
-  'Ipswich Town':76,
-  'Coventry City':76,
-  'Hull City':74,
-  'Alaves':78,
-  'Celta Vigo':80,
-  'Valencia':82,
-  'Osasuna':80,
-  'Getafe':78,
-  'Espanyol':78,
-  'Elche':76,
-  'Levante':76,
-  'Malaga':75,
-  'Deportivo':76,
-  'Racing Santander':77,
-  'Rayo Vallecano':80
-};
-
-function makeLeagueSchedule(clubs){
-  const teams = [...clubs];
-  const rounds = [];
-
-  for(let r=0; r<teams.length-1; r++){
-    const matches = [];
-
-    for(let i=0; i<teams.length/2; i++){
-      matches.push([teams[i], teams[teams.length-1-i]]);
-    }
-
-    rounds.push(matches);
-
-    const last = teams.pop();
-    teams.splice(1,0,last);
-  }
-
-  return rounds;
-}
-
-function saveLeagueSeason(){
-  try{
-    localStorage.setItem(SEASON_KEY, JSON.stringify({
-      league:selectedLeague,
-      team:selectedTeam,
-      data:seasonData,
-      round:seasonRound,
-      fixtures:seasonFixtures,
-      simulated:roundSimulated
-    }));
-  }catch(e){
-    console.log('Mavsum saqlanmadi:',e);
-  }
-}
 
 function startLeagueSeason(){
   const clubs = LEAGUE_TEAMS[selectedLeague] || [];
-  let saved = null;
+  seasonRound = 0;
+  seasonFixtures = clubs.filter(c => c.toUpperCase() !== selectedTeam);
 
-  try{
-    saved = JSON.parse(localStorage.getItem(SEASON_KEY) || 'null');
-  }catch(e){}
-
-  if(
-    saved &&
-    saved.league === selectedLeague &&
-    saved.team === selectedTeam &&
-    saved.data &&
-    saved.fixtures
-  ){
-    seasonData = saved.data;
-    seasonRound = saved.round || 0;
-    seasonFixtures = saved.fixtures;
-    roundSimulated = !!saved.simulated;
-  }else{
-    seasonData = {};
-
-    clubs.forEach(c=>{
-      seasonData[c] = {
-        p:0,w:0,d:0,l:0,
-        gf:0,ga:0,pts:0
-      };
-    });
-
-    seasonFixtures = makeLeagueSchedule(clubs);
-    seasonRound = 0;
-    roundSimulated = false;
-    saveLeagueSeason();
-  }
+  seasonData = {};
+  clubs.forEach(c => {
+    seasonData[c] = {
+      p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0
+    };
+  });
 
   renderSeasonTable();
   show('season');
@@ -646,34 +544,59 @@ function renderSeasonTable(){
 
   const rows = Object.keys(seasonData).sort((a,b)=>{
     const x=seasonData[a], y=seasonData[b];
-
     return y.pts-x.pts ||
       (y.gf-y.ga)-(x.gf-x.ga) ||
       y.gf-x.gf;
   });
 
-  const logos = {
-    'Arsenal':359,'Aston Villa':362,'Bournemouth':349,
-    'Brentford':337,'Brighton':331,'Chelsea':363,
-    'Coventry City':388,'Crystal Palace':384,'Everton':368,
-    'Fulham':370,'Hull City':306,'Ipswich Town':373,
-    'Leeds United':357,'Liverpool':364,'Manchester City':382,
-    'Manchester United':360,'Newcastle United':361,
-    'Nottingham Forest':393,'Sunderland':366,'Tottenham':367,
-    'Alaves':96,'Athletic Bilbao':93,'Atletico Madrid':1068,
-    'Barcelona':83,'Celta Vigo':85,'Deportivo':90,
-    'Elche':3751,'Espanyol':88,'Getafe':2922,'Levante':1538,
-    'Malaga':99,'Osasuna':97,'Racing Santander':87,
-    'Rayo Vallecano':101,'Real Betis':244,'Real Madrid':86,
-    'Real Sociedad':89,'Sevilla':243,'Valencia':94,
-    'Villarreal':102
-  };
-
   body.innerHTML = rows.map((name,i)=>{
     const s=seasonData[name];
-    const id=logos[name];
-    const logo=id
-      ? `<img src="https://a.espncdn.com/i/teamlogos/soccer/500/${id}.png" width="22">`
+    const logoId = {
+  'Arsenal':359,
+  'Aston Villa':362,
+  'Bournemouth':349,
+  'Brentford':337,
+  'Brighton':331,
+  'Chelsea':363,
+  'Coventry City':388,
+  'Crystal Palace':384,
+  'Everton':368,
+  'Fulham':370,
+  'Hull City':306,
+  'Ipswich Town':373,
+  'Leeds United':357,
+  'Liverpool':364,
+  'Manchester City':382,
+  'Manchester United':360,
+  'Newcastle United':361,
+  'Nottingham Forest':393,
+  'Sunderland':366,
+  'Tottenham':367,
+
+  'Alaves':96,
+  'Athletic Bilbao':93,
+  'Atletico Madrid':1068,
+  'Barcelona':83,
+  'Celta Vigo':85,
+  'Deportivo':90,
+  'Elche':3751,
+  'Espanyol':88,
+  'Getafe':2922,
+  'Levante':1538,
+  'Malaga':99,
+  'Osasuna':97,
+  'Racing Santander':87,
+  'Rayo Vallecano':101,
+  'Real Betis':244,
+  'Real Madrid':86,
+  'Real Sociedad':89,
+  'Sevilla':243,
+  'Valencia':94,
+  'Villarreal':102
+}[name];
+
+    const logo=logoId
+      ? `<img src="https://a.espncdn.com/i/teamlogos/soccer/500/${logoId}.png" width="22">`
       : '⚽';
 
     return `<tr>
@@ -687,30 +610,30 @@ function renderSeasonTable(){
   }).join('');
 }
 
-// Avtomatik uchrashuv natijasi
-function simulatedGoals(strength, opponentStrength, home){
-  let lambda = 1.25 +
-    (strength-opponentStrength)/35 +
-    (home ? 0.18 : 0);
+function playNextRound(){
+  if(seasonRound>=seasonFixtures.length){
+    alert('MAVSUM TUGADI!');
+    return;
+  }
 
-  lambda = Math.max(0.25,Math.min(2.8,lambda));
-
-  let L=Math.exp(-lambda);
-  let p=1, k=0;
-
-  do{
-    k++;
-    p*=Math.random();
-  }while(p>L && k<7);
-
-  return k-1;
+  oppName=seasonFixtures[seasonRound];
+  seasonRound++;
+  awayColor=TEAM_COLORS[oppName]||0x1f2f55;
+  start3D();
 }
+  
+function recordLeagueResult(home,away){
+  const homeName=Object.keys(seasonData).find(
+    c=>c.toUpperCase()===selectedTeam.toUpperCase()
+  );
+  const awayName=Object.keys(seasonData).find(
+    c=>c.toUpperCase()===oppName.toUpperCase()
+  );
 
-function addLeagueResult(homeName,awayName,home,away){
+  if(!homeName || !awayName) return;
+
   const h=seasonData[homeName];
   const a=seasonData[awayName];
-
-  if(!h || !a) return;
 
   h.p++;
   a.p++;
@@ -721,84 +644,22 @@ function addLeagueResult(homeName,awayName,home,away){
   a.ga+=home;
 
   if(home>away){
-    h.w++; h.pts+=3; a.l++;
+    h.w++;
+    h.pts+=3;
+    a.l++;
   }else if(home<away){
-    a.w++; a.pts+=3; h.l++;
+    a.w++;
+    a.pts+=3;
+    h.l++;
   }else{
-    h.d++; a.d++;
-    h.pts++; a.pts++;
-  }
-}
-
-function playNextRound(){
-  if(seasonRound>=seasonFixtures.length){
-    alert('MAVSUM TUGADI!');
-    return;
+    h.d++;
+    a.d++;
+    h.pts++;
+    a.pts++;
   }
 
-  const matches=seasonFixtures[seasonRound];
-
-  const myMatch=matches.find(pair=>
-    pair[0].toUpperCase()===selectedTeam.toUpperCase() ||
-    pair[1].toUpperCase()===selectedTeam.toUpperCase()
-  );
-
-  if(!myMatch){
-    alert('Jamoa ushbu turda topilmadi!');
-    return;
-  }
-
-  // Qolgan 9 ta o‘yinni faqat bir marta hisoblash
-  if(!roundSimulated){
-    matches.forEach(pair=>{
-      const a=pair[0], b=pair[1];
-
-      if(a.toUpperCase()===selectedTeam.toUpperCase() ||
-         b.toUpperCase()===selectedTeam.toUpperCase()) return;
-
-      const sa=CLUB_STRENGTH[a] || 75;
-      const sb=CLUB_STRENGTH[b] || 75;
-
-      const ga=simulatedGoals(sa,sb,true);
-      const gb=simulatedGoals(sb,sa,false);
-
-      addLeagueResult(a,b,ga,gb);
-    });
-
-    roundSimulated=true;
-  }
-
-  oppName=myMatch[0].toUpperCase()===selectedTeam.toUpperCase()
-    ? myMatch[1]
-    : myMatch[0];
-
-  awayColor=TEAM_COLORS[oppName] || 0x1f2f55;
-
-  saveLeagueSeason();
-  renderSeasonTable();
-  start3D();
-}
-
-function recordLeagueResult(home,away){
-  const homeName=Object.keys(seasonData).find(
-    c=>c.toUpperCase()===selectedTeam.toUpperCase()
-  );
-
-  const awayName=Object.keys(seasonData).find(
-    c=>c.toUpperCase()===oppName.toUpperCase()
-  );
-
-  if(!homeName || !awayName) return;
-
-  addLeagueResult(homeName,awayName,home,away);
-
-  seasonRound++;
-  roundSimulated=false;
-
-  saveLeagueSeason();
   renderSeasonTable();
 }
-
 
 </script>
 
