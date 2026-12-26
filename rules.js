@@ -245,6 +245,9 @@
   offsideReturn={p:mate,z:-3};
   return true;
     }
+    FO.kick(controlled,mate,kind,{sw:true});
+    return true;
+  };
   // eng yaqin o'rtoqqa qisqa xavfsiz pas
   FO.homeShort=function(){
     if(held||kickLock>0||ballDist()>=2.6||ball.position.y>=2.2)return false;
