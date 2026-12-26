@@ -587,12 +587,12 @@ function startIntro(){
       p.visible=false;
       items.push({p:p,delay:delay,path:path,i:0,face:face,speed:speed,shown:false});
     }
-    addIt(referee,.2,[[40.6,0],[35.5,0],[0,6]],0,5.5);
+    addIt(referee,.2,[[40.6,0],[35.5,0],[0,6]],0,8);
     for(let k=0;k<11;k++){
       const hp=homePlayers[k], ap=awayPlayers[k];
-      const off=1.2+1.35*k, dl=.7+k*.4;
-      if(hp)addIt(hp,dl,[[40.6,-1],[35.5,-1],[LINE_X,-off]],Math.PI/2,5.5);
-      if(ap)addIt(ap,dl,[[40.6,1],[35.5,1],[LINE_X,off]],Math.PI/2,5.5);
+      const off=1.2+1.35*k, dl=.4+k*.18;
+      if(hp)addIt(hp,dl,[[40.6,-1],[35.5,-1],[LINE_X,-off]],Math.PI/2,8);
+      if(ap)addIt(ap,dl,[[40.6,1],[35.5,1],[LINE_X,off]],Math.PI/2,8);
     }
     intro={t:0,camT:0,phase:0,hold:0,items:items};
     state='intro';
@@ -620,8 +620,8 @@ function introStep(dt){
 
   // 1. Kamera 6 soniya aylanadi
   if(I.phase===0){
-    I.camT=I.t;
-    if(I.t>=6){
+    I.camT=I.t*2.4;
+    if(I.t>=2.5){
       I.phase=1;
       I.t=0;
     }
@@ -630,8 +630,8 @@ function introStep(dt){
 
   // 2. Kamera stadion ichiga yaqinlashadi
   if(I.phase===1){
-    I.camT=6+Math.min(1,I.t/2)*2;
-    if(I.t>=2){
+    I.camT=6+Math.min(1,I.t/.9)*2;
+    if(I.t>=.9){
       I.phase=2;
       I.t=0;
     }
