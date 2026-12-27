@@ -121,6 +121,19 @@
     c.t=(c.t||0)+dt;
     var cheer=evT[c.team]>0&&evT['k'+c.team]==='cheer';
     var sad=evT[c.team]>0&&evT['k'+c.team]==='sad';
+    if(c.meetOn){
+      var home=c.team==='home', mz=(home?-1:1)*.8, mdz=mz-c.z, mmv=clamp(mdz,-2.2*dt,2.2*dt);
+      c.z+=mmv;g.position.z=c.z;
+      c.ox+=(33.8-c.ox)*Math.min(1,dt*1.5);g.position.x=c.ox;g.position.y=0;
+      resetRig(u);
+      c.ph+=Math.abs(mmv)*1.6;var msw=Math.sin(c.ph)*(Math.abs(mmv)>0?1:0)*.5;
+      u.legL.rotation.x=msw;u.legR.rotation.x=-msw;
+      if(Math.abs(mdz)>.08){g.rotation.y+=wrap((mmv>0?Math.PI:0)-g.rotation.y)*Math.min(1,dt*6);}
+      else{g.rotation.y+=wrap((home?Math.PI:0)-g.rotation.y)*Math.min(1,dt*8);
+        var q2=Math.sin(c.t*9);u.armR.rotation.set(1.5+q2*.12,0,-.15);u.armL.rotation.set(.5,0,.1);u.headG.rotation.x=.12;}
+      return;
+    }
+    g.rotation.y+=wrap(Math.PI/2-g.rotation.y)*Math.min(1,dt*6);
     // yurish
     c.wait-=dt;
     if(c.mode==='greet'){
@@ -241,12 +254,14 @@
 
   // o'yin chaqiruvi
   var api={
+    meet:function(on){coaches.forEach(function(c){c.meetOn=!!on;if(!on)c.ox=SX-.9;});},
     entry:function(){return {x:SX-1.4,z:ZC.home};},
     onSub:function(info){
       if(!built)return;
       startGhost(info);
     }
   };
+  api.clear=function(){clear();};
   window.FOBench=api;
 
   var _ap=animatePlayers;
