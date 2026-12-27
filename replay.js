@@ -50,7 +50,7 @@
     return o;
   }
   function start(){
-    if(buf.length<20)return false;
+    if(buf.length<8)return false;
     R={frames:buf.slice(),t:0};
     R.T=R.frames[R.frames.length-1].t-R.frames[0].t;
     R.speed=1;
