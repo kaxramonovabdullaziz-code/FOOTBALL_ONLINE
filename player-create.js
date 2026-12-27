@@ -142,6 +142,9 @@
       };
 
       localStorage.setItem(SAVE_KEY, JSON.stringify(player));
+       if (typeof window.showMenuPlayer === 'function') {
+  window.showMenuPlayer();
+       }
 
       screen.classList.remove('active');
 
