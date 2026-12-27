@@ -1,123 +1,113 @@
-// setpieces.js — burchak zarbasida tortishuv, shtraf devori, qizil kartadan keyin maydondan chiqish
+// cams.js — qo'shimcha kameralar: burchak zarbasi, shtraf/penalti kamerasi, hakam kamerasi, yuqori kamera
+// Tugma: 🎥 (kamera rejimi: AVTO → HAKAM → YUQORI). AVTO: oddiy TV kamera + burchak/shtraf zarbasida maxsus kamera.
 (function(){
-  var lastS='',T=0,wall=[],pairs=[],taker=null,ghosts=[];
-  function wrap(a){while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a;}
-  function face(p,tx,tz,dt,k){var a=Math.atan2(-(tx-p.position.x),-(tz-p.position.z));p.rotation.y+=wrap(a-p.rotation.y)*Math.min(1,dt*(k||10));}
-  function rig(u){u.armL.rotation.set(0,0,.1);u.armR.rotation.set(0,0,-.1);u.upper.rotation.set(0,0,0);u.headG.rotation.set(0,0,0);}
-  function walkTo(p,tx,tz,sp,dt){
-    var dx=tx-p.position.x,dz=tz-p.position.z,d=Math.hypot(dx,dz);
-    if(d<.05)return true;var m=Math.min(d,sp*dt);p.position.x+=dx/d*m;p.position.z+=dz/d*m;face(p,tx,tz,dt,8);return d-m<.05;
-  }
-  function ok(p){return p&&p.userData&&p.userData.armL&&p.visible;}
+  if(typeof followCamera!=='function')return;
+  var _prev=followCamera;
+  var mode=0, MODES=['AVTO','HAKAM','YUQORI'];
+  var V=function(x,y,z){return new THREE.Vector3(x,y,z);};
+  var pos=null, look=null, active=false, rel=0, tAct=0, blend=0, base=0, fromQ=null, fromP=null, lastKey='';
+  var _q=new THREE.Quaternion(), _m=new THREE.Matrix4();
 
-  function begin(){
-    wall=[];pairs=[];taker=null;T=0;
-    var kind=spKind,team=spTeam;
-    var bx=ball.position.x,bz=ball.position.z;
-    var att=team==='home'?homePlayers:awayPlayers,def=team==='home'?awayPlayers:homePlayers;
-    var goalZ=team==='home'?52.5:-52.5;
-    taker=(team==='home')?controlled:spTaker;
-    if(kind==='free'){
-      var dg=Math.hypot(bx,goalZ-bz);
-      if(dg<38&&dg>14){
-        var ux=-bx/dg,uz=(goalZ-bz)/dg;           // to'p -> darvoza yo'nalishi (x ni markazga)
-        var gx=0-bx,gz=goalZ-bz,gl=Math.hypot(gx,gz);ux=gx/gl;uz=gz/gl;
-        var cand=def.filter(function(p){return p.userData.role!=='gk';}).sort(function(a,b){
-          return Math.hypot(a.position.x-bx,a.position.z-bz)-Math.hypot(b.position.x-bx,b.position.z-bz);}).slice(0,4);
-        cand.forEach(function(p,i){
-          var off=(i-1.5)*.85;
-          p.position.set(bx+ux*9.4-uz*off,0,bz+uz*9.4+ux*off);
-          p.userData.lx=undefined;wall.push(p);
-        });
-      }
-    }
-    if(kind==='corner'){
-      var sg=Math.sign(goalZ);
-      var ins=att.filter(function(p){return p!==taker&&p.userData.role!=='gk'&&Math.abs(p.position.x)<20&&p.position.z*sg>34;});
-      ins.sort(function(a,b){return Math.abs(a.position.x)-Math.abs(b.position.x);});
-      var used={};
-      ins.slice(0,3).forEach(function(a){
-        var best=null,bd=99;
-        def.forEach(function(d){if(used[d.userData.idx+d.userData.team]||d.userData.role==='gk')return;var dd=Math.hypot(d.position.x-a.position.x,d.position.z-a.position.z);if(dd<bd){bd=dd;best=d;}});
-        if(best&&bd<14){used[best.userData.idx+best.userData.team]=1;pairs.push({a:a,b:best,ph:Math.random()*6});}
-      });
-    }
+  function setFov(f){
+    if(!base)base=camera.fov;
+    if(Math.abs(camera.fov-f)>.05){camera.fov=f;camera.updateProjectionMatrix();}
   }
-  function step(dt){
-    T+=dt;
-    var bx=ball.position.x,bz=ball.position.z;
-    wall.forEach(function(p){if(!ok(p))return;rig(p.userData);face(p,bx,bz,dt,14);
-      p.userData.armL.rotation.set(.55,0,.55);p.userData.armR.rotation.set(.55,0,-.55);});
-    pairs.forEach(function(r){
-      var A=r.a,B=r.b;if(!ok(A)||!ok(B))return;
-      face(A,B.position.x,B.position.z,dt,12);face(B,A.position.x,A.position.z,dt,12);
-      var dx=A.position.x-B.position.x,dz=A.position.z-B.position.z,d=Math.hypot(dx,dz)||1;
-      if(d>1.1)walkTo(B,A.position.x,A.position.z,4,dt);
-      var j=Math.sin(T*14+r.ph)*.04;A.position.x+=j;B.position.z-=j;
-      var ua=A.userData,ub=B.userData;rig(ua);rig(ub);
-      ua.armL.rotation.set(1.15,0,.25);ua.armR.rotation.set(1.0,0,-.3);
-      ub.armL.rotation.set(1.1,0,.3);ub.armR.rotation.set(1.2,0,-.2);
-      ua.upper.rotation.x=-.12;ub.upper.rotation.x=-.12;
-    });
-    if(taker&&ok(taker)&&spKind==='corner'&&T<1.6){
-      var u=taker.userData;u.armR.rotation.set(0,0,2.6+Math.sin(T*8)*.15);
-    }
+  function endCam(){
+    active=false;
   }
-  function release(){
-    wall.concat(pairs.map(function(r){return r.a;}),pairs.map(function(r){return r.b;}),taker?[taker]:[]).forEach(function(p){if(ok(p))rig(p.userData);});
-    wall=[];pairs=[];taker=null;
+  function desired(){
+    var bx=ball.position.x,bz=ball.position.z;
+    var team=spTeam,goalZ=team==='home'?52.5:-52.5;
+    if(spKind==='corner'){
+      var sx=Math.sign(bx)||1,sz=Math.sign(bz)||1;
+      var k=Math.min(1,tAct/3);
+      return {p:V(bx+sx*(6-k*1.2),2.4-k*.3,bz+sz*(4.5-k*1)),l:V(sx*-4,2.6,bz-sz*7),f:58};
+    }
+    if(spKind==='free'||spKind==='pen'){
+      var dx=0-bx,dz=goalZ-bz,d=Math.hypot(dx,dz)||1;
+      if(d>46&&spKind==='free')return null;
+      var back=spKind==='pen'?10:8.5;
+      var ux=dx/d,uz=dz/d,k2=Math.min(1,tAct/3);
+      return {p:V(bx-ux*(back-k2*1.5)+uz*1.2,2.5,bz-uz*(back-k2*1.5)-ux*1.2),l:V(0,1.8,goalZ),f:52};
+    }
+    return null;
+  }
+  function refCam(dt){
+    if(typeof referee==='undefined'||!referee)return false;
+    var r=referee;r.visible=false;
+    var hx=r.position.x,hz=r.position.z;
+    var p=V(hx,1.85,hz);
+    var tgt=V(ball.position.x,1.2,ball.position.z);
+    if(!look)look=tgt.clone();else look.lerp(tgt,1-Math.exp(-dt*4));
+    camera.position.copy(p);camera.lookAt(look);
+    setFov(68);
+    return true;
+  }
+  function topCam(dt){
+    var cx=camLook?camLook.x:ball.position.x*.6,cz=camLook?camLook.z:ball.position.z;
+    var p=V(cx,70,cz-14),l=V(cx,0,cz);
+    if(!pos)pos=p.clone();else pos.lerp(p,1-Math.exp(-dt*3));
+    camera.position.copy(pos);camera.lookAt(l);setFov(50);
   }
 
-  // ---- qizil karta: maydondan chiqish ----
-  function stepGhost(h,dt){
-    var g=h.g,u=g.userData;h.t+=dt;
-    rig(u);
-    var sw;
-    if(h.t<1.2){
-      u.armL.rotation.set(.5,0,-1.3);u.armR.rotation.set(.5,0,1.3);u.headG.rotation.y=Math.sin(h.t*7)*.5;
-      face(g,h.fx,h.fz,dt,6);
-      return;
-    }
-    var done=walkTo(g,38.5,h.tz,2.8,dt);
-    h.ph+=dt*6;sw=Math.sin(h.ph)*.5;
-    u.legL.rotation.x=sw;u.legR.rotation.x=-sw;
-    u.armR.rotation.set(2.5,0,-.4);u.armL.rotation.set(-sw*.6,0,.1);
-    u.headG.rotation.x=.45;u.upper.rotation.x=-.1;
-    if(done||g.position.x>38){h.dead=true;scene.remove(g);}
-  }
-  window.__spGhosts=function(){return ghosts;};
-  var _so=sendOff;
-  sendOff=function(p){
-    var info=null;
+  followCamera=function(dt){
     try{
-      var u=p.userData;
-      if(u&&u.style&&u.legL)info={x:p.position.x,z:p.position.z,style:u.style,name:u.pname,sc:p.scale.clone(),ry:p.rotation.y};
-    }catch(e){}
-    var r=_so.apply(this,arguments);
-    try{
-      if(info){
-        var g=createPlayer(info.x,info.z,info.style);g.position.set(info.x,0,info.z);g.rotation.y=info.ry;g.visible=true;
-        if(info.name)try{addName(g,info.name);}catch(e){}
-        ghosts.push({g:g,t:0,ph:0,fx:ball.position.x,fz:ball.position.z,tz:(Math.random()-.5)*4});
+      var m=mode;
+      if(typeof referee!=='undefined'&&referee&&(m!==1||state==='goal')&&!referee.visible&&state!=='intro'&&state!=='start'&&homePlayers.length)referee.visible=true;
+      if(typeof state!=='undefined'&&state!=='intro'&&typeof ball!=='undefined'&&ball){
+        if(m===1&&state!=='goal'){if(refCam(dt)){try{updateTags();}catch(e){}return;}}
+        if(m===2&&state!=='goal'){_prev(dt);topCam(dt);return;}
+        if(m===0){
+          var sp=(state==='setp')&&(spKind==='corner'||spKind==='free'||spKind==='pen');
+          if(sp){
+            var key=spKind+'|'+spTeam+'|'+Math.round(ball.position.x)+'|'+Math.round(ball.position.z);
+            if(key!==lastKey){lastKey=key;active=true;rel=0;tAct=0;pos=null;look=null;}
+          }
+          if(active){
+            tAct+=dt;
+            var inPlay=(state==='play');
+            if(!sp&&!inPlay)endCam();
+            if(inPlay){
+              var bs=Math.hypot(bv.x,bv.z);
+              if(bs>3)rel+=dt;
+              if(rel>.9||tAct>9)endCam();
+            }
+            var D=desired();
+            if(!D)endCam();
+            if(active&&D){
+              _prev(dt);                                    // oddiy kamera (qaytish uchun)
+              if(blend<1){blend=Math.min(1,blend+dt*2.5);}
+              if(!pos){pos=camera.position.clone();look=D.l.clone();}
+              var k=1-Math.exp(-dt*4);
+              pos.lerp(D.p,k);look.lerp(D.l,k);
+              camera.position.copy(pos);camera.lookAt(look);setFov(D.f);
+              return;
+            }
+          }
+          if(!active&&base&&Math.abs(camera.fov-base)>.05){
+            camera.fov+=(base-camera.fov)*Math.min(1,dt*6);camera.updateProjectionMatrix();
+          }
+          blend=0;
+        }
       }
-    }catch(e){console.warn('sendOff ghost',e);}
-    return r;
+    }catch(e){if(!window.__camErr){window.__camErr=e;console.warn('cams',e);}}
+    if(base&&mode!==1&&Math.abs(camera.fov-base)>.05&&!active){camera.fov=base;camera.updateProjectionMatrix();}
+    _prev(dt);
   };
 
-  var _ap=animatePlayers;
-  animatePlayers=function(dt){
-    _ap.apply(this,arguments);
-    try{
-      if(dt<=0)return;
-      if(state!==lastS){
-        if(state==='setp')begin();
-        else if(lastS==='setp')release();
-        lastS=state;
-      }
-      if(state==='setp')step(dt);
-      for(var i=ghosts.length-1;i>=0;i--){stepGhost(ghosts[i],dt);if(ghosts[i].dead)ghosts.splice(i,1);}
-    }catch(e){if(!window.__spErr){window.__spErr=e;console.warn('setpieces',e);}}
-  };
-  var _bt=buildTeams;
-  buildTeams=function(){wall=[];pairs=[];taker=null;lastS='';ghosts.forEach(function(h){try{scene.remove(h.g);}catch(e){}});ghosts=[];return _bt.apply(this,arguments);};
+  function btn(){
+    if(document.getElementById('camBtn'))return;
+    var hb=document.querySelectorAll('.hud-btn');if(!hb.length)return;
+    var pb=hb[hb.length-1];
+    var b=document.createElement('button');b.type='button';b.id='camBtn';b.className='hud-btn';b.textContent='🎥';
+    b.onclick=function(){
+      mode=(mode+1)%3;pos=null;look=null;active=false;
+      if(mode!==1&&typeof referee!=='undefined'&&referee)referee.visible=true;
+      if(typeof showBanner==='function'){try{showBanner('KAMERA: '+MODES[mode],'');setTimeout(function(){try{hideBanner();}catch(e){}},900);}catch(e){}}
+      if(mode===0&&base){camera.fov=base;camera.updateProjectionMatrix();}
+    };
+    pb.parentNode.insertBefore(b,pb);
+  }
+  btn();document.addEventListener('DOMContentLoaded',btn);
+  window.FOCams={mode:function(m){mode=m;pos=null;look=null;active=false;}};
 })();
