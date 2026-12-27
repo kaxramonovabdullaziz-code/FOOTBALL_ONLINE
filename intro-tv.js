@@ -172,12 +172,12 @@ function crest(name,color){
     }
     var rows=row(1+d+m,1+d+m+f)+row(1+d,1+d+m)+row(1,1+d)+row(0,1);
     var dots='';
-    for(var i=0;i<11;i++){
+    for(var i=0;i<P.length;i++){
       var L=50+P[i][0]*1.45, T=6+(Math.abs(P[i][1])-5)/43*88;
       dots+='<span class="tv-dot" style="--c:'+c+';--t:'+t+';left:'+L.toFixed(1)+'%;top:'+T.toFixed(1)+'%">'+esc(xi[i][3]!=null?xi[i][3]:'')+'</span>';
     }
     return '<div class="tv-lineup"><div class="tv-lhead"><span class="tv-crest" style="--c:'+c+';--t:'+t+'">'+esc(ab(name))+'</span>'+
-      '<div><small>BOSHLANG‘ICH TARKIB</small><b>'+esc(String(name).toUpperCase())+'</b></div><span class="tv-form">'+esc(form)+'</span></div>'+
+      '<div><small>BOSHLANG‘ICH TARKIB</small><b>'+esc(String(name).toUpperCase())+'</b></div><span class="tv-form">'+esc((form==='solo'&&window.__soloXI)?((window.__soloXI.home.length-1)+'v'+(window.__soloXI.home.length-1)):form)+'</span></div>'+
       '<div class="tv-lbody"><div class="tv-rows">'+rows+'</div><div class="tv-mini">'+dots+'</div></div></div>';
   }
 
@@ -207,14 +207,15 @@ function crest(name,color){
     render();
   }
   function play(){
-    var key=String(selectedTeam)+'|'+String(oppName)+'|'+((typeof seasonRound!=='undefined')?seasonRound:0);
+    var key=String(selectedTeam)+'|'+String(oppName)+'|'+((typeof seasonRound!=='undefined')?seasonRound:0)+'|'+(window.__soloXI?window.__soloXI.home.length:'');
     if(key===lastKey)return;              // "Qayta o'ynash" da taqdimot takrorlanmaydi
     lastKey=key;
     slides=[{html:titleSlide(),ms:3600}];
-    var hx11=homeXI(), ax11=awayXI();
+    var hx11=homeXI(), ax11=awayXI(), fH=formation, fA='4-4-2';
+    if(window.__soloXI){hx11=window.__soloXI.home;ax11=window.__soloXI.away;fH=fA=window.__soloXI.form;}
     try{
-      if(hx11)slides.push({html:lineupSlide(selectedTeam,homeColor,hx11,formation),ms:5200});
-      if(ax11)slides.push({html:lineupSlide(oppName,awayColor,ax11,'4-4-2'),ms:5200});
+      if(hx11)slides.push({html:lineupSlide(selectedTeam,homeColor,hx11,fH),ms:5200});
+      if(ax11)slides.push({html:lineupSlide(oppName,awayColor,ax11,fA),ms:5200});
     }catch(e){}
     cur=0;
     root=document.createElement('div');
