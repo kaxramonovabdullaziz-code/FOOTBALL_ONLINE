@@ -180,18 +180,82 @@
   window.getCreatedPlayer = getPlayer;
 })();
 // MENYU UCHUN 3D FUTBOLCHI JOYI
+let menuRenderer = null;
+let menuFigure = null;
+
 function showMenuPlayer() {
   const box = document.getElementById('menuPlayer3D');
   const player = window.getCreatedPlayer && window.getCreatedPlayer();
 
-  if (!box || !player) return;
+  if (!box || !player || typeof THREE === 'undefined' ||
+      typeof createPlayer !== 'function') return;
 
-  box.innerHTML = `
-    <div class="menuPlayerInfo">
-      <b>${player.name}</b>
-      <span>${player.position}</span>
-    </div>
+  if (menuRenderer) {
+    menuRenderer.dispose();
+    menuRenderer.domElement.remove();
+  }
+
+  box.innerHTML = '';
+
+  const menuScene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+  camera.position.set(0, 1.6, 8);
+  camera.lookAt(0, 1.5, 0);
+
+  menuScene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 2));
+
+  const light = new THREE.DirectionalLight(0xffffff, 2);
+  light.position.set(3, 6, 5);
+  menuScene.add(light);
+
+  menuFigure = createPlayer(0, 0, {
+    kit: 0x171717,
+    accent: 0xe3bd55,
+    shorts: 0x111111,
+    socks: 0x171717,
+    boot: 0xe3bd55,
+    num: 10,
+    numColor: 0xffffff,
+    hairStyle: 0
+  }, menuScene);
+
+  const renderer = new THREE.WebGLRenderer({
+    alpha: true,
+    antialias: true
+  });
+
+  menuRenderer = renderer;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setClearColor(0x000000, 0);
+  box.appendChild(renderer.domElement);
+
+  function resize() {
+    const w = box.clientWidth || 300;
+    const h = box.clientHeight || 400;
+    renderer.setSize(w, h);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+
+  function animateMenu() {
+    if (!menuRenderer) return;
+    requestAnimationFrame(animateMenu);
+    if (menuFigure) menuFigure.rotation.y += 0.005;
+    renderer.render(menuScene, camera);
+  }
+
+  animateMenu();
+
+  const info = document.createElement('div');
+  info.className = 'menuPlayerInfo';
+  info.innerHTML = `
+    <b>${player.name}</b>
+    <span>${player.position}</span>
   `;
+  box.appendChild(info);
 }
 
 document.addEventListener('DOMContentLoaded', showMenuPlayer);
