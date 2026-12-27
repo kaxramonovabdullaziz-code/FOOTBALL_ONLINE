@@ -83,6 +83,8 @@
     if(selField<0||selBench<0||used>=MAXSUB)return;
     var L=lu(), card=benchList[selBench], g=homePlayers[selField];
     if(!g)return;
+    var oldCard=L[selField];
+    try{if(window.FOBench)FOBench.onSub({pos:{x:g.position.x,z:g.position.z},style:g.userData.style,oldName:oldCard&&oldCard[0],inName:card[0]});}catch(e){console.warn(e);}
     L[selField]=card;
     var st=styleFor(selField,'home',card[3]);
     reskin(g,st);
@@ -90,6 +92,7 @@
     try{g.userData.st=statsOf(card);}catch(e){}
     g.userData.pname=card[0];
     try{addName(g,card[0]);}catch(e){}
+    try{if(window.FOBench&&typeof controlled!=='undefined'&&g!==controlled){var en=FOBench.entry();g.position.set(en.x,0,en.z);g.userData.lx=undefined;}}catch(e){}
     used++;
     toast('🔄 '+card[0]+' maydonga chiqdi');
     selField=-1;selBench=-1;
