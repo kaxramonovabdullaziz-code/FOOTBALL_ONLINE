@@ -158,10 +158,10 @@ function sockMat(base,accent){
 }
 
 // ---------- FUTBOLCHI MODELI ----------
-function createPlayer(x,z,o){
+function createPlayer(x,z,o,parentScene){
   const group=new THREE.Group();
   group.position.set(x,0,z);
-  scene.add(group);
+  (parentScene || scene).add(group);
 
   const acc=mat(o.accent,.6), skin=mat(o.skin,.62), hair=mat(o.hair,.9);
   const boot=mat(o.boot,.35), sole=mat(0x161616,.6), dark=mat(0x111111,.5);
