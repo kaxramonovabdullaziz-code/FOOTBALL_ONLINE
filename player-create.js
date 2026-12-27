@@ -179,3 +179,19 @@
 
   window.getCreatedPlayer = getPlayer;
 })();
+// MENYU UCHUN 3D FUTBOLCHI JOYI
+function showMenuPlayer() {
+  const box = document.getElementById('menuPlayer3D');
+  const player = window.getCreatedPlayer && window.getCreatedPlayer();
+
+  if (!box || !player) return;
+
+  box.innerHTML = `
+    <div class="menuPlayerInfo">
+      <b>${player.name}</b>
+      <span>${player.position}</span>
+    </div>
+  `;
+}
+
+document.addEventListener('DOMContentLoaded', showMenuPlayer);
