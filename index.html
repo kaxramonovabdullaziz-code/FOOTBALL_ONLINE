@@ -31,7 +31,29 @@
   cursor:pointer;
 }
 #home .playMain:active{transform:scale(.96)}
+/* BOSH MENYUDAGI FUTBOLCHI */
+#menuPlayer3D{
+  position:absolute;
+  left:50%;
+  top:12%;
+  transform:translateX(-50%);
+  width:min(320px,70vw);
+  height:65%;
+  z-index:2;
+  pointer-events:none;
+}
 
+#home .playMain{
+  position:absolute;
+  z-index:5;
+  bottom:9%;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+#home .playMain:active{
+  transform:translateX(-50%) scale(.96);
+}
 #rotateAll{
   display:none;
   position:fixed;
