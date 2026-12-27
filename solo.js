@@ -124,6 +124,7 @@
       if(baseFov&&Math.abs(camera.fov-baseFov)>.05&&state!=='goal'){camera.fov=baseFov;camera.updateProjectionMatrix();}
       return _fc.apply(this,arguments);}
     try{
+      if(document.body.classList.contains('cine')&&!(window.FOReplay&&FOReplay.active()))document.body.classList.remove('cine');
       if(!baseFov)baseFov=camera.fov;
       var m=SOLO.me.position,n=SOLO.n;
       var h=12+n*1.2,back=20+n*2.4;
@@ -137,6 +138,24 @@
       camera.position.copy(cpos);camera.lookAt(clook);
       if(Math.abs(camera.fov-46)>.05){camera.fov+=(46-camera.fov)*Math.min(1,dt*5);camera.updateProjectionMatrix();}
     }catch(e){return _fc.apply(this,arguments);}
+  };
+
+  // tanishtiruv (TV tarkib): men + BOT lar
+  var _si=startIntro;
+  startIntro=function(){
+    if(!(SOLO.on&&SOLO.me&&typeof FORMS!=='undefined'))return _si.apply(this,arguments);
+    var ord={gk:0,def:1,mid:2,fwd:3},lab={gk:'GK',def:'DEF',mid:'MID',fwd:'FWD'};
+    var arr=homeAll.slice().sort(function(a,b){return ord[a.userData.role]-ord[b.userData.role]||a.userData.bx-b.userData.bx;});
+    var P=arr.map(function(g){return [g.userData.bx,g.userData.bz];});
+    var c=[0,0,0];arr.forEach(function(g){var r=g.userData.role;if(r==='def')c[0]++;else if(r==='mid')c[1]++;else if(r==='fwd')c[2]++;});
+    var me=created()||{name:'FUTBOLCHI',position:'ST',num:10};
+    var home=arr.map(function(g,i){
+      return g===SOLO.me?[String(me.name).toUpperCase(),lab[g.userData.role],me.ovr||70,me.num||10]:['BOT',lab[g.userData.role],60,i===0?1:i+1];
+    });
+    var away=arr.map(function(g,i){return ['BOT',lab[g.userData.role],60,i===0?1:i+1];});
+    FORMS.solo=P;ROLE_CNT.solo=c;window.__soloXI={form:'solo',home:home,away:away};
+    try{return _si.apply(this,arguments);}
+    finally{delete FORMS.solo;delete ROLE_CNT.solo;window.__soloXI=null;}
   };
 
   function setUi(on){
@@ -162,7 +181,7 @@
     n=Math.max(1,Math.min(5,n|0));
     SOLO.on=true;SOLO.n=n;SOLO.me=null;SOLO.back=0;SOLO.err=null;
     selectedTeam=String(P.name).toUpperCase();
-    oppName='AI JAMOA';mode='friendly';
+    oppName='BOT JAMOA';mode='friendly';
     homeColor=P.kit!=null?P.kit:0x171717;
     awayColor=(lum(homeColor)>150)?0x1f2f55:0xf1f1f1;
     overlay(true);
