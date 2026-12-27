@@ -117,6 +117,28 @@
   var _pt=pickTeam;
   pickTeam=function(){SOLO.on=false;return _pt.apply(this,arguments);};
 
+  // ---- kamera: mening futbolchimni kuzatadi (boshqaruv ekran bo'yicha qoladi) ----
+  var _fc=followCamera, cpos=null, clook=null, baseFov=0;
+  followCamera=function(dt){
+    if(!(SOLO.on&&SOLO.me&&(state==='play'||state==='start'))){cpos=null;clook=null;
+      if(baseFov&&Math.abs(camera.fov-baseFov)>.05&&state!=='goal'){camera.fov=baseFov;camera.updateProjectionMatrix();}
+      return _fc.apply(this,arguments);}
+    try{
+      if(!baseFov)baseFov=camera.fov;
+      var m=SOLO.me.position,n=SOLO.n;
+      var h=12+n*1.2,back=20+n*2.4;
+      var bx=ball.position.x,bz=ball.position.z;
+      var tx=m.x-back,tz=m.z;
+      var lx=m.x+5+(bx-m.x)*.25,lz=m.z+(bz-m.z)*.3;
+      var P=new THREE.Vector3(tx,h,tz),L=new THREE.Vector3(lx,.5,lz);
+      if(!cpos){cpos=P.clone();clook=L.clone();}
+      var k=1-Math.exp(-dt*4);
+      cpos.lerp(P,k);clook.lerp(L,1-Math.exp(-dt*6));
+      camera.position.copy(cpos);camera.lookAt(clook);
+      if(Math.abs(camera.fov-46)>.05){camera.fov+=(46-camera.fov)*Math.min(1,dt*5);camera.updateProjectionMatrix();}
+    }catch(e){return _fc.apply(this,arguments);}
+  };
+
   function setUi(on){
     ['subBtnH','subBtnP'].forEach(function(id){var e=document.getElementById(id);if(e)e.style.display=on?'none':'';});
     document.querySelectorAll('.hud-btn').forEach(function(b){
