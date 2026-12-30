@@ -2134,15 +2134,57 @@ function onPenaltyResult(scored){
 }
 
 function endPenaltyShootout(){
-  if(!penShootout) return;
-  penShootout.finished = true;
+  if(!penShootout || penShootout.finished) return;
+  penShootout.finished=true;
 
-  const homeWin = penShootout.home > penShootout.away;
-  const res = homeWin ? 'G‘ALABA!' : 'MAG‘LUBIYAT';
-  const score = penShootout.home + ' : ' + penShootout.away;
+  const homeWin=penShootout.home>penShootout.away;
+  const res=homeWin?'G‘ALABA!':'MAG‘LUBIYAT';
+  const score=penShootout.home+' : '+penShootout.away;
+  const reward=homeWin?500:100;
 
-  showBanner(res, 'Penalti: ' + score);
-  state = 'end';
+  state='end';
+  showBanner(res,'Penalti: '+score);
+
+  coins+=reward;
+
+  if(mode==='league'){
+    recordLeagueResult(homeWin?1:0,homeWin?0:1);
+  }else if(mode==='tour'){
+    tourRecord(homeWin?1:0,homeWin?0:1);
+  }
+
+  try{
+    localStorage.setItem('fo_coins',String(coins));
+  }catch(e){}
+
+  updateCoins();
+
+  setTimeout(()=>{
+    document.getElementById('endTitle').textContent=res;
+    document.getElementById('endScore').textContent=
+      selectedTeam+'  '+score+'  '+oppName;
+
+    document.getElementById('endReward').textContent=
+      '+'+reward+' 🪙';
+
+    const next=document.getElementById('endNext');
+
+    if(next){
+      next.style.display=
+        (mode==='tour'||mode==='league')?'block':'none';
+
+      next.textContent=
+        mode==='league'?'JADVALGA QAYTISH':'DAVOM ETISH';
+
+      next.onclick=function(){
+        if(mode==='league') show('season');
+        else if(mode==='tour') tourContinue();
+      };
+    }
+
+    document.getElementById('endPanel').classList.add('show');
+  },2200);
+}
 
   // Liga yoki kubok natijasini yozish
   if(mode === 'league'){
