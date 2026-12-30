@@ -1293,7 +1293,10 @@ function aiTake(){
     return;
   }
   const near=Math.abs(t.position.z+52.5)<30;
-  if(spKind==='pen'||(spKind==='free'&&near)){
+  if(spKind==='pen'){
+  const power = 26 + Math.random()*12;
+  kickBall((Math.random()-0.5)*4,-53.5-t.position.z,power,1.2+Math.random()*1.5);
+}else if(spKind==='free'&&near){
     kickBall((Math.random()*2-1)*3-t.position.x,-53.5-t.position.z,[26,32,38][difficulty],1+Math.random()*2);
   }else if(!aiPass(t)){
     kickBall(-t.position.x*.5,-22,24,3);
