@@ -2196,17 +2196,4 @@ function endPenaltyShootout(){
   },2200);
 }
 
-  // Liga yoki kubok natijasini yozish
-  if(mode === 'league'){
-    recordLeagueResult(homeWin ? 1 : 0, homeWin ? 0 : 1);
-  } else if(mode === 'tour'){
-    tourRecord(homeWin ? 1 : 0, homeWin ? 0 : 1);
-  }
-
-  // End panelni ko‘rsatish
-  setTimeout(()=>{
-    document.getElementById('endTitle').textContent = res;
-    document.getElementById('endScore').textContent = selectedTeam + '  ' + score + '  ' + oppName;
-    document.getElementById('endPanel').classList.add('show');
-  }, 2200);
-}
+  
