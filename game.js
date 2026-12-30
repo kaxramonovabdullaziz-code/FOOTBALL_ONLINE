@@ -2059,7 +2059,9 @@ function startPenaltyShootout(){
     taken: 0,
     turn: 'home',
     finished: false,
-    maxRounds: 5   // 5-5 dan keyin sudden death
+resolved: false,
+maxRounds: 5
+     // 5-5 dan keyin sudden death
   };
   state = 'penalty';
   showBanner('PENALTI SERIYASI!', '');
