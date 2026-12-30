@@ -2070,7 +2070,7 @@ maxRounds: 5
 
 function startNextPenalty(){
   if(!penShootout || penShootout.finished) return;
-
+penShootout.resolved = false;
   const isHome=penShootout.turn==='home';
   const team=isHome?'home':'away';
   const z=isHome?41.5:-41.5;
