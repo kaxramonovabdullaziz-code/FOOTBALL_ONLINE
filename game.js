@@ -941,9 +941,13 @@ function updateBall(dt,moving){
   if(held){
     ball.position.set(held.position.x,3.4,held.position.z);
     bv={x:0,y:0,z:0};
-    if(shadow){shadow.position.x=ball.position.x;shadow.position.z=ball.position.z;}
+    if(shadow){
+      shadow.position.x=ball.position.x;
+      shadow.position.z=ball.position.z;
+    }
     return;
   }
+
   if(kickLock===0 && ball.position.y<1.2 && ballDist()<2 && (moving||dashT>0)){
     lastTeam='home';
     const f=facingVec();
@@ -962,24 +966,57 @@ function updateBall(dt,moving){
     ball.position.y=.7;
     bv.y=bv.y<-3?-bv.y*.5:0;
   }
+
   if(ball.position.y<=.72){
     const k=Math.exp(-FRICTION*dt);
     bv.x*=k;
     bv.z*=k;
-    if(Math.hypot(bv.x,bv.z)<.05){bv.x=0;bv.z=0;}
+    if(Math.hypot(bv.x,bv.z)<.05){
+      bv.x=0;
+      bv.z=0;
+    }
   }
 
-  // AUT (yon chiziq)
-  if(Math.abs(ball.position.x)>33.5){outBall();return;}
+  const isPenalty =
+    penShootout &&
+    !penShootout.finished &&
+    state==='setp' &&
+    spKind==='pen';
 
-  const goalHalf = 4.7;
-const goalH = 3.1;
+  if(Math.abs(ball.position.x)>33.5){
+    if(isPenalty){
+      onPenaltyResult(false);
+      return;
+    }
+    outBall();
+    return;
+  }
 
-  if(ball.position.z > 52 && Math.abs(ball.position.x) < goalHalf && ball.position.y < goalH){
+  const goalHalf=4.7;
+  const goalH=3.1;
+
+  if(ball.position.z>52 && Math.abs(ball.position.x)<goalHalf && ball.position.y<goalH){
+    if(isPenalty){
+      onPenaltyResult(true);
+      return;
+    }
     scoreGoal('home');
-  } else if(ball.position.z < -52 && Math.abs(ball.position.x) < goalHalf && ball.position.y < goalH){
+  }
+  else if(ball.position.z< -52 && Math.abs(ball.position.x)<goalHalf && ball.position.y<goalH){
+    if(isPenalty){
+      onPenaltyResult(true);
+      return;
+    }
     scoreGoal('away');
-  } else if(Math.abs(ball.position.z)>52){outBall();return;}
+  }
+  else if(Math.abs(ball.position.z)>52){
+    if(isPenalty){
+      onPenaltyResult(false);
+      return;
+    }
+    outBall();
+    return;
+  }
 
   ball.rotation.x+=bv.z*dt/.7;
   ball.rotation.z-=bv.x*dt/.7;
