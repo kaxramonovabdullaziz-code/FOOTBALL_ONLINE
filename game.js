@@ -978,10 +978,10 @@ function updateBall(dt,moving){
   }
 
   const isPenalty =
-    penShootout &&
-    !penShootout.finished &&
-    state==='setp' &&
-    spKind==='pen';
+  penShootout &&
+  !penShootout.finished &&
+  !penShootout.resolved &&
+  spKind==='pen';
 
   if(Math.abs(ball.position.x)>33.5){
     if(isPenalty){
