@@ -2095,25 +2095,41 @@ function onPenaltyResult(scored){
   if(!penShootout || penShootout.finished) return;
 
   if(scored){
-    if(penShootout.turn === 'home') penShootout.home++;
+    if(penShootout.turn==='home') penShootout.home++;
     else penShootout.away++;
   }
 
   penShootout.taken++;
-  penShootout.turn = penShootout.turn === 'home' ? 'away' : 'home';
+  penShootout.turn =
+    penShootout.turn==='home'?'away':'home';
 
-  const banner = penShootout.home + ' : ' + penShootout.away;
-  showBanner(scored ? 'GOL!' : 'SAQLANDI!', banner);
+  const banner=penShootout.home+' : '+penShootout.away;
+  showBanner(scored?'GOL!':'SAQLANDI!',banner);
 
-  // Tekshirish: 5-5 dan keyin yoki g‘olib aniq bo‘lsa
-  const roundsDone = Math.floor(penShootout.taken / 2);
-  const remaining = Math.max(0, penShootout.maxRounds - roundsDone);
-  const diff = Math.abs(penShootout.home - penShootout.away);
+  const homeLeft=Math.max(
+    0,5-Math.ceil(penShootout.taken/2)
+  );
 
-  if(penShootout.taken >= 10 || (roundsDone >= 5 && diff > remaining)){
+  const awayLeft=Math.max(
+    0,5-Math.floor(penShootout.taken/2)
+  );
+
+  const earlyDecided=
+    penShootout.taken<10 &&
+    (
+      penShootout.home>penShootout.away+awayLeft ||
+      penShootout.away>penShootout.home+homeLeft
+    );
+
+  const suddenDeathDecided=
+    penShootout.taken>=10 &&
+    penShootout.taken%2===0 &&
+    penShootout.home!==penShootout.away;
+
+  if(earlyDecided || suddenDeathDecided){
     endPenaltyShootout();
-  } else {
-    setTimeout(startNextPenalty, 2800);
+  }else{
+    setTimeout(startNextPenalty,2800);
   }
 }
 
