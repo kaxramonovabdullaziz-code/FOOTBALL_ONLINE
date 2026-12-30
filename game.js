@@ -1109,7 +1109,7 @@ function keeper(gk,dt){
         sfx('save');
 
         if(penShootout && !penShootout.finished &&
-           state==='setp' && spKind==='pen'){
+   !penShootout.resolved && spKind==='pen'){
           onPenaltyResult(false);
           return;
         }
