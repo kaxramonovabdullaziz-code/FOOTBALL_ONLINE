@@ -1969,3 +1969,97 @@ function resumeMatch(){
   document.getElementById('pausePanel').classList.remove('show');
   lastTime = 0;
 }
+
+// ===== PENALTI SERIYASI =====
+let penShootout = null;
+
+function startPenaltyShootout(){
+  penShootout = {
+    home: 0,
+    away: 0,
+    taken: 0,
+    turn: 'home',
+    finished: false,
+    maxRounds: 5   // 5-5 dan keyin sudden death
+  };
+  state = 'penalty';
+  showBanner('PENALTI SERIYASI!', '');
+  setTimeout(startNextPenalty, 1800);
+}
+
+function startNextPenalty(){
+  if(!penShootout || penShootout.finished) return;
+
+  const isHome = penShootout.turn === 'home';
+  const team = isHome ? 'home' : 'away';
+  const z = isHome ? 41.5 : -41.5;
+
+  // Mavjud setPiece dan foydalanamiz
+  setPiece('pen', team, 0, z, 
+    isHome ? selectedTeam + ' zarba uradi' : oppName + ' zarba uradi', 
+    (penShootout.home + ' : ' + penShootout.away)
+  );
+
+  // AI uchun avtomatik zarba
+  if(!isHome){
+    setTimeout(()=>{
+      if(state === 'setp' && spKind === 'pen'){
+        const power = 26 + Math.random()*12;
+        const dirX = (Math.random()-0.5)*4;
+        kickBall(dirX, -z - 1.2, power, 1.2 + Math.random()*1.5);
+      }
+    }, 2200);
+  }
+}
+
+function onPenaltyResult(scored){
+  if(!penShootout || penShootout.finished) return;
+
+  if(scored){
+    if(penShootout.turn === 'home') penShootout.home++;
+    else penShootout.away++;
+  }
+
+  penShootout.taken++;
+  penShootout.turn = penShootout.turn === 'home' ? 'away' : 'home';
+
+  const banner = penShootout.home + ' : ' + penShootout.away;
+  showBanner(scored ? 'GOL!' : 'SAQLANDI!', banner);
+
+  // Tekshirish: 5-5 dan keyin yoki g‘olib aniq bo‘lsa
+  const roundsDone = Math.floor(penShootout.taken / 2);
+  const remaining = Math.max(0, penShootout.maxRounds - roundsDone);
+  const diff = Math.abs(penShootout.home - penShootout.away);
+
+  if(penShootout.taken >= 10 || (roundsDone >= 5 && diff > remaining)){
+    endPenaltyShootout();
+  } else {
+    setTimeout(startNextPenalty, 2800);
+  }
+}
+
+function endPenaltyShootout(){
+  if(!penShootout) return;
+  penShootout.finished = true;
+
+  const homeWin = penShootout.home > penShootout.away;
+  const res = homeWin ? 'G‘ALABA!' : 'MAG‘LUBIYAT';
+  const score = penShootout.home + ' : ' + penShootout.away;
+
+  showBanner(res, 'Penalti: ' + score);
+  state = 'end';
+
+  // Liga yoki kubok natijasini yozish
+  if(mode === 'league'){
+    recordLeagueResult(homeWin ? 1 : 0, homeWin ? 0 : 1);
+  } else if(mode === 'tour'){
+    tourRecord(homeWin ? 1 : 0, homeWin ? 0 : 1);
+  }
+
+  // End panelni ko‘rsatish
+  setTimeout(()=>{
+    document.getElementById('endTitle').textContent = res;
+    document.getElementById('endScore').textContent = selectedTeam + '  ' + score + '  ' + oppName;
+    document.getElementById('endPanel').classList.add('show');
+  }, 2200);
+}
