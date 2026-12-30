@@ -2083,11 +2083,7 @@ function startNextPenalty(){
   );
 }
 
-  // Mavjud setPiece dan foydalanamiz
-  setPiece('pen', team, 0, z, 
-    isHome ? selectedTeam + ' zarba uradi' : oppName + ' zarba uradi', 
-    (penShootout.home + ' : ' + penShootout.away)
-  );
+
 
   // AI uchun avtomatik zarba
   if(!isHome){
