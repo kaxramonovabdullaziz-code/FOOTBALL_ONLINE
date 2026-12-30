@@ -1934,17 +1934,33 @@ document.getElementById('pausePanel').classList.remove('show');
 }
 
 function scoreGoal(who){
-  if(state!=='play')return;
-  if(who==='home') homeScore++;
+
+  // Penalti paytidagi gol
+  if(state === 'penalty' || (state === 'setp' && spKind === 'pen')){
+    onPenaltyResult(true);
+    return;
+  }
+
+  if(state !== 'play') return;
+
+  if(who === 'home') homeScore++;
   else awayScore++;
+
   const board = document.querySelector('.scoreboard b');
   if(board) board.textContent = homeScore + ' ▾ ' + awayScore;
-  state='goal';
-  freezeT=4.4;
+
+  state = 'goal';
+  freezeT = 4.4;
+
   showBanner('GOL!',who==='home'?selectedTeam:oppName);
   sfx('goal');
   showGoalCard(who);
-  try{celebStart(who);}catch(e){celeb=null;}
+
+  try{
+    celebStart(who);
+  }catch(e){
+    celeb = null;
+  }
 }
 
 function resetScores(){
