@@ -12,9 +12,10 @@
   var MODES = {
     team:   { icon: '🏆', name: 'JAMOA BILAN O‘YNASH', sub: function () { return '11v11 • APL va LA LIGA'; }, grad: 'linear-gradient(135deg,#7a1f2a,#2a0a12)' },
     solo:   { icon: '⚽', name: 'YAKKA FUTBOLCHI',    sub: function (n) { return n + 'v' + n + ' • faqat o‘zingiz boshqarasiz'; }, grad: 'linear-gradient(135deg,#0f3d6b,#0a1c2e)' },
+    cup:    { icon: '🥇', name: 'TURNIR (KUBOK)',      sub: function () { return (window.FOCup && FOCup.hasActive()) ? 'Davom etayotgan turnir • 1/16 • 1/8 • 1/4' : '1/16 • 1/8 • 1/4 • kubok va mukofotlar'; }, grad: 'linear-gradient(135deg,#6b4a0f,#2a1d08)' },
     online: { icon: '🌐', name: 'ONLINE O‘YNASH',     sub: function () { return 'Dost bilan ulanib o‘ynang'; }, grad: 'linear-gradient(135deg,#0f6b3a,#0a2a24)' }
   };
-  var ORDER = ['team', 'solo', 'online'];
+  var ORDER = ['team', 'solo', 'cup', 'online'];
   var sel = { m: 'team', n: 3 };
 
   function loadSel() {
@@ -67,7 +68,7 @@
     '.lbStart:active{transform:skewX(-6deg) scale(.96) !important}' +
     /* pastki o'ng */
     '.lbBR{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:8px;align-items:flex-end}' +
-    '.lbIcon{min-width:74px;padding:9px 8px 7px;border-radius:11px;background:rgba(0,0,0,.66);border:1px solid rgba(237,196,92,.5);color:#fff;text-align:center}' +
+    '.lbIcon{min-width:68px;padding:9px 8px 7px;border-radius:11px;background:rgba(0,0,0,.66);border:1px solid rgba(237,196,92,.5);color:#fff;text-align:center}' +
     '.lbIcon i{display:block;font-style:normal;font-size:22px;line-height:1}' +
     '.lbIcon b{display:block;font-size:10.5px;letter-spacing:.8px;margin-top:4px;color:#ffe18a}' +
     '.lbIcon small{display:block;font-size:9px;color:#aeb8cf;margin-top:1px;max-width:84px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
@@ -121,6 +122,7 @@
       '</div>' +
       '<div class="lbBR">' +
         '<button type="button" class="lbIcon" id="lbPlayer"><i>👕</i><b>FUTBOLCHI</b><small>yaratish / tahrir</small></button>' +
+        '<button type="button" class="lbIcon" id="lbCol"><i>🏅</i><b>KOLLEKSIYA</b><small>kubok va mukofotlar</small></button>' +
         '<button type="button" class="lbIcon" id="lbStad"><i>🏟</i><b>STADION</b><small id="lbStadNm">tanlash</small></button>' +
         '<button type="button" class="lbIcon" id="lbOnline"><i>🌐</i><b>ONLINE</b><small>dost bilan</small></button>' +
       '</div>';
@@ -136,6 +138,7 @@
     $('lbStart').onclick = start;
     $('lbOk').onclick = closePick;
     pick.addEventListener('pointerdown', function (e) { if (e.target === pick) closePick(); });
+    $('lbCol').onclick = function () { landscape(); if (window.FOCup) FOCup.collection(); };
     $('lbOnline').onclick = function () { landscape(); if (typeof openOnline === 'function') openOnline(); };
     $('lbStad').onclick = function () {
       var b = document.getElementById('stdBtn');
@@ -197,6 +200,7 @@
       if (typeof window.startSolo === 'function') window.startSolo(sel.n);
       else if (typeof show === 'function') show('solo');
     }
+    else if (sel.m === 'cup') { if (window.FOCup) FOCup.open(); }
     else if (sel.m === 'online') { if (typeof openOnline === 'function') openOnline(); }
   }
 
