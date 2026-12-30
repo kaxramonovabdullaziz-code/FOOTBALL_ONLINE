@@ -347,9 +347,6 @@ function endMatch(){
   sfx('whistle');
 }
 
-  document.getElementById('endPanel').classList.add('show');
-  sfx('whistle');
-}
 
 
 function afterFreeze(){
