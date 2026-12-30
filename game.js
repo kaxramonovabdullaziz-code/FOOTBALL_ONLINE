@@ -2069,9 +2069,19 @@ function startPenaltyShootout(){
 function startNextPenalty(){
   if(!penShootout || penShootout.finished) return;
 
-  const isHome = penShootout.turn === 'home';
-  const team = isHome ? 'home' : 'away';
-  const z = isHome ? 41.5 : -41.5;
+  const isHome=penShootout.turn==='home';
+  const team=isHome?'home':'away';
+  const z=isHome?41.5:-41.5;
+
+  setPiece(
+    'pen',
+    team,
+    0,
+    z,
+    isHome?selectedTeam+' zarba uradi':oppName+' zarba uradi',
+    penShootout.home+' : '+penShootout.away
+  );
+}
 
   // Mavjud setPiece dan foydalanamiz
   setPiece('pen', team, 0, z, 
