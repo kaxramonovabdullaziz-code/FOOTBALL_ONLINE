@@ -1299,7 +1299,16 @@ function setPiece(kind,team,x,z,txt,sub,vic){
   kickLock=.3;charge=0;dashT=0;
   if(shadow)shadow.position.set(x,.06,z);
   const list=team==='home'?homePlayers:awayPlayers;
-  const t=kind==='goalkick'?list[0]:(nearestTo(list,x,z,vic).p||list[5]);
+  let t=kind==='goalkick'
+  ? list[0]
+  : (nearestTo(list,x,z,vic).p || list[5]);
+
+if(!t || !t.position){
+  const backup=team==='home'?homeAll:awayAll;
+  t=backup.find(p=>p && p.position);
+  if(!t)return;
+  if(!list.includes(t))list.push(t);
+}
   const sg=Math.sign(z)||1;
   const all=homePlayers.concat(awayPlayers);
   all.forEach(p=>{
