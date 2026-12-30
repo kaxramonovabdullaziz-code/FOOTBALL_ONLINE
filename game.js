@@ -1998,10 +1998,10 @@ document.getElementById('pausePanel').classList.remove('show');
 
 function scoreGoal(who){
 
-  // Penalti paytidagi gol
-  if(state === 'penalty' || (state === 'setp' && spKind === 'pen')){
-    onPenaltyResult(true);
-    return;
+  if(penShootout && !penShootout.finished &&
+   !penShootout.resolved && spKind==='pen'){
+  onPenaltyResult(true);
+  return;
   }
 
   if(state !== 'play') return;
