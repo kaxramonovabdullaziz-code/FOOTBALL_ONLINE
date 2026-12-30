@@ -1073,22 +1073,46 @@ function keeper(gk,dt){
   const u=gk.userData, isHome=u.team==='home';
   const gz=isHome?-49.5:49.5;
   const tx=Math.max(-3.2,Math.min(3.2,ball.position.x*.55));
+
   moveTo(gk,tx,gz,[5,6.2,7.4][difficulty],dt);
-  gk.rotation.y=Math.atan2(-(ball.position.x-gk.position.x),-(ball.position.z-gk.position.z));
+
+  gk.rotation.y=Math.atan2(
+    -(ball.position.x-gk.position.x),
+    -(ball.position.z-gk.position.z)
+  );
+
   u.lock=Math.max(0,(u.lock||0)-dt);
-  const dBall=Math.hypot(ball.position.x-gk.position.x,ball.position.z-gk.position.z);
+
+  const dBall=Math.hypot(
+    ball.position.x-gk.position.x,
+    ball.position.z-gk.position.z
+  );
+
   const sp=Math.hypot(bv.x,bv.z);
   const toward=isHome?bv.z<-3:bv.z>3;
+
   if(u.lock<=0 && dBall<2.1 && ball.position.y<3 && (toward||sp<7)){
-    u.lock=.7;lastTeam=u.team;
+    u.lock=.7;
+    lastTeam=u.team;
+
     const outZ=isHome?1:-1;
+
     if(sp>=14){
-      const chance=isHome?(u.st?(.4+u.st.def/100*.4):.6):[.45,.6,.75][difficulty];
+      const chance=isHome
+        ?(u.st?(.4+u.st.def/100*.4):.6)
+        :[.45,.6,.75][difficulty];
+
       if(Math.random()<chance){
         bv.z=outZ*(7+Math.random()*8);
         bv.x=(Math.random()*2-1)*9;
         bv.y=2+Math.random()*3;
         sfx('save');
+
+        if(penShootout && !penShootout.finished &&
+           state==='setp' && spKind==='pen'){
+          onPenaltyResult(false);
+          return;
+        }
       }
     }else if(sp<7 && Math.abs(ball.position.z)>40){
       bv.z=outZ*24;
@@ -1098,7 +1122,6 @@ function keeper(gk,dt){
     }
   }
 }
-
 function aiPass(p){
   let best=null,bs=-1e9;
   awayPlayers.forEach(m=>{
