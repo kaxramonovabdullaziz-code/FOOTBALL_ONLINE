@@ -2089,7 +2089,8 @@ penShootout.resolved = false;
 
 
 function onPenaltyResult(scored){
-  if(!penShootout || penShootout.finished) return;
+  if(!penShootout || penShootout.finished || penShootout.resolved) return;
+penShootout.resolved = true;
 
   if(scored){
     if(penShootout.turn==='home') penShootout.home++;
