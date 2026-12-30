@@ -2085,17 +2085,6 @@ function startNextPenalty(){
 
 
 
-  // AI uchun avtomatik zarba
-  if(!isHome){
-    setTimeout(()=>{
-      if(state === 'setp' && spKind === 'pen'){
-        const power = 26 + Math.random()*12;
-        const dirX = (Math.random()-0.5)*4;
-        kickBall(dirX, -z - 1.2, power, 1.2 + Math.random()*1.5);
-      }
-    }, 2200);
-  }
-}
 
 function onPenaltyResult(scored){
   if(!penShootout || penShootout.finished) return;
