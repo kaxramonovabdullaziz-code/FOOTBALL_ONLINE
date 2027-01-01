@@ -7,6 +7,7 @@
    3) Zarbadan oldin zarba beruvchi tayyorlanadi: to'pga qaraydi, darvozani ko'rsatadi,
       chuqur nafas oladi, oyoqlarini silkitadi. Penaltida darvozabon ham kutib turadi.
       Tayyorlanish vaqtida (3.5 s) hamma kutadi, keyin zarba beraverasiz.
+   4) Zarba tayyorlanayotganda (banner turganda) ham raqib va boshqalar zarba beruvchiga yopishib turmaydi.
    - index.html da ENG OXIRGI qatorlardan biri (bigfield.js dan keyin) ulanadi.
    - Xato bo'lsa, o'yin eskicha ishlayveradi.
    ============================================================ */
@@ -37,6 +38,14 @@
              gk:(team==='home'?awayPlayers:homePlayers).filter(function(q){return q.userData&&q.userData.role==='gk';})[0]};
         }
         freezeT=Math.max(freezeT,PREP);
+        // jabrlangan futbolchi to'p ustida emas, yonida yotadi va o'zi turadi
+        var vic=arguments[6];
+        if(ok(vic)&&vic!==tk){
+          var sx=P.x>0?-1:1;
+          vic.position.x=Math.max(-32,Math.min(32,P.x+sx*2.4));
+          vic.rotation.x=0;
+          var vu=vic.userData;vu.fallDur=PREP;vu.fallT=PREP;vu.fallDir=1;
+        }
       }
     }catch(e){console.warn('fairplay setPiece',e);}
     return r;
@@ -63,21 +72,27 @@
 
   /* ---------- raqibni uzoqroq tutish ---------- */
   function keepAway(){
-    if(!P||state!=='play')return;
+    if(!P||(state!=='play'&&state!=='setp'))return;
     var sg=Math.sign(P.z)||1,spot={x:P.x,z:P.z};
     var all=homePlayers.concat(awayPlayers);
     all.forEach(function(p){
       if(!ok(p)||p===P.taker||p.userData.role==='gk')return;
       var u=p.userData;
       if(P.kind==='free'){
-        if(u.team===P.team)return;
-        var dx=p.position.x-spot.x,dz=p.position.z-spot.z,d=Math.hypot(dx,dz)||.01;
-        if(d<RING){p.position.x=spot.x+dx/d*RING;p.position.z=spot.z+dz/d*RING;}
+        if(u.team!==P.team){
+          var dx=p.position.x-spot.x,dz=p.position.z-spot.z,d=Math.hypot(dx,dz)||.01;
+          if(d<RING){p.position.x=spot.x+dx/d*RING;p.position.z=spot.z+dz/d*RING;}
+        }
       }else{
         // penalti: hamma jarima maydonchasidan va 9.15 yoydan tashqarida
         if(Math.abs(p.position.x)<22&&p.position.z*sg>34.8)p.position.z=sg*34.8;
         var ex=p.position.x-spot.x,ez=p.position.z-spot.z,e=Math.hypot(ex,ez)||.01;
         if(e<RING){p.position.x=spot.x+ex/e*RING;p.position.z=spot.z+ez/e*RING;}
+      }
+      // hech kim zarba beruvchiga yopishib turmasin
+      if(P.taker&&p!==P.taker){
+        var tx=p.position.x-P.taker.position.x,tz=p.position.z-P.taker.position.z,td=Math.hypot(tx,tz)||.01;
+        if(td<1.7&&!(p.userData.fallT>0)){p.position.x=P.taker.position.x+tx/td*1.7;p.position.z=P.taker.position.z+tz/td*1.7;}
       }
       p.position.x=Math.max(-33,Math.min(33,p.position.x));
       p.position.z=Math.max(-52,Math.min(52,p.position.z));
