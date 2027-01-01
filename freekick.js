@@ -331,12 +331,16 @@
       else fate='miss';
       if(gk){
         var gk0=gk.position.x;
-        var pc=[.3,.4,.55][difficulty];
+        var pc=(S.kind==='pen'?[.25,.33,.45]:[.3,.4,.55])[difficulty];
         var right=rnd()<pc,xd;
         if(right)xd=clamp(p.x+gauss()*.6,-4.2,4.2);
-        else if(rnd()<.18)xd=gk0;
-        else xd=(rnd()<.5?-1:1)*(1.6+rnd()*2.6);
-        var react=[.3,.22,.15][difficulty],diveT=.5;
+        else if(rnd()<.18)xd=gk0;                                   // joyida qotib qoladi
+        else{                                                      // noto'g'ri tomonga sakraydi (ba'zan tasodifan to'g'ri)
+          var side=Math.abs(p.x)<.5?(rnd()<.5?-1:1):(rnd()<.15?(p.x>0?1:-1):(p.x>0?-1:1));
+          xd=side*(1.6+rnd()*2.6);
+        }
+        // penaltida darvozabon zarba bilan birga sakraydi (oldindan qaror qilgan), shtrafda keyinroq
+        var react=(S.kind==='pen'?[.10,.05,.0]:[.3,.22,.15])[difficulty],diveT=(S.kind==='pen'?.38:.5);
         ga={gk:gk,x0:gk0,xd:xd,react:react,diveT:diveT,t:0,lean:0};
         var gx=gk0+(xd-gk0)*sm((tEnd-react)/diveT);
         var reach=(Math.abs(xd-gk0)>1.2?2.1:1.35)-Math.max(0,p.y-1.8)*1.1;
